@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "job_uiux_engineer",
+    "_creationTime": 1766300000000,
+    "department": "Design & Product",
+    "title": "UI/UX Engineer",
+    "vacancies": 1,
+    "type": "Full-Time",
+    "location": "Hyderabad / Hybrid",
+    "summary": "Design clean, eye-soothing user interfaces for web & mobile applications across industrial and business sectors, and bridge design smoothly to frontend code.",
+    "stack": ["Figma", "Wireframing & Prototyping", "Responsive UI", "Design Systems", "HTML5 & CSS3 Basics"],
+    "isOpen": true
+  },
+  {
+    "_id": "job_fullstack_dev",
+    "_creationTime": 1766300001000,
+    "department": "Engineering",
+    "title": "Full Stack Developer",
+    "vacancies": 1,
+    "type": "Full-Time",
+    "location": "Hyderabad / Hybrid",
+    "summary": "Build and maintain scalable web applications, REST APIs, and responsive client-facing interfaces alongside our core engineering team.",
+    "stack": ["HTML5, CSS3 & JavaScript", "React or Node.js", "REST APIs", "SQL / MongoDB Basics", "Git & Deployment"],
+    "isOpen": true
+  }
+]

@@ -1,743 +1,407 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    
     <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KK2RSCH8');</script>
-<!-- End Google Tag Manager -->
-    
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KK2RSCH8');</script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
-    <!-- Performance & SEO Meta -->
     <meta name="robots" content="index, follow">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Willskrakt – IT Company in Hyderabad</title>
-    <meta name="description" content="Meet the team behind Willskrakt — an IT solutions company dedicated to building scalable, high-performance digital products. Discover our story and work with us!">
+    <title>About Willskrakt | Leadership &amp; 10-Member Digital Studio in Hyderabad</title>
+    <meta name="description" content="Meet the 10-member team and leadership behind Willskrakt &mdash; building scalable applications, thoughtful designs for industrial sectors, and AI video marketing.">
     <link rel="canonical" href="https://willskrakt.com/about.html">
-    
-    <meta property="og:type" content="website">
-<meta property="og:title" content="About Willskrakt – IT Company in Hyderabad">
-<meta property="og:description" content="Meet the team behind Willskrakt — an IT solutions company dedicated to building scalable, high-performance digital products. Discover our story and work with us!">
-<meta property="og:url" content="https://willskrakt.com/about.html">
-<meta property="og:image" content="https://willskrakt.com/assets/img/og-banner.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About Willskrakt – IT Company in Hyderabad">
-<meta name="twitter:description" content="Meet the team behind Willskrakt — an IT solutions company dedicated to building scalable, high-performance digital products. Discover our story and work with us!">
-<meta name="twitter:image" content="https://willskrakt.com/assets/img/og-banner.jpg">
 
-    <!-- libraries CSS -->
-    <link rel="stylesheet" href="assets/icon/flaticon_digicom.css">
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/vendor/splide/splide.min.css">
-    <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/vendor/animate-wow/animate.min.css">
-
-    <!-- custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://willskrakt.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "About",
-      "item": "https://willskrakt.com/about.html"
-    }
-  ]
-}
-</script>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
+    <style>
+        .wk-about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .wk-about-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-lg);
+            padding: 36px;
+            box-shadow: var(--wk-shadow-sm);
+        }
+        .wk-sector-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .wk-sector-pill {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--wk-bg);
+            border: 1px solid var(--wk-border);
+            color: var(--wk-text);
+        }
+        .wk-team-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .wk-leader-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-lg);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            align-items: stretch;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wk-leader-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--wk-shadow-md);
+        }
+        .wk-leader-photo-placeholder {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(145deg, #EEF1F7 0%, #E2E7F2 100%);
+            border-right: 1px dashed rgba(17, 19, 26, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 24px;
+            text-align: center;
+            color: var(--wk-muted);
+        }
+        .wk-leader-initials {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--wk-grad);
+            color: #FFFFFF;
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(43, 77, 255, 0.2);
+        }
+        .wk-leader-placeholder-txt {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #64748B;
+        }
+        .wk-leader-body {
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .wk-leader-role {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--wk-primary);
+            margin-bottom: 8px;
+        }
+        .wk-leader-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 12px;
+        }
+        .wk-leader-bio {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--wk-muted);
+            max-width: 720px;
+        }
+        .wk-process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .wk-process-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            padding: 28px;
+        }
+        .wk-process-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--wk-grad);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 960px) {
+            .wk-about-grid, .wk-process-grid {
+                grid-template-columns: 1fr;
+            }
+            .wk-leader-card {
+                grid-template-columns: 1fr;
+            }
+            .wk-leader-photo-placeholder {
+                width: 100%;
+                height: 280px;
+                border-right: none;
+                border-bottom: 1px dashed rgba(17, 19, 26, 0.14);
+            }
+            .wk-leader-body {
+                padding: 28px;
+            }
+        }
+    </style>
+    <script src="assets/js/wk-logo-motion.js" defer></script>
 </head>
+<body class="wk-modern">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<body>
-    
-    <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-    
-    <div class="preloader" id="preloader">
-        <div class="loader"></div>
-    </div>
-
-    <!-- SIDEBAR SECTION START -->
-    <div class="ul-sidebar">
-        <!-- header -->
-        <div class="ul-sidebar-header">
-            <div class="ul-sidebar-header-logo">
-                <a href="index">
-                    <img src="assets/img/logo.svg" alt="logo" class="logo">
-                </a>
-            </div>
-            <!-- sidebar closer -->
-            <button class="ul-sidebar-closer"><i class="flaticon-close-1"></i></button>
-        </div>
-
-        <div class="ul-sidebar-header-nav-wrapper d-block d-lg-none"></div>
-
-
-        <!-- sidebar footer -->
-        <div class="ul-sidebar-footer">
-            <span class="ul-sidebar-footer-title">Follow us</span>
-
-            <div class="ul-sidebar-footer-social">
-                <a href="https://www.facebook.com/profile.php?id=61577901560413"><i class="flaticon-facebook"></i></a>
-                <a href="#"><i class="flaticon-twitter"></i></a>
-                <a href="https://www.instagram.com/willskrakt/"><i class="flaticon-instagram"></i></a>
-                <a href="#"><i class="flaticon-linkedin-big-logo"></i></a>
-            </div>
-        </div>
-    </div>
-    <!-- SIDEBAR SECTION END -->
-
-    <!-- HEADER SECTION START -->
-    <header class="ul-header wow animate__slideInDown">
-        <div class="ul-header-bottom to-be-sticky wow animate__slideInDown">
-            <div class="ul-header-bottom-wrapper ul-header-container">
-                <div class="logo-container">
-                    <a href="index" class="d-inline-block"><img src="assets/img/logo.svg" alt="logo"
-                            class="logo"></a>
-                </div>
-
-                <div class="ul-header-bottom-right">
-                    <!-- header nav -->
-                    <div class="ul-header-nav-wrapper">
-                        <div class="to-go-to-sidebar-in-mobile">
-                            <nav class="ul-header-nav">
-                                <div class="has-sub-menu">
-                                    <a href="index" role="button">Home</a>
-                                </div>
-                                <a href="about" class="active">About</a>
-                                <div class="has-sub-menu">
-                                    <a href="services" role="button">Services</a>
-                                    <div class="ul-header-submenu">
-                                        <ul>
-                                            <li><a href="ai-video-marketing" style="display:flex;align-items:center;justify-content:space-between;"><span>AI Video Marketing</span> <span class="ul-nav-new-badge">NEW</span></a></li>
-                                            <li><a href="web-development">Web Development</a></li>
-                                            <li><a href="mobile-app-development">Mobile App Development</a></li>
-                                            <li><a href="ui-ux-designing">UI/UX Designing</a></li>
-                                            <li><a href="e-commerce-development">E-Commerce Development</a></li>
-                                            <li><a href="lead-generation">Lead Generation</a></li>
-                                            <li><a href="quality-assurance">Quality Assurance</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <a href="ai-video-marketing" class="ul-nav-new-pill">AI Video Marketing <span class="ul-nav-new-badge">NEW</span></a>
-                                <a href="contact">Contact</a>
-                            </nav>
+    <!-- HEADER -->
+    <header class="wk-header" id="wkHeader">
+        <div class="wk-header-inner">
+            <a href="index" class="wk-logo"><img src="assets/img/logo.svg" alt="Willskrakt"></a>
+            <nav class="wk-nav" aria-label="Main Navigation">
+                <ul class="wk-nav-list">
+                    <li><a href="index" class="wk-nav-link">Home</a></li>
+                    <li><a href="about" class="wk-nav-link active">About</a></li>
+                    <li class="wk-has-dropdown">
+                        <a href="services" class="wk-nav-link">Services &#9662;</a>
+                        <div class="wk-dropdown">
+                            <a href="ai-video-marketing"><span>AI Video Marketing</span><span class="wk-badge-new">NEW</span></a>
+                            <a href="web-development"><span>Web Development</span></a>
+                            <a href="mobile-app-development"><span>Mobile App Development</span></a>
+                            <a href="ui-ux-designing"><span>UI/UX Designing</span></a>
+                            <a href="e-commerce-development"><span>E-Commerce Development</span></a>
+                            <a href="lead-generation"><span>Lead Generation</span></a>
+                            <a href="quality-assurance"><span>Quality Assurance</span></a>
                         </div>
-                    </div>
-
-
-                    <a href="contact" class="ul-btn d-sm-inline-flex d-xxs-none"><span>Get in Touch <i
-                                class="flaticon-top-right"></i></span></a>
-                    <button class="ul-header-sidebar-opener d-lg-none d-inline-flex"><i
-                            class="flaticon-right-arrow"></i></button>
-                </div>
-            </div>
+                    </li>
+                    <li><a href="blog" class="wk-nav-link">Blog</a></li>
+                    <li><a href="careers" class="wk-nav-link">Careers</a></li>
+                </ul>
+                <a href="contact" class="wk-nav-cta">Contact &#8599;</a>
+            </nav>
+            <button class="wk-mobile-toggle" id="wkMobileBtn" aria-label="Open menu">&#9776;</button>
+        </div>
+        <div class="wk-mobile-drawer" id="wkMobileDrawer">
+            <a href="index">Home</a>
+            <a href="about">About</a>
+            <a href="ai-video-marketing">AI Video Marketing (NEW)</a>
+            <a href="services">All Services</a>
+            <a href="blog">Blog</a>
+            <a href="careers">Careers</a>
+            <a href="contact" style="border-bottom:none;color:var(--wk-primary);">Get in Touch &#8599;</a>
         </div>
     </header>
-    <!-- HEADER SECTION END -->
-
 
     <main>
-        <!-- BREADCRUMBS SECTION START -->
-        <section class="ul-breadcrumb ul-section-spacing">
-            <div class="ul-container">
-                <ul class="ul-breadcrumb-nav">
-                    <li><a href="index">Home</a></li>
-                    <li><span class="separator"><i class="flaticon-right"></i></span></li>
-                    <li>About Company</li>
-                </ul>
-                <h2 class="ul-breadcrumb-title">About Company</h2>
+        <!-- PAGE HERO -->
+        <section class="wk-page-hero">
+            <div class="wk-container">
+                <div class="wk-eyebrow">About Willskrakt</div>
+                <h1 class="wk-page-title">A 10-member team building scalable applications &amp; thoughtful designs for industrial sectors.</h1>
+                <p class="wk-lead">Founded in 2024 in Hyderabad, Willskrakt blends engineering precision, human-centered UI/UX, and AI-powered creative production to help businesses grow faster.</p>
             </div>
         </section>
-        <!-- BREADCRUMBS SECTION END -->
 
-
-        <!-- ABOUT SECTION START -->
-        <section class="ul-inner-about ul-section-spacing pb-0 wow animate__fadeInUp">
-            <div class="ul-container">
-                <!-- txt -->
-                <div class="row row-cols-md-2 row-cols-1 align-items-start gy-4 ul-inner-about-row">
-                    <div class="col">
-                        <div class="ul-inner-about-txt-left">
-                            <span class="ul-section-sub-title">About us</span>
-                            <h2 class="ul-section-title">Expertise That Builds Digital Growth</h2>
-
-                            <div class="ul-inner-about-stats">
-                                <div class="ul-inner-about-stat">
-                                    <h3 class="stat-number">+96%</h3>
-                                    <p class="stat-text">Client satisfaction achieved through reliable delivery,
-                                        creative design, and consistent support.</p>
-                                </div>
-                                <div class="ul-inner-about-stat">
-                                    <h3 class="stat-number">+72%</h3>
-                                    <p class="stat-text">Increase in revenue for our clients after launching their
-                                        optimized websites and digital solutions.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="ul-inner-about-points">
-                            <div class="ul-inner-about-point">
-                                <img loading="lazy" src="assets/img/about-point-icon-1.png" alt="Icon"
-                                    class="ul-inner-about-point-icon">
-                                <div>
-                                    <h4 class="ul-inner-about-point-title">Community & Industry Involvement</h4>
-                                    <p class="ul-inner-about-point-descr">At Willskrakt, we actively engage with the
-                                        tech and business community to share knowledge and drive innovation. Our
-                                        collaborations and industry participation help us stay ahead of trends and
-                                        deliver smarter digital solutions to our clients.</p>
-                                </div>
-                            </div>
-                            <div class="ul-inner-about-point">
-                                <img loading="lazy" src="assets/img/about-point-icon-2.png" alt="Icon"
-                                    class="ul-inner-about-point-icon">
-                                <div>
-                                    <h4 class="ul-inner-about-point-title">Innovation & Excellence</h4>
-                                    <p class="ul-inner-about-point-descr">At Willskrakt, we blend creativity,
-                                        technology, and strategy to deliver high-performing web, mobile, and e-commerce
-                                        solutions. Our commitment to innovation and excellence helps businesses achieve
-                                        digital transformation through modern design, secure development, and scalable
-                                        performance. Every project is crafted with precision, ensuring a seamless user
-                                        experience and measurable business growth.</p>
-                                </div>
-                            </div>
+        <!-- WHO WE ARE -->
+        <section class="wk-section">
+            <div class="wk-container">
+                <div class="wk-about-grid">
+                    <div>
+                        <div class="wk-eyebrow">Who We Are</div>
+                        <h2 class="wk-h2">Small, senior-led, and built for real business outcomes.</h2>
+                        <p class="wk-lead" style="margin-bottom:18px;">
+                            We are a focused <strong>team of 10 members</strong> &mdash; engineers, UI/UX designers, AI video creators, QA specialists, and growth strategists &mdash; collaborating directly with founders and enterprise teams.
+                        </p>
+                        <p class="wk-lead">
+                            We build scalable web and mobile applications, conversion-ready e-commerce platforms, and eye-soothing designs tailored for diverse industrial sectors, from manufacturing and real estate to healthcare, retail, and SaaS.
+                        </p>
+                        <div class="wk-sector-pills">
+                            <span class="wk-sector-pill">Industrial &amp; Manufacturing</span>
+                            <span class="wk-sector-pill">Real Estate</span>
+                            <span class="wk-sector-pill">E-Commerce &amp; Retail</span>
+                            <span class="wk-sector-pill">Healthcare</span>
+                            <span class="wk-sector-pill">Startups &amp; SaaS</span>
                         </div>
                     </div>
 
-                </div>
-
-                <div class="ul-inner-about-img">
-                    <img loading="lazy" src="assets/img/about-img.avif" alt="Image">
-                </div>
-            </div>
-        </section>
-        <!-- ABOUT SECTION END -->
-
-
-        <!-- WORK PROCESS SECTION START -->
-        <section class="ul-work-process ul-section-spacing overflow-hidden">
-            <div class="ul-container">
-                <div class="ul-section-heading text-center justify-content-center">
-                    <div class="left">
-                        <span class="ul-section-sub-title">Work Process</span>
-                        <h2 class="ul-section-title">Our Development Process</h2>
-                    </div>
-                </div>
-
-                <div class="row ul-bs-row row-cols-md-3 row-cols-2 row-cols-xxs-1 ul-work-process-row">
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process=1.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>1</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Define Requirements</h3>
-                                <p class="ul-work-process-single-descr">We begin by understanding your goals, target
-                                    audience, and business needs. Our team gathers detailed requirements to ensure clear
-                                    objectives and accurate project planning.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process-2.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>2</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Design & Prototyping</h3>
-                                <p class="ul-work-process-single-descr">Our creative team designs user-friendly
-                                    interfaces and interactive prototypes. We focus on visual appeal, smooth navigation,
-                                    and engaging user experiences.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process-3.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>3</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Development</h3>
-                                <p class="ul-work-process-single-descr">Using modern technologies, our developers bring
-                                    your ideas to life. We ensure clean coding standards, strong security, and seamless
-                                    functionality across all devices.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row ul-bs-row row-cols-md-3 row-cols-2 row-cols-xxs-1 ul-work-process-row">
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process-4.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>4</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Quality Assurance</h3>
-                                <p class="ul-work-process-single-descr">Before launch, every feature is thoroughly
-                                    tested for performance and reliability. We fix bugs, optimize speed, and ensure a
-                                    flawless user experience.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process-5.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>5</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Deployment</h3>
-                                <p class="ul-work-process-single-descr">Once approved, we launch your website or app in
-                                    a secure environment. Our team ensures smooth deployment with zero downtime and
-                                    complete configuration.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single process -->
-                    <div class="col">
-                        <div class="ul-work-process-single">
-                            <div class="ul-work-process-single-img">
-                                <img loading="lazy" src="assets/img/process-6.jpg" alt="Image">
-                                <div class="ul-work-process-single-index"><span>6</span></div>
-                            </div>
-
-                            <div class="ul-work-process-single-txt">
-                                <h3 class="ul-work-process-single-title">Maintenance</h3>
-                                <p class="ul-work-process-single-descr">We provide continuous monitoring, updates, and
-                                    technical support after launch. Our maintenance service ensures long-term stability,
-                                    security, and peak performance.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- WORK PROCESS SECTION END -->
-
-
-        <!-- STATS SECTION START -->
-        <div class="ul-stats wow animate__fadeInUp">
-            <div class="ul-container">
-                <div class="ul-stats-wrapper wow animate__fadeInUp">
-                    <div class="ul-stats-items">
-                        <div class="ul-stats-item">
-                            <i class="flaticon-completed-task"></i>
-                            <span class="number">15+</span>
-                            <span class="txt">Satisfied Clients</span>
-                        </div>
-
-                        <div class="ul-stats-item">
-                            <i class="flaticon-idea"></i>
-                            <span class="number">15+</span>
-                            <span class="txt">Finished Projects</span>
-                        </div>
-
-                        <div class="ul-stats-item">
-                            <i class="flaticon-expert"></i>
-                            <span class="number">20+</span>
-                            <span class="txt">Skilled Experts</span>
-                        </div>
-
-                        <div class="ul-stats-item">
-                            <i class="flaticon-adversting"></i>
-                            <span class="number">500+</span>
-                            <span class="txt">Media Posts</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- STATS SECTION END -->
-
-
-        <!-- HISTORY SECTION START -->
-        <section class="ul-history ul-section-spacing wow animate__fadeInUp">
-            <div class="ul-container">
-                <div class="row row-cols-md-2 row-cols-1 gy-4 ul-history-row align-items-center">
-                    <!-- txt -->
-                    <div class="col">
-                        <div class="ul-history-txt">
-                            <div class="ul-section-heading">
-                                <div class="left">
-                                    <span class="ul-section-sub-title">Company History</span>
-                                    <h2 class="ul-section-title">Our Company History</h2>
-                                </div>
-                            </div>
-
-
-                            <div class="ul-history-milestones">
-                                <!-- single milestone -->
-                                <div class="ul-history-milestone">
-                                    <h3 class="ul-history-milestone-title">The Beginning</h3>
-                                    <p class="ul-history-milestone-descr">Willskrakt was founded in 2024 with a vision
-                                        to help businesses grow through technology. Our journey began with the
-                                        successful launch of our first website project, marking the start of our
-                                        commitment to quality and innovation.</p>
-                                </div>
-                                <!-- single milestone -->
-                                <div class="ul-history-milestone">
-                                    <h3 class="ul-history-milestone-title">Growth & Expansion</h3>
-                                    <p class="ul-history-milestone-descr">After early success, we expanded our services
-                                        to include mobile app development, e-commerce, UI/UX design, and digital
-                                        marketing. By building long-term partnerships and delivering measurable results,
-                                        we quickly grew our client base across industries.</p>
-                                </div>
-                                <!-- single milestone -->
-                                <div class="ul-history-milestone">
-                                    <h3 class="ul-history-milestone-title">Today & Beyond</h3>
-                                    <p class="ul-history-milestone-descr">Today, Willskrakt stands as a trusted IT
-                                        solutions and digital growth partner for startups and enterprises alike. We
-                                        continue to empower businesses worldwide with scalable technology, creativity,
-                                        and a focus on sustainable digital success.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- img -->
-                    <div class="col">
-                        <div class="ul-history-img">
-                            <img loading="lazy" src="assets/img/history-img.jpg" alt="Image">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- HISTORY SECTION END -->
-
-
-        <!-- REVIEW-CONTACT SECTION START -->
-        <section class="ul-review-contact ul-section-spacing">
-            <!-- bg left image -->
-            <div class="bg-img">
-                <img loading="lazy" src="assets/img/contact-review-bg-img.jpg" alt="Image">
-            </div>
-
-            <div class="ul-container">
-                <div class="row ul-review-contact-row row-cols-md-2 row-cols-1 align-items-center">
-                    <!-- contact -->
-                    <div class="col">
-                        <div class="ul-contact-form-wrapper">
+                    <div class="wk-about-card">
+                        <div class="wk-eyebrow">Our Journey</div>
+                        <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
                             <div>
-                                <span class="ul-section-sub-title">TALK TO US</span>
-                                <h2 class="ul-section-title">How May We Help You!</h2>
-
-                                <form action="#" class="ul-contact-form">
-                                    <div class="row ul-bs-row row-cols-2 row-cols-xxs-1">
-                                        <div class="col">
-                                            <div class="form-group">
-                                                <label for="ul-contact-name">Your Name*</label>
-                                                <input type="text" name="name" id="ul-contact-name"
-                                                    placeholder="Your Name">
-                                            </div>
-                                        </div>
-
-                                        <div class="col">
-                                            <div class="form-group">
-                                                <label for="ul-contact-email">Your Email*</label>
-                                                <input type="email" name="email" id="ul-contact-email"
-                                                    placeholder="info@example.com">
-                                            </div>
-                                        </div>
-
-                                        <div class="col">
-                                            <div class="form-group">
-                                                <label for="ul-contact-subject">Subject*</label>
-                                                <input type="text" name="subject" id="ul-contact-subject"
-                                                    placeholder="Subject">
-                                            </div>
-                                        </div>
-
-                                        <div class="col">
-                                            <div class="form-group">
-                                                <label for="ul-contact-phone">Your Phone*</label>
-                                                <input type="tel" name="phone" id="ul-contact-phone"
-                                                    placeholder="12345 67890">
-                                            </div>
-                                        </div>
-
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="ul-contact-message">Message*</label>
-                                                <textarea name="message" id="ul-contact-message"
-                                                    placeholder="Write Message"></textarea>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <button type="submit">Send Message</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
+                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">2024 &mdash; The Beginning</h3>
+                                <p style="font-size:14.5px;color:var(--wk-muted);">Launched in Hyderabad with a clear mission: deliver reliable, modern websites and digital products without agency bloat.</p>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- reviews -->
-                    <div class="col">
-                        <div class="ul-reviews">
-                            <div>
-                                <span class="ul-section-sub-title">Clients Review</span>
-                                <h2 class="ul-section-title">What They Say About Us</h2>
-                                <p class="ul-reviews-heading-descr">Our clients trust Willskrakt for delivering
-                                    reliable, high-quality digital solutions that drive results. From web and app
-                                    development to marketing support, we ensure every project exceeds expectations.
-                                    Their feedback inspires us to keep innovating and providing the best IT solutions
-                                    for business growth.</p>
+                            <div style="border-top:1px solid var(--wk-border);padding-top:18px;">
+                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Growth &amp; Industrial Expansion</h3>
+                                <p style="font-size:14.5px;color:var(--wk-muted);">Expanded into mobile apps, UI/UX design systems, QA, and performance lead generation for 15+ clients across industries.</p>
                             </div>
-
-                            <div class="swiper ul-reviews-slider">
-                                <div class="swiper-wrapper">
-                                    <!-- single slide -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-review">
-                                            <div class="top">
-                                                <div class="ul-review-reviewer-img">
-                                                    <img loading="lazy" src="assets/img/user.jpg" alt="Reviewer Image">
-                                                </div>
-
-                                                <div class="ul-review-reviewer-info">
-                                                    <h3 class="ul-review-reviewer-name">A K Reddy</h3>
-                                                    <h4 class="ul-review-reviewer-role">Physiotherapist</h4>
-                                                    <div class="ul-review-rating">
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                    </div>
-                                                </div>
-
-                                                <div class="ul-review-quotation-icon flex-shrink-0">
-                                                    <img loading="lazy" src="assets/img/quotation-icon.svg" alt="quotaion-icon">
-                                                </div>
-                                            </div>
-                                            <p class="ul-review-txt">At Willskrakt, I got my business website developed,
-                                                and the team delivered exceptional service. After launching the site and
-                                                running ads, I noticed a significant increase in sales. Truly appreciate
-                                                their support and professionalism!”</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- single slide -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-review">
-                                            <div class="top">
-                                                <div class="ul-review-reviewer-img">
-                                                    <img loading="lazy" src="assets/img/user.jpg" alt="Reviewer Image">
-                                                </div>
-
-                                                <div class="ul-review-reviewer-info">
-                                                    <h3 class="ul-review-reviewer-name">Shankar Patnaik</h3>
-                                                    <h4 class="ul-review-reviewer-role">Managing Director</h4>
-                                                    <div class="ul-review-rating">
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                        <i class="flaticon-star"></i>
-                                                    </div>
-                                                </div>
-
-                                                <div class="ul-review-quotation-icon flex-shrink-0">
-                                                    <img loading="lazy" src="assets/img/quotation-icon.svg" alt="quotaion-icon">
-                                                </div>
-                                            </div>
-                                            <p class="ul-review-txt">At Willskrakt, I developed my business website. The
-                                                quality of work was exceptional, and the team delivered on time. The
-                                                website helped me increase my business visibility and generate more
-                                                leads. Highly recommend their services!
-                                                ”</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="ul-reviews-slider-nav ul-slider-nav">
-                                <button class="prev"><i class="flaticon-left"></i></button>
-                                <button class="next"><i class="flaticon-next-2"></i></button>
+                            <div style="border-top:1px solid var(--wk-border);padding-top:18px;">
+                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Today &mdash; AI-First Studio</h3>
+                                <p style="font-size:14.5px;color:var(--wk-muted);">Launched our AI Video Marketing division alongside scalable full-stack engineering to give brands studio-grade speed and quality.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- REVIEW-CONTACT SECTION END -->
 
+        <!-- LEADERSHIP & KEY TEAM (3 IMAGE PLACEHOLDERS) -->
+        <section class="wk-section wk-section--white">
+            <div class="wk-container">
+                <div class="wk-section-head">
+                    <div>
+                        <div class="wk-eyebrow">Leadership &amp; Growth</div>
+                        <h2 class="wk-h2">The people leading Willskrakt forward.</h2>
+                        <p class="wk-lead">Backed by a tight-knit 10-member team, our leadership works hands-on with every client from strategy through launch.</p>
+                    </div>
+                    <a href="careers" class="wk-btn-ghost-dark">Join our 10-member team &#8599;</a>
+                </div>
+
+                <div class="wk-team-grid">
+                    <!-- 1. Bhargavi J -->
+                    <article class="wk-leader-card">
+                        <div class="wk-leader-photo-placeholder">
+                            <div class="wk-leader-initials">BJ</div>
+                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Bhargavi J ]</span>
+                        </div>
+                        <div class="wk-leader-body">
+                            <div class="wk-leader-role">CEO &amp; Co-Founder</div>
+                            <h3 class="wk-leader-name">Bhargavi J</h3>
+                            <p class="wk-leader-bio">Guides Willskrakt&rsquo;s long-term vision, client partnerships, and design-first culture &mdash; ensuring every product and AI campaign delivers measurable business value.</p>
+                        </div>
+                    </article>
+
+                    <!-- 2. Ramu -->
+                    <article class="wk-leader-card">
+                        <div class="wk-leader-photo-placeholder">
+                            <div class="wk-leader-initials">R</div>
+                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Ramu ]</span>
+                        </div>
+                        <div class="wk-leader-body">
+                            <div class="wk-leader-role">Managing Director &amp; Co-Founder</div>
+                            <h3 class="wk-leader-name">Ramu</h3>
+                            <p class="wk-leader-bio">Leads technical architecture, scalable application engineering, and delivery excellence across web, mobile, and industrial sector solutions.</p>
+                        </div>
+                    </article>
+
+                    <!-- 3. Praveen Y -->
+                    <article class="wk-leader-card">
+                        <div class="wk-leader-photo-placeholder">
+                            <div class="wk-leader-initials">PY</div>
+                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Praveen Y ]</span>
+                        </div>
+                        <div class="wk-leader-body">
+                            <div class="wk-leader-role">Business Development Manager</div>
+                            <h3 class="wk-leader-name">Praveen Y</h3>
+                            <p class="wk-leader-bio">Drives strategic brand building, client relationships, industry outreach, and high-impact project growth across AI video, web, and digital marketing.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW WE WORK -->
+        <section class="wk-section">
+            <div class="wk-container">
+                <div class="wk-eyebrow">Our Process</div>
+                <h2 class="wk-h2" style="margin-bottom:40px;">How our 10-member team ships reliable products.</h2>
+                <div class="wk-process-grid">
+                    <div class="wk-process-card">
+                        <span class="wk-process-step">01</span>
+                        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Discovery &amp; Strategy</h3>
+                        <p style="font-size:14.5px;color:var(--wk-muted);">We map your industry goals, user journeys, and technical scope before writing a single line of code.</p>
+                    </div>
+                    <div class="wk-process-card">
+                        <span class="wk-process-step">02</span>
+                        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">UI/UX &amp; Prototyping</h3>
+                        <p style="font-size:14.5px;color:var(--wk-muted);">Clean, eye-soothing interfaces and interactive prototypes tested early for clarity and conversion.</p>
+                    </div>
+                    <div class="wk-process-card">
+                        <span class="wk-process-step">03</span>
+                        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Scalable Engineering &amp; QA</h3>
+                        <p style="font-size:14.5px;color:var(--wk-muted);">Modern full-stack development backed by thorough QA testing, smooth deployment, and ongoing support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-
-    <!-- FOOTER SECTION START -->
-    <footer class="ul-footer">
-        <!-- footer top -->
-        <div class="ul-footer-top">
-            <div class="ul-container">
-                <div class="ul-footer-top-contact-infos">
-                    <!-- single info -->
-                    <div class="ul-footer-top-logo">
-                        <h2> <a href="index">WILLSKRAKT</a></h2>
-                        <!-- <a href="index"><img src="assets/img/Willskrakt-Logo.svg" alt="logo"></a> -->
-                        <div class="ul-footer-socials">
-                            <a href="https://www.facebook.com/profile.php?id=61577901560413"><i
-                                    class="flaticon-facebook-app-symbol"></i></a>
-                            <a href="#"><i class="flaticon-twitter"></i></a>
-                            <a href="#"><i class="flaticon-linkedin-big-logo"></i></a>
-                            <a href="https://www.instagram.com/willskrakt/"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single info -->
-                    <div class="ul-footer-top-contact-info">
-                        <!-- icon -->
-                        <div class="ul-footer-top-contact-info-icon"><i class="flaticon-telephone"></i></div>
-                        <!-- txt -->
-                        <div class="ul-footer-top-contact-info-txt">
-                            <span class="ul-footer-top-contact-info-label">Call Now</span>
-                            <h5 class="ul-footer-top-contact-info-address"><a href="tel:8985850073">+91-89858-50073</a>
-                            </h5>
-                        </div>
-                    </div>
-
-                    <!-- single info -->
-                    <div class="ul-footer-top-contact-info">
-                        <!-- icon -->
-                        <div class="ul-footer-top-contact-info-icon"><i class="flaticon-mail"></i></div>
-                        <!-- txt -->
-                        <div class="ul-footer-top-contact-info-txt">
-                            <span class="ul-footer-top-contact-info-label">Email Us</span>
-                            <h5 class="ul-footer-top-contact-info-address"><a
-                                    href="mailto:info@willskrakt.com">info@willskrakt.com</a></h5>
-                        </div>
-                    </div>
+    <!-- FOOTER -->
+    <footer class="wk-footer">
+        <div class="wk-container">
+            <div class="wk-footer-top">
+                <div>
+                    <a href="index" style="font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#fff;">WILLSKRAKT</a>
+                    <p class="wk-footer-desc">A 10-member IT solutions and AI creative studio in Hyderabad building scalable web &amp; mobile applications, industrial-grade designs, and AI video marketing.</p>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Services</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="ai-video-marketing">AI Video Marketing</a></li>
+                        <li><a href="web-development">Web Development</a></li>
+                        <li><a href="mobile-app-development">Mobile App Development</a></li>
+                        <li><a href="ui-ux-designing">UI/UX Designing</a></li>
+                        <li><a href="e-commerce-development">E-Commerce Development</a></li>
+                        <li><a href="lead-generation">Lead Generation</a></li>
+                        <li><a href="quality-assurance">Quality Assurance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Company</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="about">About &amp; Leadership</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Contact</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="tel:8985850073">+91-89858-50073</a></li>
+                        <li><a href="mailto:info@willskrakt.com">info@willskrakt.com</a></li>
+                        <li><a href="https://www.instagram.com/willskrakt/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=61577901560413" target="_blank" rel="noopener">Facebook</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
-
-        <!-- footer middle -->
-        <div class="ul-footer-middle">
-            <div class="ul-container">
-                <div class="ul-footer-middle-wrapper wow animate__fadeInUp">
-                    <div class="ul-footer-about">
-                        <h3 class="ul-footer-widget-title">About Us</h3>
-                        <p class="ul-footer-about-txt">Willskrakt is a leading IT solutions company specializing in web
-                            and mobile app development, e-commerce, and digital marketing. We help startups and
-                            businesses grow through innovative, scalable, and reliable technology solutions. Our mission
-                            is to deliver quality, performance, and measurable results that drive digital success.</p>
-                        <a href="contact" class="ul-footer-about-btn">Contact us <i
-                                class="flaticon-top-right"></i></a>
-                    </div>
-
-                    <div class="ul-footer-widget">
-                        <h3 class="ul-footer-widget-title">Our Best Service</h3>
-
-                        <div class="ul-footer-widget-links">
-                            <a href="web-development">Web Development</a>
-                            <a href="ui-ux-designing">UI/UX Designing</a>
-                            <a href="lead-generation">Lead Generation</a>
-                            <a href="mobile-app-development">Mobile App Development</a>
-                            <a href="e-commerce-development">E-Commerce Development</a>
-                            <a href="quality-assurance">Quality Assurance</a>
-                            <a href="ai-video-marketing">AI Video Marketing</a>
-                        </div>
-                    </div>
-
-                    <div class="ul-footer-widget ul-footer-recent-posts">
-                        <h3 class="ul-footer-widget-title">Important Quick Links</h3>
-
-                        <div class="ul-footer-widget-links">
-                            <a href="about">About Us</a>
-                            <a href="services">Our Services</a>
-                            <a href="web-development">Web Development</a>
-                            <a href="mobile-app-development">Mobile App Development</a>
-                            <a href="lead-generation">Lead Generation</a>
-                            <a href="contact">Contact Us</a>
-                        </div>
-                    </div>
-
-                    <div class="ul-footer-widget ul-nwsltr-widget">
-                        <h3 class="ul-footer-widget-title">Contact Us</h3>
-                        <div class="ul-footer-widget-links">
-                            <span>Monday – Friday : <span class="colored">9am – 6pm</span></span>
-                            <span>Saturday : <span class="colored">9am – 4pm</span></span>
-                        </div>
-
-                    </div>
-                </div>
+            <div class="wk-footer-bottom">
+                <span>&copy; 2026 Willskrakt. All rights reserved.</span>
+                <span>Hyderabad &bull; AI Video &bull; Web &bull; Mobile &bull; UI/UX</span>
             </div>
-        </div>
-
-        <!-- footer bottom -->
-        <div class="ul-container">
-            <div class="ul-footer-bottom">
-                <div class="ul-footer-bottom-wrapper justify-content-center">
-                    <p class="copyright-txt">Copyright &copy;
-                        <script>document.write(new Date().getFullYear())</script> Willskrakt. All rights reserved.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- vector -->
-        <div class="ul-footer-vectors">
-            <img loading="lazy" src="assets/img/footer-vector-1.svg" alt="Footer Image" class="ul-footer-vector-1">
-            <img loading="lazy" src="assets/img/footer-vector-2.svg" alt="Footer Image" class="ul-footer-vector-2">
         </div>
     </footer>
-    <!-- FOOTER SECTION END -->
 
-    <!-- libraries JS -->
-    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/splide/splide.min.js" defer></script>
-    <script src="assets/vendor/splide/splide-extension-auto-scroll.min.js"></script>
-    <script src="assets/vendor/swiper/swiper-bundle.min.js" defer></script>
-    <script src="assets/vendor/animate-wow/wow.min.js"></script>
-    <script src="assets/vendor/fslightbox/fslightbox.js"></script>
-
-    <!-- custom JS -->
-    <script src="assets/js/main.js" defer></script>
-    <script src="assets/js/tab.js"></script>
-    <script src="assets/js/accordion.js"></script>
-    <script src="assets/js/progressbar.js"></script>
+    <script>
+        const header = document.getElementById('wkHeader');
+        window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 12));
+        const mobileBtn = document.getElementById('wkMobileBtn');
+        const mobileDrawer = document.getElementById('wkMobileDrawer');
+        if (mobileBtn && mobileDrawer) mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    </script>
+    <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="wk-whatsapp-dot"></span>
+        <span>WhatsApp</span>
+    </a>
 </body>
-
 </html>

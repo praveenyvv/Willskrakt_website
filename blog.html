@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KK2RSCH8');</script>
+
+    <meta charset="UTF-8">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willskrakt Blog | Insights on AI Video, Design &amp; Engineering</title>
+    <meta name="description" content="Explore Willskrakt's guides on AI video marketing cost in India and why every modern business needs a fast, conversion-focused website.">
+    <link rel="canonical" href="https://willskrakt.com/blog.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
+    <style>
+        /* Ramotion-inspired Editorial Blog Layout */
+        .wk-blog-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+        .wk-filter-pill {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--wk-border);
+            background: var(--wk-bg);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--wk-text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .wk-filter-pill:hover {
+            border-color: var(--wk-primary);
+            color: var(--wk-primary);
+        }
+        .wk-filter-pill.active {
+            background: var(--wk-dark);
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+
+        /* Featured Lead Card */
+        .wk-blog-featured {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-lg);
+            overflow: hidden;
+            margin-bottom: 36px;
+            box-shadow: var(--wk-shadow-sm);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wk-blog-featured:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--wk-shadow-md);
+        }
+        .wk-blog-featured-img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            max-height: 360px;
+            object-fit: cover;
+        }
+        .wk-blog-featured-body {
+            padding: clamp(28px, 3.5vw, 44px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Standard 3-col / 2-col Editorial Cards */
+        .wk-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .wk-editorial-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wk-editorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--wk-shadow-md);
+        }
+        .wk-editorial-thumb {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .wk-editorial-body {
+            padding: 22px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .wk-editorial-title {
+            font-size: 18.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: -0.015em;
+            margin-bottom: 10px;
+            color: var(--wk-text);
+        }
+        .wk-editorial-excerpt {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--wk-muted);
+            margin-bottom: 18px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Single Article Reader View */
+        .wk-reader {
+            display: none;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .wk-reader.active {
+            display: block;
+        }
+        .wk-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 28px;
+            color: var(--wk-text);
+        }
+        .wk-back-btn:hover {
+            border-color: var(--wk-primary);
+            color: var(--wk-primary);
+        }
+        .wk-reader-cover {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--wk-radius-lg);
+            margin: 24px 0 32px;
+        }
+        .wk-reader-prose h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 28px 0 12px;
+        }
+        .wk-reader-prose p {
+            font-size: 16.5px;
+            line-height: 1.8;
+            color: var(--wk-muted);
+            margin-bottom: 16px;
+        }
+        .wk-reader-prose ul {
+            margin: 12px 0 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--wk-muted);
+            font-size: 16px;
+        }
+        .wk-article-cta {
+            margin-top: 36px;
+            padding: 26px;
+            border-radius: var(--wk-radius-md);
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        @media (max-width: 960px) {
+            .wk-blog-featured { grid-template-columns: 1fr; }
+            .wk-editorial-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .wk-editorial-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script src="assets/js/wk-logo-motion.js" defer></script>
+</head>
+<body class="wk-modern">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <!-- HEADER -->
+    <header class="wk-header" id="wkHeader">
+        <div class="wk-header-inner">
+            <a href="index" class="wk-logo"><img src="assets/img/logo.svg" alt="Willskrakt"></a>
+            <nav class="wk-nav" aria-label="Main Navigation">
+                <ul class="wk-nav-list">
+                    <li><a href="index" class="wk-nav-link">Home</a></li>
+                    <li><a href="about" class="wk-nav-link">About</a></li>
+                    <li class="wk-has-dropdown">
+                        <a href="services" class="wk-nav-link">Services &#9662;</a>
+                        <div class="wk-dropdown">
+                            <a href="ai-video-marketing"><span>AI Video Marketing</span><span class="wk-badge-new">NEW</span></a>
+                            <a href="web-development"><span>Web Development</span></a>
+                            <a href="mobile-app-development"><span>Mobile App Development</span></a>
+                            <a href="ui-ux-designing"><span>UI/UX Designing</span></a>
+                            <a href="e-commerce-development"><span>E-Commerce Development</span></a>
+                            <a href="lead-generation"><span>Lead Generation</span></a>
+                            <a href="quality-assurance"><span>Quality Assurance</span></a>
+                        </div>
+                    </li>
+                    <li><a href="blog" class="wk-nav-link active">Blog</a></li>
+                    <li><a href="careers" class="wk-nav-link">Careers</a></li>
+                </ul>
+                <a href="contact" class="wk-nav-cta">Contact &#8599;</a>
+            </nav>
+            <button class="wk-mobile-toggle" id="wkMobileBtn" aria-label="Open menu">&#9776;</button>
+        </div>
+        <div class="wk-mobile-drawer" id="wkMobileDrawer">
+            <a href="index">Home</a>
+            <a href="about">About</a>
+            <a href="ai-video-marketing">AI Video Marketing (NEW)</a>
+            <a href="services">All Services</a>
+            <a href="blog">Blog</a>
+            <a href="careers">Careers</a>
+            <a href="contact" style="border-bottom:none;color:var(--wk-primary);">Contact &#8599;</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- PAGE HERO -->
+        <section class="wk-page-hero" id="blogListHero">
+            <div class="wk-container">
+                <div class="wk-eyebrow">Willskrakt Blog</div>
+                <h1 class="wk-page-title">Insights on AI video, design &amp; digital growth.</h1>
+                <p class="wk-lead">Practical guides written for founders, marketers, and growing businesses.</p>
+                <div class="wk-blog-filters" id="blogFilters">
+                    <button type="button" class="wk-filter-pill active" data-cat="All">All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG DIRECTORY + ARTICLE READER -->
+        <section class="wk-section">
+            <div class="wk-container">
+                <!-- Directory View -->
+                <div id="blogDirectoryView">
+                    <div id="blogFeaturedWrap"></div>
+                    <div class="wk-editorial-grid" id="blogGridWrap"></div>
+                </div>
+
+                <!-- Single Article Reader View -->
+                <article class="wk-reader" id="blogReaderView"></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wk-footer">
+        <div class="wk-container">
+            <div class="wk-footer-top">
+                <div>
+                    <a href="index" style="font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#fff;">WILLSKRAKT</a>
+                    <p class="wk-footer-desc">A 10-member IT solutions and AI creative studio in Hyderabad building scalable web &amp; mobile applications, industrial-grade designs, and AI video marketing.</p>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Services</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="ai-video-marketing">AI Video Marketing</a></li>
+                        <li><a href="web-development">Web Development</a></li>
+                        <li><a href="mobile-app-development">Mobile App Development</a></li>
+                        <li><a href="ui-ux-designing">UI/UX Designing</a></li>
+                        <li><a href="e-commerce-development">E-Commerce Development</a></li>
+                        <li><a href="lead-generation">Lead Generation</a></li>
+                        <li><a href="quality-assurance">Quality Assurance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Company</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="about">About &amp; Leadership</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="wk-footer-h">Contact</div>
+                    <ul class="wk-footer-links">
+                        <li><a href="tel:8985850073">+91-89858-50073</a></li>
+                        <li><a href="mailto:info@willskrakt.com">info@willskrakt.com</a></li>
+                        <li><a href="https://www.instagram.com/willskrakt/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=61577901560413" target="_blank" rel="noopener">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wk-footer-bottom">
+                <span>&copy; 2026 Willskrakt. All rights reserved.</span>
+                <span>Hyderabad &bull; AI Video &bull; Web &bull; Mobile &bull; UI/UX</span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="wk-whatsapp-dot"></span>
+        <span>WhatsApp</span>
+    </a>
+
+    <script>
+        const header = document.getElementById('wkHeader');
+        window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 12));
+        const mobileBtn = document.getElementById('wkMobileBtn');
+        const mobileDrawer = document.getElementById('wkMobileDrawer');
+        if (mobileBtn && mobileDrawer) mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+
+        const FALLBACK_POSTS = [
+            {
+                slug: "ai-video-cost",
+                category: "AI Video Marketing",
+                readTime: "4 min read",
+                author: "Willskrakt Team",
+                title: "AI Video Marketing Cost in India: Complete Breakdown",
+                excerpt: "A transparent breakdown of AI promo video pricing in India, how it saves up to 80% over traditional studio shoots, and what shapes your final quote.",
+                coverImage: "assets/img/blog-ai-video-cost.jpg",
+                content: "<p>Traditional studio video shoots in India often require cameras, lighting crews, actors, location rentals, and weeks of editing &mdash; easily costing anywhere from <strong>&#8377;50,000 to &#8377;5,00,000+</strong>. With <strong>AI Video Marketing</strong>, businesses get studio-quality promotional videos at up to 80% lower cost and in days instead of weeks.</p>",
+                ctaLabel: "Explore AI Video Marketing",
+                ctaLink: "ai-video-marketing"
+            },
+            {
+                slug: "modern-website",
+                category: "Web Development & UI/UX",
+                readTime: "4 min read",
+                author: "Willskrakt Team",
+                title: "Why Your Business Needs a Modern Website (The 10-Second Rule)",
+                excerpt: "Visitors decide whether to trust your company in under 10 seconds. Here is how modern design, speed, and clarity directly drive more leads.",
+                coverImage: "assets/img/blog-modern-website.jpg",
+                content: "<p>Visitors form an impression of your company in <strong>under 10 seconds</strong>. Clean typography, fast mobile speed, and conversion-focused UI/UX turn visitors into qualified inquiries.</p>",
+                ctaLabel: "See Web Development",
+                ctaLink: "web-development"
+            }
+        ];
+
+        let allPosts = [];
+        let activeCat = 'All';
+
+        const listHero = document.getElementById('blogListHero');
+        const dirView = document.getElementById('blogDirectoryView');
+        const readerView = document.getElementById('blogReaderView');
+        const featuredWrap = document.getElementById('blogFeaturedWrap');
+        const gridWrap = document.getElementById('blogGridWrap');
+        const filtersWrap = document.getElementById('blogFilters');
+
+        function renderDirectory() {
+            readerView.classList.remove('active');
+            dirView.style.display = 'block';
+            listHero.style.display = 'block';
+
+            const filtered = activeCat === 'All' ? allPosts : allPosts.filter(p => p.category === activeCat);
+            if (!filtered.length) {
+                featuredWrap.innerHTML = '';
+                gridWrap.innerHTML = '<p style="color:var(--wk-muted);">No articles in this category yet.</p>';
+                return;
+            }
+
+            const [lead, ...rest] = filtered;
+            featuredWrap.innerHTML = `
+                <article class="wk-blog-featured" onclick="openPost('${lead.slug}')">
+                    <img src="${lead.coverImage}" alt="${lead.title}" class="wk-blog-featured-img">
+                    <div class="wk-blog-featured-body">
+                        <div class="wk-blog-meta">
+                            <span>${lead.category}</span>
+                            <span>&bull;</span>
+                            <span>${lead.readTime}</span>
+                        </div>
+                        <h2 style="font-size:clamp(1.4rem,2.3vw,2rem);font-weight:700;line-height:1.25;letter-spacing:-0.02em;margin-bottom:12px;">${lead.title}</h2>
+                        <p style="font-size:15px;line-height:1.65;color:var(--wk-muted);margin-bottom:22px;">${lead.excerpt}</p>
+                        <span class="wk-service-link">Read article &#8599;</span>
+                    </div>
+                </article>
+            `;
+
+            const gridItems = rest.length ? rest : [];
+            gridWrap.innerHTML = gridItems.map(p => `
+                <article class="wk-editorial-card" onclick="openPost('${p.slug}')">
+                    <img src="${p.coverImage}" alt="${p.title}" class="wk-editorial-thumb" loading="lazy">
+                    <div class="wk-editorial-body">
+                        <div>
+                            <div class="wk-blog-meta">
+                                <span>${p.category}</span>
+                                <span>&bull;</span>
+                                <span>${p.readTime}</span>
+                            </div>
+                            <h3 class="wk-editorial-title">${p.title}</h3>
+                            <p class="wk-editorial-excerpt">${p.excerpt}</p>
+                        </div>
+                        <span class="wk-service-link">Read article &#8599;</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        window.openPost = function (slug) {
+            const post = allPosts.find(p => p.slug === slug);
+            if (!post) return;
+            history.replaceState(null, '', '#' + slug);
+            listHero.style.display = 'none';
+            dirView.style.display = 'none';
+            readerView.innerHTML = `
+                <button type="button" class="wk-back-btn" onclick="closePost()">&larr; Back to all articles</button>
+                <div class="wk-blog-meta">
+                    <span>${post.category}</span>
+                    <span>&bull;</span>
+                    <span>${post.readTime}</span>
+                    <span>&bull;</span>
+                    <span>By ${post.author}</span>
+                </div>
+                <h1 style="font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:700;line-height:1.15;letter-spacing:-0.025em;margin-top:8px;">${post.title}</h1>
+                <img src="${post.coverImage}" alt="${post.title}" class="wk-reader-cover">
+                <div class="wk-reader-prose">${post.content}</div>
+                <div class="wk-article-cta">
+                    <div>
+                        <strong style="font-size:16px;display:block;">Want to discuss this with our team?</strong>
+                        <span style="font-size:14px;color:var(--wk-muted);">Talk directly with Willskrakt in Hyderabad.</span>
+                    </div>
+                    <a href="${post.ctaLink || 'contact'}" class="wk-btn-primary">${post.ctaLabel || 'Start a Project'} &#8599;</a>
+                </div>
+            `;
+            readerView.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.closePost = function () {
+            history.replaceState(null, '', 'blog');
+            renderDirectory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        (async function init() {
+            try {
+                const res = await fetch('/api/blogs');
+                if (res.ok) allPosts = await res.json();
+            } catch {}
+            if (!allPosts.length) allPosts = FALLBACK_POSTS;
+
+            const cats = ['All', ...new Set(allPosts.map(p => p.category))];
+            filtersWrap.innerHTML = cats.map(c => `
+                <button type="button" class="wk-filter-pill ${c === 'All' ? 'active' : ''}" data-cat="${c}">${c}</button>
+            `).join('');
+
+            filtersWrap.querySelectorAll('.wk-filter-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCat = btn.dataset.cat;
+                    filtersWrap.querySelectorAll('.wk-filter-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderDirectory();
+                });
+            });
+
+            const hashSlug = window.location.hash.replace('#', '').trim();
+            if (hashSlug && allPosts.some(p => p.slug === hashSlug)) {
+                openPost(hashSlug);
+            } else {
+                renderDirectory();
+            }
+        })();
+    </script>
+</body>
+</html>
