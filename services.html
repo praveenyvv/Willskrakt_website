@@ -21,6 +21,182 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <style>
+        /* Adyen-Inspired 3D Spatial Z-Depth Services Explorer (Clean Light #F6F7FA) */
+        .wk-explore-wrap {
+            position: relative;
+            height: 330vh;
+            margin-top: -76px;
+            background: radial-gradient(circle at 50% 45%, rgba(43, 77, 255, 0.055) 0%, rgba(115, 27, 183, 0.03) 45%, #F6F7FA 80%);
+        }
+
+        .wk-explore-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            perspective: 1100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wk-explore-hud {
+            position: absolute;
+            top: 96px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 6;
+            pointer-events: none;
+            width: min(720px, 90vw);
+        }
+
+        .wk-explore-hud h1 {
+            font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            color: var(--wk-ink);
+            margin-bottom: 8px;
+        }
+
+        .wk-explore-hud p {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--wk-muted);
+        }
+
+        .wk-spatial-world {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .wk-spatial-card {
+            position: absolute;
+            width: 310px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(10, 13, 24, 0.09);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 24px 54px rgba(10, 13, 24, 0.08);
+            text-decoration: none;
+            color: var(--wk-ink);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            will-change: transform, opacity, filter;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .wk-spatial-card--featured {
+            background: linear-gradient(160deg, rgba(43, 77, 255, 0.96) 0%, rgba(115, 27, 183, 0.96) 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 28px 60px rgba(43, 77, 255, 0.24);
+        }
+
+        .wk-spatial-card:hover {
+            border-color: rgba(43, 77, 255, 0.45);
+            box-shadow: 0 30px 68px rgba(43, 77, 255, 0.16);
+            z-index: 20 !important;
+        }
+
+        .wk-spatial-card--featured:hover {
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 32px 72px rgba(43, 77, 255, 0.34);
+        }
+
+        .wk-spatial-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .wk-spatial-num {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--wk-primary);
+        }
+
+        .wk-spatial-card--featured .wk-spatial-num {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .wk-spatial-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .wk-spatial-desc {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--wk-muted);
+        }
+
+        .wk-spatial-card--featured .wk-spatial-desc {
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .wk-spatial-card--featured .wk-service-tag {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .wk-spatial-card--featured .wk-service-link {
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .wk-explore-wrap {
+                height: auto;
+                margin-top: 0;
+                padding: 96px 20px 64px;
+            }
+            .wk-explore-sticky {
+                position: relative;
+                height: auto;
+                perspective: none;
+                display: block;
+            }
+            .wk-explore-hud {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 0 auto 24px;
+            }
+            .wk-spatial-world {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 16px;
+                transform: none !important;
+            }
+            .wk-spatial-card {
+                position: relative;
+                width: 100%;
+                transform: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+        }
+
         .wk-faq-list {
             display: flex;
             flex-direction: column;
@@ -112,147 +288,122 @@
     </header>
 
     <main>
-        <!-- PAGE HERO -->
-        <section class="wk-page-hero">
-            <div class="wk-container">
-                <div class="wk-eyebrow">Our Services</div>
-                <h1 class="wk-page-title">End-to-end engineering, design, and AI video marketing.</h1>
-                <p class="wk-lead">Every capability is delivered in-house by our 10-member studio in Hyderabad &mdash; built for clarity, speed, and measurable business growth.</p>
-            </div>
-        </section>
+        <!-- 3D SPATIAL Z-DEPTH SERVICES EXPLORER -->
+        <section class="wk-explore-wrap" id="wkExploreWrap">
+            <div class="wk-explore-sticky">
+                <div class="wk-explore-hud" id="wkExploreHud">
+                    <h1>Explore Capabilities</h1>
+                    <p>Scroll to zoom &bull; Move cursor to tilt &bull; Click any card</p>
+                </div>
 
-        <!-- ALL 7 SERVICES -->
-        <section class="wk-section">
-            <div class="wk-container">
-                <div class="wk-services-grid">
+                <div class="wk-spatial-world" id="wkSpatialWorld">
                     <!-- 1. AI Video Marketing -->
-                    <a href="ai-video-marketing" class="wk-service-card wk-service-card--featured">
+                    <a href="ai-video-marketing" class="wk-spatial-card wk-spatial-card--featured wk-service-card" data-cat="ai" data-x="-270" data-y="-75" data-z="80">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                                </span>
-                                <span class="wk-badge-new">NEW SERVICE</span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">01 &bull; AI CREATIVE</span>
+                                <span class="wk-badge-new" style="background:rgba(255,255,255,0.22);">NEW</span>
                             </div>
-                            <h2 class="wk-service-title">AI Video Marketing</h2>
-                            <p class="wk-service-desc">Studio-quality promotional AI videos for products, services, real estate, and brands &mdash; delivered fast at up to 80% lower cost.</p>
-                            <div class="wk-service-tags">
-                                <span class="wk-service-tag">Reels &amp; Shorts</span>
-                                <span class="wk-service-tag">Ad Creatives</span>
-                                <span class="wk-service-tag">Brand Films</span>
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">AI Video Marketing</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Studio-quality AI promo videos for products, real estate &amp; brands at up to 80% lower cost.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
+                                <span class="wk-service-tag">Reels</span>
+                                <span class="wk-service-tag">Ad Films</span>
                             </div>
                         </div>
                         <span class="wk-service-link">Explore AI Video &#8599;</span>
                     </a>
 
                     <!-- 2. Web Development -->
-                    <a href="web-development" class="wk-service-card">
+                    <a href="web-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="275" data-y="-95" data-z="-140">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">02 &bull; ENGINEERING</span>
                             </div>
-                            <h2 class="wk-service-title">Web Development</h2>
-                            <p class="wk-service-desc">Responsive, high-performance websites and scalable custom web applications built for modern businesses and industrial sectors.</p>
-                            <div class="wk-service-tags">
-                                <span class="wk-service-tag">React &amp; Next.js</span>
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">Web Development</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">High-performance React, Next.js websites &amp; scalable custom web applications.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
+                                <span class="wk-service-tag">Next.js</span>
                                 <span class="wk-service-tag">Custom APIs</span>
-                                <span class="wk-service-tag">SEO Architecture</span>
                             </div>
                         </div>
-                        <span class="wk-service-link">Explore Web Development &#8599;</span>
+                        <span class="wk-service-link">Explore Web &#8599;</span>
                     </a>
 
                     <!-- 3. Mobile App Development -->
-                    <a href="mobile-app-development" class="wk-service-card">
+                    <a href="mobile-app-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="-305" data-y="135" data-z="-360">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">03 &bull; MOBILE</span>
                             </div>
-                            <h2 class="wk-service-title">Mobile App Development</h2>
-                            <p class="wk-service-desc">Intuitive iOS and Android apps engineered with clean architecture, smooth interactions, and reliable performance.</p>
-                            <div class="wk-service-tags">
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">Mobile App Development</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Intuitive iOS &amp; Android apps engineered with Flutter and React Native.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
                                 <span class="wk-service-tag">iOS &amp; Android</span>
                                 <span class="wk-service-tag">Flutter</span>
-                                <span class="wk-service-tag">React Native</span>
                             </div>
                         </div>
-                        <span class="wk-service-link">Explore Mobile Apps &#8599;</span>
+                        <span class="wk-service-link">Explore Mobile &#8599;</span>
                     </a>
 
                     <!-- 4. UI/UX Designing -->
-                    <a href="ui-ux-designing" class="wk-service-card">
+                    <a href="ui-ux-designing" class="wk-spatial-card wk-service-card" data-cat="ai" data-x="255" data-y="125" data-z="-580">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">04 &bull; DESIGN</span>
                             </div>
-                            <h2 class="wk-service-title">UI/UX Designing</h2>
-                            <p class="wk-service-desc">Eye-soothing interfaces, design systems, and user-centered workflows that elevate product clarity and conversion.</p>
-                            <div class="wk-service-tags">
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">UI/UX Designing</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Eye-soothing interfaces, Figma design systems &amp; high-converting user journeys.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
                                 <span class="wk-service-tag">Figma</span>
                                 <span class="wk-service-tag">Design Systems</span>
-                                <span class="wk-service-tag">Prototyping</span>
                             </div>
                         </div>
-                        <span class="wk-service-link">Explore UI/UX Design &#8599;</span>
+                        <span class="wk-service-link">Explore UI/UX &#8599;</span>
                     </a>
 
                     <!-- 5. E-Commerce Development -->
-                    <a href="e-commerce-development" class="wk-service-card">
+                    <a href="e-commerce-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="-210" data-y="-125" data-z="-800">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">05 &bull; COMMERCE</span>
                             </div>
-                            <h2 class="wk-service-title">E-Commerce Development</h2>
-                            <p class="wk-service-desc">High-converting online stores with fast product discovery, secure checkout, and inventory management.</p>
-                            <div class="wk-service-tags">
-                                <span class="wk-service-tag">Shopify &amp; Custom</span>
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">E-Commerce Development</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Conversion-focused online stores with seamless checkout &amp; inventory management.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
+                                <span class="wk-service-tag">Shopify</span>
                                 <span class="wk-service-tag">Payments</span>
-                                <span class="wk-service-tag">Checkout UX</span>
                             </div>
                         </div>
-                        <span class="wk-service-link">Explore E-Commerce &#8599;</span>
+                        <span class="wk-service-link">Explore Store &#8599;</span>
                     </a>
 
                     <!-- 6. Lead Generation -->
-                    <a href="lead-generation" class="wk-service-card">
+                    <a href="lead-generation" class="wk-spatial-card wk-service-card" data-cat="growth" data-x="280" data-y="-40" data-z="-1020">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">06 &bull; GROWTH</span>
                             </div>
-                            <h2 class="wk-service-title">Lead Generation</h2>
-                            <p class="wk-service-desc">Targeted SEO, paid media, and conversion funnels engineered to bring qualified business inquiries consistently.</p>
-                            <div class="wk-service-tags">
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">Lead Generation</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Targeted SEO, paid media &amp; conversion funnels engineered for qualified inquiries.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
                                 <span class="wk-service-tag">SEO</span>
-                                <span class="wk-service-tag">Paid Campaigns</span>
-                                <span class="wk-service-tag">B2B Funnels</span>
+                                <span class="wk-service-tag">Paid Ads</span>
                             </div>
                         </div>
-                        <span class="wk-service-link">Explore Lead Gen &#8599;</span>
+                        <span class="wk-service-link">Explore Growth &#8599;</span>
                     </a>
 
                     <!-- 7. Quality Assurance -->
-                    <a href="quality-assurance" class="wk-service-card">
+                    <a href="quality-assurance" class="wk-spatial-card wk-service-card" data-cat="growth" data-x="-40" data-y="135" data-z="-1240">
                         <div>
-                            <div class="wk-service-top">
-                                <span class="wk-service-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                                </span>
+                            <div class="wk-spatial-head">
+                                <span class="wk-spatial-num">07 &bull; RELIABILITY</span>
                             </div>
-                            <h2 class="wk-service-title">Quality Assurance</h2>
-                            <p class="wk-service-desc">Comprehensive manual and automated testing so every release ships fast, secure, and bug-free across devices.</p>
-                            <div class="wk-service-tags">
+                            <h2 class="wk-spatial-title" style="margin-top:10px;">Quality Assurance</h2>
+                            <p class="wk-spatial-desc" style="margin-top:8px;">Manual &amp; automated testing so every release ships fast, secure, and bug-free.</p>
+                            <div class="wk-service-tags" style="margin-top:12px;">
                                 <span class="wk-service-tag">Functional QA</span>
-                                <span class="wk-service-tag">Performance</span>
                                 <span class="wk-service-tag">Cross-Device</span>
                             </div>
                         </div>
@@ -353,6 +504,82 @@
                 btn.parentElement.classList.toggle('open');
             });
         });
+
+        // 3D Spatial Z-Depth Services Explorer (Scroll = Zoom, Cursor = Pan & Tilt)
+        (function () {
+            const wrap = document.getElementById('wkExploreWrap');
+            const world = document.getElementById('wkSpatialWorld');
+            const hud = document.getElementById('wkExploreHud');
+            const cards = Array.from(document.querySelectorAll('.wk-spatial-card'));
+            if (!wrap || !world || !cards.length) return;
+
+            let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+            let curCamZ = 0;
+            let hoveredCard = null;
+
+            window.addEventListener('mousemove', (e) => {
+                targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+
+            cards.forEach(c => {
+                c.addEventListener('mouseenter', () => { hoveredCard = c; });
+                c.addEventListener('mouseleave', () => { if (hoveredCard === c) hoveredCard = null; });
+            });
+
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+            function tick() {
+                requestAnimationFrame(tick);
+                if (window.innerWidth <= 900) return;
+
+                curMX += (targetMX - curMX) * 0.08;
+                curMY += (targetMY - curMY) * 0.08;
+
+                const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
+                const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
+                const targetCamZ = p * 1380;
+                curCamZ += (targetCamZ - curCamZ) * 0.1;
+
+                if (hud) {
+                    hud.style.opacity = clamp(1 - p * 3.5, 0.15, 1).toFixed(3);
+                }
+
+                // Subtle 3D world tilt toward cursor
+                world.style.transform = `rotateY(${(curMX * 6.5).toFixed(2)}deg) rotateX(${(-curMY * 4.5).toFixed(2)}deg)`;
+
+                cards.forEach((card, idx) => {
+                    const bx = parseFloat(card.dataset.x || '0');
+                    const by = parseFloat(card.dataset.y || '0');
+                    const bz = parseFloat(card.dataset.z || '0');
+                    const z = bz + curCamZ;
+
+                    // Pan slightly opposite cursor for parallax + local cursor tilt
+                    const px = bx - curMX * 78;
+                    const py = by - curMY * 48;
+                    const isHover = hoveredCard === card;
+                    const tiltY = isHover ? curMX * 14 : curMX * 6;
+                    const tiltX = isHover ? -curMY * 12 : -curMY * 4;
+
+                    let alpha = 1;
+                    let blur = 0;
+                    if (z < -260) {
+                        alpha = clamp(1 - (-260 - z) / 1050, 0.18, 1);
+                        blur = clamp((-260 - z) / 190, 0, 4.5);
+                    } else if (z > 240) {
+                        alpha = clamp(1 - (z - 240) / 220, 0, 1);
+                        blur = clamp((z - 240) / 60, 0, 5);
+                    }
+
+                    card.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+                    card.style.opacity = alpha.toFixed(3);
+                    card.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+                    card.style.pointerEvents = alpha > 0.25 ? 'auto' : 'none';
+                    card.style.zIndex = String(Math.round(1000 + z));
+                });
+            }
+            tick();
+        })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
         <span class="wk-whatsapp-dot"></span>
