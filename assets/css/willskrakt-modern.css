@@ -111,31 +111,51 @@ a {
     display: block;
 }
 
-/* Smooth Apple-like split logo motion on scroll (keeps exact logo.svg) */
+/* Slow, clean Apple-like logo morph on scroll: gentle W emblem -> wordmark */
+@keyframes wkLogoMarkWave {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-2.5px) scale(1.03);
+    }
+}
+
 .wk-logo-mark,
 .wk-logo-word {
     position: absolute;
     left: 0;
     top: 1px;
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
+    transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity, filter;
 }
 
 .wk-logo-mark {
-    clip-path: inset(0 77% 0 0);
+    clip-path: inset(0 75.5% 0 0);
+    opacity: 1;
+    animation: wkLogoMarkWave 5.5s ease-in-out infinite;
 }
 
 .wk-logo-word {
-    clip-path: inset(0 0 0 23.5%);
+    clip-path: inset(0 0 0 26%);
+    opacity: 0;
+    transform: translateX(-28px) scale(0.96);
+    filter: blur(4px);
+    pointer-events: none;
 }
 
 .wk-header.is-scrolled .wk-logo-mark {
-    transform: translateX(-14px) scale(0.92);
+    animation: none;
+    transform: translateX(-16px) scale(0.88);
     opacity: 0;
+    filter: blur(5px);
 }
 
 .wk-header.is-scrolled .wk-logo-word {
-    transform: translateX(-42px);
+    opacity: 1;
+    transform: translateX(-46px) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
 }
 
 .wk-nav {
@@ -152,18 +172,41 @@ a {
 }
 
 .wk-nav-link {
+    position: relative;
     font-size: 14.5px;
     font-weight: 500;
     color: var(--wk-text);
-    transition: color 0.2s ease, opacity 0.2s ease;
+    padding: 4px 0;
+    transition: color 0.25s ease;
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
+.wk-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #2B4DFF 0%, #731BB7 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .wk-nav-link:hover,
+.wk-nav-link:focus-visible,
 .wk-nav-link.active {
-    color: var(--wk-primary);
+    color: var(--wk-text);
+}
+
+.wk-nav-link:hover::after,
+.wk-nav-link:focus-visible::after,
+.wk-nav-link.active::after {
+    transform: scaleX(1);
 }
 
 /* Services dropdown */

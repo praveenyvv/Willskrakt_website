@@ -29,6 +29,97 @@
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <script src="assets/js/wk-logo-motion.js" defer></script>
     <style>
+        /* Minimal Luxury W-Emblem Opening Preloader */
+        #wkPreloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #F6F7FA;
+            background-image: radial-gradient(circle at 50% 45%, rgba(43, 77, 255, 0.06) 0%, rgba(115, 27, 183, 0.03) 42%, rgba(246, 247, 250, 0) 78%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wkPreloader.is-exit {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .wk-pre-emblem-wrap {
+            position: relative;
+            width: 82px;
+            height: 76px;
+            overflow: hidden;
+            animation: wkPreEmblemIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+        }
+
+        #wkPreloader.is-exit .wk-pre-emblem-wrap {
+            transform: translateY(-34px) scale(0.78);
+            opacity: 0;
+        }
+
+        .wk-pre-emblem-wrap img {
+            height: 74px;
+            width: auto;
+            max-width: none;
+            display: block;
+            clip-path: inset(0 75.5% 0 0);
+        }
+
+        .wk-pre-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+            transform: translateX(-120%);
+            animation: wkPreSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes wkPreEmblemIn {
+            0% { opacity: 0; transform: scale(0.84) translateY(14px); filter: blur(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        @keyframes wkPreSheen {
+            to { transform: translateX(140%); }
+        }
+
+        .wk-pre-line {
+            width: min(210px, 56vw);
+            height: 2px;
+            border-radius: 99px;
+            background: rgba(10, 13, 24, 0.08);
+            overflow: hidden;
+        }
+
+        .wk-pre-line-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #2B4DFF 0%, #731BB7 100%);
+            transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wk-pre-caption {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--wk-muted);
+            opacity: 0;
+            animation: wkPreCapIn 0.7s ease 0.2s forwards;
+        }
+
+        @keyframes wkPreCapIn {
+            to { opacity: 1; }
+        }
+
         /* 3D Particle Scroll-Driven Storytelling Stage */
         #wkParticleStage {
             position: fixed;
@@ -264,10 +355,331 @@
             flex-wrap: wrap;
         }
 
+        .wk-svc-visual-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 430px;
+        }
+
+        .wk-visual-stage {
+            position: relative;
+            width: min(390px, 84vw);
+            height: min(370px, 78vw);
+            perspective: 950px;
+        }
+
+        .wk-visual-item {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.92) translateY(16px);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .wk-visual-item.is-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .wk-visual-tilt {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .wk-visual-item img {
+            width: 94%;
+            height: 94%;
+            object-fit: contain;
+        }
+
+        /* 02 Laptop Website Template Mockup */
+        .wk-3d-laptop {
+            width: 330px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 28px 42px rgba(10, 13, 24, 0.16));
+        }
+
+        .wk-laptop-screen {
+            width: 300px;
+            height: 192px;
+            border-radius: 14px 14px 4px 4px;
+            background: #0F172A;
+            padding: 9px;
+            border: 2px solid #334155;
+        }
+
+        .wk-laptop-ui {
+            width: 100%;
+            height: 100%;
+            border-radius: 7px;
+            background: #F8FAFC;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        .wk-laptop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wk-laptop-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .wk-laptop-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #CBD5E1;
+        }
+
+        .wk-laptop-hero {
+            flex: 1;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2B4DFF 0%, #731BB7 100%);
+            padding: 12px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .wk-laptop-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .wk-laptop-card {
+            height: 36px;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .wk-laptop-base {
+            width: 334px;
+            height: 13px;
+            border-radius: 2px 2px 12px 12px;
+            background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 100%);
+            position: relative;
+        }
+
+        .wk-laptop-base::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 4px;
+            border-radius: 0 0 4px 4px;
+            background: #64748B;
+        }
+
+        /* 03 Mobile App Mockup */
+        .wk-3d-phone-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 28px 42px rgba(43, 77, 255, 0.18));
+        }
+
+        .wk-3d-phone {
+            width: 158px;
+            height: 304px;
+            border-radius: 28px;
+            background: #0A0D18;
+            padding: 9px;
+            border: 2px solid #334155;
+        }
+
+        .wk-phone-ui {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: #F6F7FA;
+            padding: 14px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .wk-phone-notch {
+            width: 46px;
+            height: 6px;
+            border-radius: 99px;
+            background: #0A0D18;
+            margin: 0 auto 2px;
+        }
+
+        .wk-phone-banner {
+            height: 76px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2B4DFF 0%, #731BB7 100%);
+            padding: 10px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .wk-phone-tile {
+            height: 44px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid rgba(10, 13, 24, 0.07);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wk-phone-float-pill {
+            position: absolute;
+            right: -54px;
+            top: 56px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(43, 77, 255, 0.16);
+            border-radius: 14px;
+            padding: 10px 13px;
+            box-shadow: 0 14px 28px rgba(10, 13, 24, 0.1);
+            font-size: 11px;
+            font-weight: 700;
+            color: #0A0D18;
+        }
+
+        /* 04 UI/UX Design Artboard */
+        .wk-3d-uiux {
+            position: relative;
+            width: 280px;
+            height: 240px;
+            filter: drop-shadow(0 24px 36px rgba(115, 27, 183, 0.16));
+        }
+
+        .wk-uiux-board {
+            width: 236px;
+            height: 176px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(43, 77, 255, 0.18);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wk-uiux-swatches {
+            display: flex;
+            gap: 8px;
+        }
+
+        .wk-uiux-swatches span {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+        }
+
+        .wk-uiux-float {
+            position: absolute;
+            right: 4px;
+            bottom: 10px;
+            width: 146px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2B4DFF 0%, #731BB7 100%);
+            color: #fff;
+            padding: 14px;
+            box-shadow: 0 18px 34px rgba(43, 77, 255, 0.28);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* 05 E-Commerce Store Card */
+        .wk-3d-ecom {
+            position: relative;
+            width: 250px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(10, 13, 24, 0.08);
+            padding: 16px;
+            box-shadow: 0 26px 48px rgba(10, 13, 24, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wk-ecom-thumb {
+            height: 118px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #E0E7FF 0%, #F3E8FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wk-ecom-btn {
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2B4DFF 0%, #731BB7 100%);
+            color: #fff;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* 06 Growth Analytics Sculpture */
+        .wk-3d-growth {
+            width: 270px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(43, 77, 255, 0.16);
+            padding: 20px;
+            box-shadow: 0 26px 48px rgba(43, 77, 255, 0.14);
+        }
+
+        .wk-growth-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            height: 132px;
+            padding-top: 12px;
+        }
+
+        .wk-growth-bar {
+            flex: 1;
+            border-radius: 10px 10px 4px 4px;
+            background: linear-gradient(180deg, #2B4DFF 0%, #731BB7 100%);
+        }
+
         .wk-svc-caption-card {
-            align-self: end;
-            justify-self: center;
-            margin-top: 340px;
+            margin-top: 12px;
             padding: 10px 18px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.85);
@@ -337,8 +749,12 @@
                 min-height: 210px;
             }
             .wk-svc-visual-slot {
-                min-height: 220px !important;
-                align-items: flex-end !important;
+                min-height: 270px;
+            }
+            .wk-visual-stage {
+                width: 280px;
+                height: 245px;
+                transform: scale(0.76);
             }
             .wk-svc-caption-card {
                 margin-top: 0;
@@ -350,9 +766,99 @@
                 bottom: 84px;
             }
         }
+
+        /* Interactive Gravity Spheres + Water Splash Section */
+        .wk-gravity-section {
+            position: relative;
+            min-height: 600px;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(10, 13, 24, 0.06);
+            border-bottom: 1px solid rgba(10, 13, 24, 0.06);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 90px 24px 150px;
+            user-select: none;
+        }
+
+        #wkGravityCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        #wkGravityCanvas.is-dragging {
+            cursor: grabbing;
+        }
+
+        .wk-gravity-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 680px;
+            pointer-events: none;
+        }
+
+        .wk-gravity-title {
+            font-size: clamp(2.4rem, 5.4vw, 4.35rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.02;
+            color: var(--wk-ink);
+            margin-bottom: 18px;
+        }
+
+        .wk-gravity-sub {
+            font-size: clamp(1rem, 1.3vw, 1.15rem);
+            line-height: 1.65;
+            color: var(--wk-muted);
+            max-width: 540px;
+            margin: 0 auto 28px;
+        }
+
+        .wk-gravity-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .wk-gravity-actions a {
+            pointer-events: auto;
+        }
+
+        .wk-gravity-hint {
+            margin-top: 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(10, 13, 24, 0.36);
+        }
+
+        @media (max-width: 700px) {
+            .wk-gravity-section {
+                min-height: 520px;
+                padding: 72px 20px 140px;
+            }
+        }
     </style>
 </head>
 <body class="wk-modern">
+    <!-- Minimal W-Emblem Opening Preloader -->
+    <div id="wkPreloader" aria-hidden="true">
+        <div class="wk-pre-emblem-wrap">
+            <img src="assets/img/logo.svg" alt="">
+            <span class="wk-pre-sheen"></span>
+        </div>
+        <div class="wk-pre-line"><div class="wk-pre-line-fill" id="wkPreFill"></div></div>
+        <div class="wk-pre-caption">THE MOTTO FOR INNOVATION</div>
+    </div>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -508,8 +1014,133 @@
                             </div>
                         </div>
 
-                        <div class="wk-svc-visual-slot" style="display:flex;justify-content:center;align-items:center;min-height:420px;">
-                            <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Video Frame</div>
+                        <div class="wk-svc-visual-slot">
+                            <div class="wk-visual-stage" id="wkVisualStage">
+                                <!-- 01: AI Video Marketing -->
+                                <div class="wk-visual-item is-visible" data-visual-idx="0">
+                                    <div class="wk-visual-tilt">
+                                        <img src="assets/img/ai-presenter.png" alt="AI Video Marketing Virtual Presenter">
+                                    </div>
+                                </div>
+
+                                <!-- 02: Web Development (Laptop Website Template) -->
+                                <div class="wk-visual-item" data-visual-idx="1">
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-3d-laptop">
+                                            <div class="wk-laptop-screen">
+                                                <div class="wk-laptop-ui">
+                                                    <div class="wk-laptop-nav">
+                                                        <div class="wk-laptop-dots"><span></span><span></span><span></span></div>
+                                                        <div style="width:46px;height:6px;border-radius:99px;background:#E2E8F0;"></div>
+                                                    </div>
+                                                    <div class="wk-laptop-hero">
+                                                        <div style="font-size:8px;letter-spacing:0.12em;opacity:0.85;">WILLSKRAKT STUDIO</div>
+                                                        <div style="font-size:13px;font-weight:800;line-height:1.15;">Scalable Web Apps &amp; Brand Experiences</div>
+                                                        <div style="width:64px;height:14px;border-radius:99px;background:rgba(255,255,255,0.24);margin-top:4px;"></div>
+                                                    </div>
+                                                    <div class="wk-laptop-cards">
+                                                        <div class="wk-laptop-card"><div style="width:60%;height:5px;border-radius:99px;background:#2B4DFF;"></div><div style="width:85%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
+                                                        <div class="wk-laptop-card"><div style="width:55%;height:5px;border-radius:99px;background:#731BB7;"></div><div style="width:80%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
+                                                        <div class="wk-laptop-card"><div style="width:65%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:75%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="wk-laptop-base"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 03: Mobile App Development -->
+                                <div class="wk-visual-item" data-visual-idx="2">
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-3d-phone-wrap">
+                                            <div class="wk-3d-phone">
+                                                <div class="wk-phone-ui">
+                                                    <div class="wk-phone-notch"></div>
+                                                    <div class="wk-phone-banner">
+                                                        <div style="font-size:8px;opacity:0.85;">iOS &bull; Android</div>
+                                                        <div style="font-size:12px;font-weight:800;">Live App Suite</div>
+                                                    </div>
+                                                    <div class="wk-phone-tile">
+                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(43,77,255,0.14);"></span>
+                                                        <div style="flex:1;"><div style="width:70%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:45%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
+                                                    </div>
+                                                    <div class="wk-phone-tile">
+                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(115,27,183,0.14);"></span>
+                                                        <div style="flex:1;"><div style="width:62%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:50%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
+                                                    </div>
+                                                    <div class="wk-phone-tile">
+                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(16,185,129,0.16);"></span>
+                                                        <div style="flex:1;"><div style="width:76%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:40%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="wk-phone-float-pill">60fps Native UX</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 04: UI/UX Designing -->
+                                <div class="wk-visual-item" data-visual-idx="3">
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-3d-uiux">
+                                            <div class="wk-uiux-board">
+                                                <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#2B4DFF;">DESIGN SYSTEM</div>
+                                                <div class="wk-uiux-swatches">
+                                                    <span style="background:#2B4DFF;"></span>
+                                                    <span style="background:#731BB7;"></span>
+                                                    <span style="background:#0A0D18;"></span>
+                                                    <span style="background:#E2E8F0;"></span>
+                                                </div>
+                                                <div style="height:10px;width:82%;border-radius:99px;background:#E2E8F0;"></div>
+                                                <div style="height:10px;width:58%;border-radius:99px;background:#F1F5F9;"></div>
+                                            </div>
+                                            <div class="wk-uiux-float">
+                                                <div style="opacity:0.85;font-size:9px;margin-bottom:4px;">FIGMA PROTOTYPE</div>
+                                                <div style="font-size:14px;font-weight:800;">Clarity First</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 05: E-Commerce Development -->
+                                <div class="wk-visual-item" data-visual-idx="4">
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-3d-ecom">
+                                            <div class="wk-ecom-thumb">
+                                                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2B4DFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                            </div>
+                                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                                <div>
+                                                    <div style="font-size:13px;font-weight:800;color:#0A0D18;">High-Converting Store</div>
+                                                    <div style="font-size:11px;color:#64748B;">Instant Checkout &bull; Payments</div>
+                                                </div>
+                                                <span style="font-size:12px;font-weight:800;color:#2B4DFF;">1-Click</span>
+                                            </div>
+                                            <div class="wk-ecom-btn">Complete Order &rarr;</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 06: Lead Generation & Growth -->
+                                <div class="wk-visual-item" data-visual-idx="5">
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-3d-growth">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                                                <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#64748B;">QUALIFIED LEADS</span>
+                                                <span style="font-size:12px;font-weight:800;color:#10B981;background:rgba(16,185,129,0.12);padding:4px 10px;border-radius:99px;">+184% ROI</span>
+                                            </div>
+                                            <div class="wk-growth-bars">
+                                                <div class="wk-growth-bar" style="height:34%;"></div>
+                                                <div class="wk-growth-bar" style="height:52%;"></div>
+                                                <div class="wk-growth-bar" style="height:74%;"></div>
+                                                <div class="wk-growth-bar" style="height:100%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Virtual Presenter</div>
                         </div>
                     </div>
                 </section>
@@ -540,6 +1171,22 @@
                         <div class="wk-stat-label">Cost Saved with AI Video</div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- 3.5 INTERACTIVE GRAVITY SPHERES + WATER SPLASH -->
+        <section class="wk-gravity-section" id="wkGravitySection">
+            <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
+            <div class="wk-gravity-content">
+                <h2 class="wk-gravity-title">Get seen everywhere.</h2>
+                <p class="wk-gravity-sub">
+                    From AI video storytelling to search visibility and scalable digital products, we help brands capture attention and convert.
+                </p>
+                <div class="wk-gravity-actions">
+                    <a href="contact" class="wk-btn-primary">Start a Project &#8599;</a>
+                    <a href="services" class="wk-btn-ghost-dark">Explore Services</a>
+                </div>
+                <div class="wk-gravity-hint">Drag or toss spheres into the water</div>
             </div>
         </section>
 
@@ -591,18 +1238,6 @@
             </div>
         </section>
 
-        <!-- 5. CTA BAND -->
-        <section class="wk-section wk-section--dark" style="text-align:center;">
-            <div class="wk-container">
-                <div class="wk-eyebrow">Work With Us</div>
-                <h2 class="wk-h2" style="max-width:720px;margin:0 auto 18px;">Ready to build something scalable and memorable?</h2>
-                <p class="wk-lead" style="margin:0 auto 32px;">Talk directly with our 10-member team in Hyderabad or apply to join our growing engineering &amp; design crew.</p>
-                <div class="wk-hero-actions" style="justify-content:center;">
-                    <a href="contact" class="wk-btn-primary">Start a Project &#8599;</a>
-                    <a href="careers" class="wk-btn-ghost-light">Explore Careers (2 Open Roles)</a>
-                </div>
-            </div>
-        </section>
         </div>
     </main>
 
@@ -653,6 +1288,24 @@
     </footer>
 
     <script>
+        // Minimal W-Emblem Preloader Reveal
+        (function () {
+            const pre = document.getElementById('wkPreloader');
+            const fill = document.getElementById('wkPreFill');
+            if (!pre) return;
+            requestAnimationFrame(() => {
+                if (fill) fill.style.width = '100%';
+            });
+            const dismiss = () => {
+                setTimeout(() => {
+                    pre.classList.add('is-exit');
+                    setTimeout(() => { pre.style.display = 'none'; }, 1000);
+                }, 1050);
+            };
+            if (document.readyState === 'complete') dismiss();
+            else window.addEventListener('load', dismiss, { once: true });
+        })();
+
         // Header scroll state & mobile drawer
         const header = document.getElementById('wkHeader');
         window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 12));
@@ -713,12 +1366,12 @@
             if (!wrap || !scene1 || !scene2 || !scene3) return;
 
             const SVC_LABELS = [
-                '01 • AI Video Frame',
-                '02 • Code Architecture',
-                '03 • Mobile Interface',
-                '04 • Design System Grid',
-                '05 • Commerce Cube',
-                '06 • Growth Trajectory'
+                '01 • AI Virtual Presenter',
+                '02 • Web Template Showcase',
+                '03 • Mobile App Experience',
+                '04 • UI/UX Design System',
+                '05 • E-Commerce Storefront',
+                '06 • Growth & Lead Analytics'
             ];
 
             dots.forEach(dot => {
@@ -852,47 +1505,29 @@
                 return arr;
             }
 
-            function buildServiceTargets(cx) {
-                const s0 = sampleLine([
-                    [-1.6, 0.95, 1.6, 0.95], [1.6, 0.95, 1.6, -0.95],
-                    [1.6, -0.95, -1.6, -0.95], [-1.6, -0.95, -1.6, 0.95],
-                    [-0.4, 0.5, 0.6, 0], [0.6, 0, -0.4, -0.5], [-0.4, -0.5, -0.4, 0.5]
-                ], cx, 0.1, 1.05);
+            function buildHaloTarget(cx) {
+                const arr = new Float32Array(COUNT * 3);
+                for (let i = 0; i < COUNT; i++) {
+                    const a = Math.random() * Math.PI * 2;
+                    const ring = i % 2 === 0 ? 2.15 : 2.48;
+                    const r = ring + (Math.random() - 0.5) * 0.2;
+                    const tilt = i % 2 === 0 ? 0.35 : -0.28;
+                    arr[i * 3] = cx + Math.cos(a) * r;
+                    arr[i * 3 + 1] = Math.sin(a) * r * tilt + 0.15 + (Math.random() - 0.5) * 0.15;
+                    arr[i * 3 + 2] = Math.sin(a) * r * 0.85;
+                }
+                return arr;
+            }
 
-                const s1 = sampleLine([
-                    [-0.75, 0.65, -1.55, 0], [-1.55, 0, -0.75, -0.65],
-                    [0.75, 0.65, 1.55, 0], [1.55, 0, 0.75, -0.65],
-                    [0.25, 0.85, -0.25, -0.85]
-                ], cx, 0.1, 1.05);
-
-                const s2 = sampleLine([
-                    [-0.85, 1.55, 0.85, 1.55], [0.85, 1.55, 0.85, -1.55],
-                    [0.85, -1.55, -0.85, -1.55], [-0.85, -1.55, -0.85, 1.55],
-                    [-0.55, 0.85, 0.55, 0.85], [-0.55, 0.2, 0.55, 0.2],
-                    [-0.55, -0.45, 0.55, -0.45], [-0.25, -1.25, 0.25, -1.25]
-                ], cx, 0.1, 0.95);
-
-                const s3 = sampleLine([
-                    [-1.3, 1.15, 1.3, 1.15], [1.3, 1.15, 1.3, -1.15],
-                    [1.3, -1.15, -1.3, -1.15], [-1.3, -1.15, -1.3, 1.15],
-                    [0, 1.15, 0, -1.15], [-1.3, 0, 1.3, 0],
-                    [-0.95, 0.75, -0.3, 0.75], [0.3, -0.45, 0.95, -0.45]
-                ], cx, 0.1, 1.05);
-
-                const s4 = sampleLine([
-                    [-1, 1, 1, 1, 1, 1], [1, 1, 1, -1, 1, 1], [1, -1, -1, -1, 1, 1], [-1, -1, -1, 1, 1, 1],
-                    [-1, 1, 1, 1, -1, -1], [1, 1, 1, -1, -1, -1], [1, -1, -1, -1, -1, -1], [-1, -1, -1, 1, -1, -1],
-                    [-1, 1, -1, 1, 1, -1], [1, 1, 1, 1, 1, -1], [1, -1, 1, -1, 1, -1], [-1, -1, -1, -1, 1, -1]
-                ], cx, 0.1, 0.95);
-
-                const s5 = sampleLine([
-                    [-1.25, -1.1, -1.25, -0.35], [-0.55, -1.1, -0.55, 0.15],
-                    [0.15, -1.1, 0.15, 0.65], [0.85, -1.1, 0.85, 1.25],
-                    [-1.35, -1.1, 1.25, -1.1],
-                    [-1.2, -0.1, 0.85, 1.35], [0.85, 1.35, 0.35, 1.3], [0.85, 1.35, 0.9, 0.85]
-                ], cx, 0.1, 1.02);
-
-                return [s0, s1, s2, s3, s4, s5];
+            function buildServiceTargets() {
+                // Disperse particles like a calm, luminous starfield across 3D space
+                const arr = new Float32Array(COUNT * 3);
+                for (let i = 0; i < COUNT; i++) {
+                    arr[i * 3] = (Math.random() - 0.5) * 14;
+                    arr[i * 3 + 1] = (Math.random() - 0.5) * 8.5;
+                    arr[i * 3 + 2] = (Math.random() - 0.5) * 6 - 0.4;
+                }
+                return [arr, arr, arr, arr, arr, arr];
             }
 
             if (canvas && typeof THREE !== 'undefined') {
@@ -915,7 +1550,7 @@
                             posSphere[i * 3 + 2] *= 0.65;
                         }
                     }
-                    posServices = buildServiceTargets(isMobile ? 0 : 2.2);
+                    posServices = buildServiceTargets(isMobile ? 0 : 2.42);
                     if (isMobile) {
                         posServices.forEach(sArr => {
                             for (let i = 0; i < COUNT; i++) {
@@ -1028,15 +1663,32 @@
                         targetA = posIntro;
                         targetB = posScatter;
                         blend = smoothstep(0.01, 0.125, p);
-                    } else if (p < 0.37) {
+                    } else if (p < 0.34) {
                         targetA = posScatter;
                         targetB = posSphere;
                         blend = smoothstep(0.14, 0.21, p);
                     } else {
-                        targetA = posServices[activeSvc];
+                        targetA = posSphere;
                         targetB = posServices[activeSvc];
-                        blend = 0;
+                        blend = smoothstep(0.32, 0.39, p);
                     }
+
+                    const visualItems = document.querySelectorAll('.wk-visual-item');
+                    const showScene3Visuals = s3Alpha > 0.15;
+                    visualItems.forEach((item, idx) => {
+                        const isVis = showScene3Visuals && idx === activeSvc;
+                        item.classList.toggle('is-visible', isVis);
+                        if (isVis) {
+                            const tiltEl = item.querySelector('.wk-visual-tilt');
+                            if (tiltEl) {
+                                const ry = (mouseX * 13).toFixed(2);
+                                const rx = (-mouseY * 9).toFixed(2);
+                                const tx = (mouseX * 10).toFixed(1);
+                                const ty = (mouseY * 6).toFixed(1);
+                                tiltEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg)`;
+                            }
+                        }
+                    });
 
                     const arr = posAttr.array;
                     for (let i = 0; i < COUNT * 3; i++) {
@@ -1045,15 +1697,369 @@
                     }
                     posAttr.needsUpdate = true;
 
-                    const targetRotY = mouseX * 0.14 + (p >= 0.18 ? Math.sin(time * 0.45) * 0.22 : 0);
-                    const targetRotX = -mouseY * 0.10 + (p >= 0.48 ? Math.cos(time * 0.35) * 0.08 : 0);
+                    const targetRotY = p >= 0.34 ? mouseX * 0.24 : (mouseX * 0.14 + (p >= 0.14 ? Math.sin(time * 0.45) * 0.22 : 0));
+                    const targetRotX = p >= 0.34 ? -mouseY * 0.16 : (-mouseY * 0.10);
                     points.rotation.y += (targetRotY - points.rotation.y) * 0.06;
                     points.rotation.x += (targetRotX - points.rotation.x) * 0.06;
+
+                    const starMix = smoothstep(0.34, 0.40, p);
+                    const baseSize = isMobile ? 0.036 : 0.056;
+                    const starSize = isMobile ? 0.068 : 0.088;
+                    points.material.size = baseSize + (starSize - baseSize) * starMix;
+                    points.material.opacity = 0.95 - starMix * 0.37;
 
                     renderer.render(threeScene, camera);
                 }
             }
             animate();
+        })();
+
+        // Interactive Gravity Spheres + Live Water Spring-Wave & Splash Engine
+        (function () {
+            const section = document.getElementById('wkGravitySection');
+            const canvas = document.getElementById('wkGravityCanvas');
+            if (!section || !canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let W = 0, H = 0, waterY = 0;
+            const COLS = 110;
+            const heights = new Float32Array(COLS);
+            const velocities = new Float32Array(COLS);
+            const droplets = [];
+            let balls = [];
+            let dropped = false;
+
+            function svgImg(svg) {
+                const img = new Image();
+                img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+                return img;
+            }
+
+            const ICONS = [
+                // 1. Google G
+                {
+                    bg: '#F8FAFF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4c-7.7 0-14.3 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>')
+                },
+                // 2. YouTube
+                {
+                    bg: '#FFF8F8',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FF0000" d="M43.2 14.1c-.5-1.8-1.9-3.2-3.7-3.7C36.2 9.5 24 9.5 24 9.5s-12.2 0-15.5.9c-1.8.5-3.2 1.9-3.7 3.7C4 17.4 4 24 4 24s0 6.6.8 9.9c.5 1.8 1.9 3.2 3.7 3.7 3.3.9 15.5.9 15.5.9s12.2 0 15.5-.9c1.8-.5 3.2-1.9 3.7-3.7.8-3.3.8-9.9.8-9.9s0-6.6-.8-9.9z"/><path fill="#FFFFFF" d="M20 30V18l10.5 6L20 30z"/></svg>')
+                },
+                // 3. Instagram
+                {
+                    bg: '#FFF7FB',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><radialGradient id="ig" cx="19" cy="40" r="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FD5"/><stop offset=".3" stop-color="#FF543E"/><stop offset=".7" stop-color="#C837AB"/><stop offset="1" stop-color="#3771C8"/></radialGradient></defs><rect width="38" height="38" x="5" y="5" rx="10" fill="url(#ig)"/><rect width="24" height="24" x="12" y="12" rx="6.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.5" cy="16.5" r="1.8" fill="#fff"/></svg>')
+                },
+                // 4. AI / ChatGPT Spark
+                {
+                    bg: '#F4F7FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="ai" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2B4DFF"/><stop offset="1" stop-color="#731BB7"/></linearGradient></defs><path fill="url(#ai)" d="M24 4c1.6 10.2 9.8 18.4 20 20-10.2 1.6-18.4 9.8-20 20-1.6-10.2-9.8-18.4-20-20 10.2-1.6 18.4-9.8 20-20z"/><circle cx="37" cy="11" r="3" fill="#2B4DFF"/></svg>')
+                },
+                // 5. Chrome / Web
+                {
+                    bg: '#F5FAFF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#4CAF50"/><path fill="#FFC107" d="M24 14h17.3A20 20 0 0 1 24 44l8.7-15A10 10 0 0 0 24 14z"/><path fill="#EA4335" d="M24 4a20 20 0 0 1 17.3 10H24a10 10 0 0 0-8.7 5L6.7 14A20 20 0 0 1 24 4z"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="7.5" fill="#1976D2"/></svg>')
+                },
+                // 6. Google Analytics
+                {
+                    bg: '#FFFBF2',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="31" y="7" width="9" height="34" rx="4.5" fill="#F9AB00"/><rect x="19.5" y="19" width="9" height="22" rx="4.5" fill="#E37400"/><circle cx="12.5" cy="36.5" r="4.5" fill="#E37400"/></svg>')
+                },
+                // 7. Shopify / E-Commerce
+                {
+                    bg: '#F3FCF6',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#95BF47" d="M37 13.5s-.2-1.5-1.5-1.5h-4.2c-.6-3.4-3-6-6.3-6s-5.7 2.6-6.3 6h-4.2c-1.3 0-1.5 1.5-1.5 1.5L10 38.5c0 1.9 1.6 3.5 3.5 3.5h21c1.9 0 3.5-1.6 3.5-3.5L37 13.5z"/><path fill="none" stroke="#5E8E3E" stroke-width="2.6" d="M19 12a5 5 0 0 1 10 0"/><path fill="#fff" d="M26.5 23.2c-.7-.4-1.5-.6-2.3-.6-1.1 0-1.7.5-1.7 1.1 0 .7.6 1 1.9 1.5 2.1.8 3.2 1.9 3.2 3.8 0 2.5-2 4.1-4.8 4.1-1.5 0-3-.5-4-1.2l1-2.3c.8.6 1.9 1 3 1 1.2 0 1.9-.5 1.9-1.2s-.6-1.1-2-1.6c-2-.7-3.1-1.8-3.1-3.7 0-2.3 1.9-3.9 4.6-3.9 1.3 0 2.6.3 3.5.9l-1.2 2.1z"/></svg>')
+                },
+                // 8. Google Maps Pin
+                {
+                    bg: '#F7F9FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 5c-7.7 0-14 6.3-14 14 0 3.2 1.1 6.2 2.9 8.6L24 43l11.1-15.4c1.8-2.4 2.9-5.4 2.9-8.6 0-7.7-6.3-14-14-14z"/><circle cx="24" cy="19" r="6.5" fill="#fff"/><circle cx="24" cy="19" r="3.5" fill="#1976D2"/></svg>')
+                }
+            ];
+
+            function initBalls() {
+                const mobile = W < 700;
+                const count = mobile ? 6 : 8;
+                balls = [];
+                for (let i = 0; i < count; i++) {
+                    const r = mobile ? (34 + (i % 3) * 5) : (48 + (i % 3) * 7);
+                    const spreadX = (W * 0.12) + (i / Math.max(1, count - 1)) * (W * 0.76);
+                    balls.push({
+                        x: spreadX + (Math.random() - 0.5) * 30,
+                        y: -r - 60 - i * 75,
+                        vx: (Math.random() - 0.5) * 2.4,
+                        vy: 0,
+                        r,
+                        angle: (Math.random() - 0.5) * 0.4,
+                        va: (Math.random() - 0.5) * 0.02,
+                        icon: ICONS[i % ICONS.length],
+                        inWater: false
+                    });
+                }
+            }
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = section.clientWidth;
+                H = section.clientHeight;
+                waterY = H - 108;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (!balls.length) initBalls();
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const io = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !dropped) {
+                    dropped = true;
+                }
+            }, { threshold: 0.18 });
+            io.observe(section);
+
+            function spawnSplash(x, strength) {
+                const col = Math.max(1, Math.min(COLS - 2, Math.floor((x / W) * COLS)));
+                velocities[col] += strength * 1.4;
+                velocities[col - 1] += strength * 0.85;
+                velocities[col + 1] += strength * 0.85;
+
+                const count = Math.min(18, Math.max(6, Math.floor(Math.abs(strength) * 0.9)));
+                for (let i = 0; i < count; i++) {
+                    droplets.push({
+                        x: x + (Math.random() - 0.5) * 24,
+                        y: waterY - 2,
+                        vx: (Math.random() - 0.5) * 5.2,
+                        vy: -Math.random() * Math.min(10, Math.abs(strength) * 0.55) - 2.2,
+                        r: 1.8 + Math.random() * 2.6,
+                        alpha: 0.85
+                    });
+                }
+            }
+
+            // Mouse / Touch Interaction (push on hover, grab & throw on drag)
+            let dragBall = null;
+            let pointerX = -9999, pointerY = -9999, lastPX = 0, lastPY = 0;
+
+            function getLocalPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const pt = e.touches ? e.touches[0] : e;
+                return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                const pos = getLocalPos(e);
+                pointerX = lastPX = pos.x;
+                pointerY = lastPY = pos.y;
+                for (let i = balls.length - 1; i >= 0; i--) {
+                    const b = balls[i];
+                    if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 8) {
+                        dragBall = b;
+                        canvas.classList.add('is-dragging');
+                        canvas.setPointerCapture(e.pointerId);
+                        break;
+                    }
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                const pos = getLocalPos(e);
+                lastPX = pointerX;
+                lastPY = pointerY;
+                pointerX = pos.x;
+                pointerY = pos.y;
+                if (dragBall) {
+                    dragBall.x = pos.x;
+                    dragBall.y = pos.y;
+                    dragBall.vx = (pos.x - lastPX) * 0.85;
+                    dragBall.vy = (pos.y - lastPY) * 0.85;
+                }
+            });
+
+            const releaseDrag = () => {
+                dragBall = null;
+                canvas.classList.remove('is-dragging');
+            };
+            canvas.addEventListener('pointerup', releaseDrag);
+            canvas.addEventListener('pointercancel', releaseDrag);
+            canvas.addEventListener('pointerleave', () => { pointerX = -9999; pointerY = -9999; });
+
+            function drawSphereIcon(b) {
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                ctx.rotate(b.angle);
+
+                // Soft drop shadow + glossy 3D sphere shading
+                ctx.shadowColor = 'rgba(10, 13, 24, 0.14)';
+                ctx.shadowBlur = 22;
+                ctx.shadowOffsetY = 10;
+
+                const grad = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.32, b.r * 0.08, 0, 0, b.r);
+                grad.addColorStop(0, '#FFFFFF');
+                grad.addColorStop(0.7, b.icon.bg);
+                grad.addColorStop(1, '#E2E8F0');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Real full-color vector brand icon inside each glossy sphere
+                const s = b.r * 0.56;
+                if (b.icon.img && b.icon.img.complete) {
+                    ctx.drawImage(b.icon.img, -s, -s, s * 2, s * 2);
+                }
+
+                ctx.restore();
+            }
+
+            function step() {
+                requestAnimationFrame(step);
+                ctx.clearRect(0, 0, W, H);
+
+                // Update physics once section is visible
+                if (dropped) {
+                    const g = 0.42;
+                    for (let i = 0; i < balls.length; i++) {
+                        const b = balls[i];
+                        if (b === dragBall) continue;
+
+                        b.vy += g;
+
+                        // Gentle hover push
+                        const dxM = b.x - pointerX;
+                        const dyM = b.y - pointerY;
+                        const distM = Math.hypot(dxM, dyM);
+                        if (distM > 0 && distM < b.r + 42) {
+                            const push = (1 - distM / (b.r + 42)) * 1.35;
+                            b.vx += (dxM / distM) * push;
+                            b.vy += (dyM / distM) * push * 0.6;
+                        }
+
+                        // Water buoyancy + splash detection
+                        const wasIn = b.inWater;
+                        b.inWater = b.y + b.r > waterY;
+                        if (b.inWater && !wasIn && Math.abs(b.vy) > 1.8) {
+                            spawnSplash(b.x, Math.min(18, b.vy * 1.15));
+                        }
+                        if (b.inWater) {
+                            const submerged = Math.min(1, (b.y + b.r - waterY) / (b.r * 1.4));
+                            b.vy -= submerged * 0.68; // Buoyant lift
+                            b.vx *= 0.94;
+                            b.vy *= 0.92;
+                            b.va *= 0.94;
+                        } else {
+                            b.vx *= 0.996;
+                        }
+
+                        b.x += b.vx;
+                        b.y += b.vy;
+                        b.angle += b.va + b.vx * 0.004;
+
+                        // Floor & walls
+                        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.7; }
+                        if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.7; }
+                        if (b.y + b.r > H - 6) {
+                            b.y = H - 6 - b.r;
+                            b.vy *= -0.45;
+                            b.vx *= 0.88;
+                        }
+                    }
+
+                    // Elastic ball-to-ball collisions
+                    for (let i = 0; i < balls.length; i++) {
+                        for (let j = i + 1; j < balls.length; j++) {
+                            const a = balls[i], b = balls[j];
+                            const dx = b.x - a.x, dy = b.y - a.y;
+                            const dist = Math.hypot(dx, dy);
+                            const minDist = a.r + b.r;
+                            if (dist > 0 && dist < minDist) {
+                                const nx = dx / dist, ny = dy / dist;
+                                const overlap = (minDist - dist) * 0.5;
+                                if (a !== dragBall) { a.x -= nx * overlap; a.y -= ny * overlap; }
+                                if (b !== dragBall) { b.x += nx * overlap; b.y += ny * overlap; }
+                                const dvx = a.vx - b.vx, dvy = a.vy - b.vy;
+                                const impact = dvx * nx + dvy * ny;
+                                if (impact > 0) {
+                                    const imp = impact * 0.78;
+                                    if (a !== dragBall) { a.vx -= imp * nx; a.vy -= imp * ny; }
+                                    if (b !== dragBall) { b.vx += imp * nx; b.vy += imp * ny; }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Draw spheres
+                for (let i = 0; i < balls.length; i++) drawSphereIcon(balls[i]);
+
+                // Update 1D spring water wave
+                const k = 0.025, damp = 0.965, spread = 0.22;
+                for (let i = 0; i < COLS; i++) {
+                    const force = -k * heights[i];
+                    velocities[i] = (velocities[i] + force) * damp;
+                    heights[i] += velocities[i];
+                }
+                for (let pass = 0; pass < 2; pass++) {
+                    for (let i = 0; i < COLS; i++) {
+                        if (i > 0) velocities[i - 1] += spread * (heights[i] - heights[i - 1]);
+                        if (i < COLS - 1) velocities[i + 1] += spread * (heights[i] - heights[i + 1]);
+                    }
+                }
+
+                // Draw translucent Willskrakt blue-purple water surface
+                ctx.beginPath();
+                ctx.moveTo(0, H);
+                for (let i = 0; i < COLS; i++) {
+                    const x = (i / (COLS - 1)) * W;
+                    const y = waterY + heights[i];
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(W, H);
+                ctx.closePath();
+
+                const wGrad = ctx.createLinearGradient(0, waterY - 10, 0, H);
+                wGrad.addColorStop(0, 'rgba(43, 77, 255, 0.16)');
+                wGrad.addColorStop(1, 'rgba(115, 27, 183, 0.24)');
+                ctx.fillStyle = wGrad;
+                ctx.fill();
+
+                // Glossy water meniscus line
+                ctx.beginPath();
+                for (let i = 0; i < COLS; i++) {
+                    const x = (i / (COLS - 1)) * W;
+                    const y = waterY + heights[i];
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = 'rgba(43, 77, 255, 0.45)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Draw & update splash droplets
+                for (let i = droplets.length - 1; i >= 0; i--) {
+                    const d = droplets[i];
+                    d.vy += 0.34;
+                    d.x += d.vx;
+                    d.y += d.vy;
+                    d.alpha -= 0.022;
+                    if (d.alpha <= 0 || d.y > waterY + 20) {
+                        droplets.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = `rgba(43, 77, 255, ${d.alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            step();
         })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">

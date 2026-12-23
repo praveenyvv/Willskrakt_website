@@ -10,8 +10,8 @@
             const src = origImg.getAttribute('src') || 'assets/img/logo.svg';
             const alt = origImg.getAttribute('alt') || 'Willskrakt';
             logoLink.innerHTML = `
-                <img src="${src}" alt="${alt}" class="wk-logo-mark" aria-hidden="true">
-                <img src="${src}" alt="${alt}" class="wk-logo-word">
+                <img src="${src}" alt="${alt}" class="wk-logo-mark">
+                <img src="${src}" alt="${alt}" class="wk-logo-word" aria-hidden="true">
             `;
         }
         const onScroll = () => {
