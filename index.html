@@ -1016,12 +1016,8 @@
 
                         <div class="wk-svc-visual-slot">
                             <div class="wk-visual-stage" id="wkVisualStage">
-                                <!-- 01: AI Video Marketing -->
-                                <div class="wk-visual-item is-visible" data-visual-idx="0">
-                                    <div class="wk-visual-tilt">
-                                        <img src="assets/img/ai-presenter.png" alt="AI Video Marketing Virtual Presenter">
-                                    </div>
-                                </div>
+                                <!-- 01: AI Video Marketing (Formed directly by 14,000 Three.js particles) -->
+                                <div class="wk-visual-item is-visible" data-visual-idx="0"></div>
 
                                 <!-- 02: Web Development (Laptop Website Template) -->
                                 <div class="wk-visual-item" data-visual-idx="1">
@@ -1391,7 +1387,7 @@
             const isMobile = window.innerWidth <= 900;
             let renderer = null, threeScene = null, camera = null, points = null;
             let posAttr = null, currentPos = null;
-            const COUNT = isMobile ? 6000 : 14000;
+            const COUNT = isMobile ? 14000 : 38000;
             let posIntro, posScatter, posSphere, posServices;
             let mouseX = 0, mouseY = 0;
 
@@ -1406,8 +1402,8 @@
                 const g = c.getContext('2d');
                 const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
                 grad.addColorStop(0, 'rgba(255,255,255,1)');
-                grad.addColorStop(0.35, 'rgba(255,255,255,0.85)');
-                grad.addColorStop(0.7, 'rgba(255,255,255,0.2)');
+                grad.addColorStop(0.68, 'rgba(255,255,255,0.96)');
+                grad.addColorStop(0.88, 'rgba(255,255,255,0.45)');
                 grad.addColorStop(1, 'rgba(255,255,255,0)');
                 g.fillStyle = grad;
                 g.fillRect(0, 0, 64, 64);
@@ -1519,7 +1515,7 @@
                 return arr;
             }
 
-            function buildServiceTargets() {
+            function buildStarfieldTarget() {
                 // Disperse particles like a calm, luminous starfield across 3D space
                 const arr = new Float32Array(COUNT * 3);
                 for (let i = 0; i < COUNT; i++) {
@@ -1527,7 +1523,76 @@
                     arr[i * 3 + 1] = (Math.random() - 0.5) * 8.5;
                     arr[i * 3 + 2] = (Math.random() - 0.5) * 6 - 0.4;
                 }
-                return [arr, arr, arr, arr, arr, arr];
+                return arr;
+            }
+
+            function buildServiceTargets(cx) {
+                const stars = buildStarfieldTarget();
+                const presenterFallback = buildSphereTargets(cx);
+                return [presenterFallback, stars, stars, stars, stars, stars];
+            }
+
+            let colorAttr = null;
+            let colorBrand = null;
+            let colorPresenter = null;
+
+            function loadPresenterParticles(cx, cy) {
+                const img = new Image();
+                img.onload = function () {
+                    const cw = 260, ch = 260;
+                    const c = document.createElement('canvas');
+                    c.width = cw; c.height = ch;
+                    const ctx = c.getContext('2d');
+                    ctx.clearRect(0, 0, cw, ch);
+                    ctx.drawImage(img, 0, 0, cw, ch);
+                    const data = ctx.getImageData(0, 0, cw, ch).data;
+
+                    const pts = [];
+                    const scale = isMobile ? 2.85 : 3.95;
+                    for (let y = 0; y < ch; y++) {
+                        for (let x = 0; x < cw; x++) {
+                            const idx = (y * cw + x) * 4;
+                            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                            const lum = (r + g + b) / 3;
+                            // Skip outer studio off-white background & bright edge halo pixels
+                            const isInnerShirt = y > ch * 0.60 && x > cw * 0.37 && x < cw * 0.61;
+                            if (!isInnerShirt && lum > 205 && Math.max(r, g, b) - Math.min(r, g, b) < 28) continue;
+                            if (y > ch * 0.90 && Math.random() > (1 - (y - ch * 0.90) / (ch * 0.10))) continue;
+
+                            // Bold, rich color depth (no chalky/pale washout)
+                            const dr = Math.pow(r / 255, 1.42) * 0.88;
+                            const dg = Math.pow(g / 255, 1.46) * 0.84;
+                            const db = Math.pow(b / 255, 1.38) * 0.88;
+                            pts.push([
+                                cx + (x / cw - 0.5) * scale,
+                                cy + (0.5 - y / ch) * scale,
+                                (1 - lum / 255) * 0.35 - 0.10,
+                                dr, dg, db
+                            ]);
+                        }
+                    }
+
+                    for (let j = pts.length - 1; j > 0; j--) {
+                        const k = Math.floor(Math.random() * (j + 1));
+                        const tmp = pts[j]; pts[j] = pts[k]; pts[k] = tmp;
+                    }
+
+                    if (!pts.length || !posServices) return;
+                    const pArr = new Float32Array(COUNT * 3);
+                    const cArr = new Float32Array(COUNT * 3);
+                    for (let i = 0; i < COUNT; i++) {
+                        const pt = pts[i % pts.length];
+                        pArr[i * 3] = pt[0] + (Math.random() - 0.5) * 0.012;
+                        pArr[i * 3 + 1] = pt[1] + (Math.random() - 0.5) * 0.012;
+                        pArr[i * 3 + 2] = pt[2] + (Math.random() - 0.5) * 0.025;
+                        cArr[i * 3] = pt[3];
+                        cArr[i * 3 + 1] = pt[4];
+                        cArr[i * 3 + 2] = pt[5];
+                    }
+                    posServices[0] = pArr;
+                    colorPresenter = cArr;
+                };
+                img.src = 'assets/img/ai-presenter.jpg';
             }
 
             if (canvas && typeof THREE !== 'undefined') {
@@ -1550,16 +1615,8 @@
                             posSphere[i * 3 + 2] *= 0.65;
                         }
                     }
-                    posServices = buildServiceTargets(isMobile ? 0 : 2.42);
-                    if (isMobile) {
-                        posServices.forEach(sArr => {
-                            for (let i = 0; i < COUNT; i++) {
-                                sArr[i * 3] *= 0.62;
-                                sArr[i * 3 + 1] = sArr[i * 3 + 1] * 0.62 - 1.15;
-                                sArr[i * 3 + 2] *= 0.62;
-                            }
-                        });
-                    }
+                    posServices = buildServiceTargets(isMobile ? 0 : 2.38);
+                    loadPresenterParticles(isMobile ? 0 : 2.38, isMobile ? -0.95 : 0.14);
 
                     const geom = new THREE.BufferGeometry();
                     currentPos = new Float32Array(posIntro);
@@ -1576,9 +1633,11 @@
                         colors[i * 3 + 2] = col.b;
                     }
 
+                    colorBrand = new Float32Array(colors);
                     posAttr = new THREE.BufferAttribute(currentPos, 3);
+                    colorAttr = new THREE.BufferAttribute(colors, 3);
                     geom.setAttribute('position', posAttr);
-                    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                    geom.setAttribute('color', colorAttr);
 
                     const mat = new THREE.PointsMaterial({
                         size: isMobile ? 0.036 : 0.056,
@@ -1667,10 +1726,14 @@
                         targetA = posScatter;
                         targetB = posSphere;
                         blend = smoothstep(0.14, 0.21, p);
-                    } else {
+                    } else if (p < 0.44 || activeSvc === 0) {
                         targetA = posSphere;
-                        targetB = posServices[activeSvc];
+                        targetB = posServices[0];
                         blend = smoothstep(0.32, 0.39, p);
+                    } else {
+                        targetA = posServices[0];
+                        targetB = posServices[activeSvc];
+                        blend = smoothstep(0.45, 0.49, p);
                     }
 
                     const visualItems = document.querySelectorAll('.wk-visual-item');
@@ -1697,16 +1760,28 @@
                     }
                     posAttr.needsUpdate = true;
 
-                    const targetRotY = p >= 0.34 ? mouseX * 0.24 : (mouseX * 0.14 + (p >= 0.14 ? Math.sin(time * 0.45) * 0.22 : 0));
-                    const targetRotX = p >= 0.34 ? -mouseY * 0.16 : (-mouseY * 0.10);
+                    // Morph particle colors smoothly between brand palette and presenter portrait
+                    if (colorAttr && colorBrand && colorPresenter) {
+                        const cArr = colorAttr.array;
+                        const usePresenterColor = p >= 0.34 && activeSvc === 0;
+                        const targetC = usePresenterColor ? colorPresenter : colorBrand;
+                        for (let i = 0; i < COUNT * 3; i++) {
+                            cArr[i] += (targetC[i] - cArr[i]) * 0.09;
+                        }
+                        colorAttr.needsUpdate = true;
+                    }
+
+                    const isPresenterView = p >= 0.35 && activeSvc === 0;
+                    const targetRotY = isPresenterView ? mouseX * 0.08 : (p >= 0.34 ? mouseX * 0.24 : (mouseX * 0.14 + (p >= 0.14 ? Math.sin(time * 0.45) * 0.22 : 0)));
+                    const targetRotX = isPresenterView ? -mouseY * 0.06 : (p >= 0.34 ? -mouseY * 0.16 : (-mouseY * 0.10));
                     points.rotation.y += (targetRotY - points.rotation.y) * 0.06;
                     points.rotation.x += (targetRotX - points.rotation.x) * 0.06;
 
-                    const starMix = smoothstep(0.34, 0.40, p);
-                    const baseSize = isMobile ? 0.036 : 0.056;
-                    const starSize = isMobile ? 0.068 : 0.088;
+                    const starMix = (p >= 0.44 && activeSvc >= 1) ? smoothstep(0.44, 0.49, p) : 0;
+                    const baseSize = isPresenterView ? (isMobile ? 0.062 : 0.084) : (isMobile ? 0.036 : 0.056);
+                    const starSize = isMobile ? 0.072 : 0.092;
                     points.material.size = baseSize + (starSize - baseSize) * starMix;
-                    points.material.opacity = 0.95 - starMix * 0.37;
+                    points.material.opacity = (isPresenterView ? 1.0 : 0.95) - starMix * 0.45;
 
                     renderer.render(threeScene, camera);
                 }
