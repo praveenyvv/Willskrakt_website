@@ -151,7 +151,310 @@
             font-weight: 700;
             margin-bottom: 16px;
         }
+        /* Meridian-style Meet the Founders (staggered scroll-unveil & parallax) */
+        .wk-fo-section {
+            padding: clamp(72px, 9vw, 128px) 0;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+        .wk-fo-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.72fr 1fr;
+            gap: clamp(20px, 3.2vw, 44px);
+            align-items: center;
+        }
+        .wk-fo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(155deg, #EEF2FF 0%, #F5F3FF 52%, #E8ECF8 100%);
+            border: 1px solid rgba(17, 19, 26, 0.08);
+            aspect-ratio: 3 / 4.25;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 24px 60px rgba(17, 19, 26, 0.08);
+            transform: translate3d(0, var(--fo-py, 0px), 0) scale(1.06);
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+            will-change: transform, opacity;
+        }
+        .wk-fo-card.is-in {
+            opacity: 1;
+            transform: translate3d(0, var(--fo-py, 0px), 0) scale(1);
+        }
+        .wk-fo-card--right {
+            margin-top: 72px;
+            background: linear-gradient(155deg, #F3E8FF 0%, #EEF2FF 55%, #E5E9F6 100%);
+        }
+        .wk-fo-avatar {
+            width: 92px;
+            height: 92px;
+            border-radius: 26px;
+            background: var(--wk-grad);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 18px 40px rgba(43, 77, 255, 0.24);
+            margin-bottom: 14px;
+        }
+        .wk-fo-ph-tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--wk-muted);
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px dashed rgba(17, 19, 26, 0.16);
+        }
+        .wk-fo-caption {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(17, 19, 26, 0.08);
+            border-radius: 14px;
+            padding: 14px 18px;
+        }
+        .wk-fo-name {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--wk-ink);
+            line-height: 1.2;
+        }
+        .wk-fo-role {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--wk-primary);
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .wk-fo-center {
+            text-align: center;
+            padding: 16px 8px;
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+        }
+        .wk-fo-center.is-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .wk-fo-title {
+            font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.04;
+            color: var(--wk-ink);
+            margin-bottom: 14px;
+        }
+        .wk-fo-sub {
+            font-size: 15.5px;
+            color: var(--wk-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .wk-fo-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--wk-ink);
+            background: #F6F7FA;
+            border: 1px solid rgba(17, 19, 26, 0.08);
+            padding: 7px 14px;
+            border-radius: 999px;
+        }
+
+        /* Meridian-style "Sites we built" Browser-Tab + Mobile Showcase */
+        .wk-hwt-section {
+            padding: clamp(72px, 8vw, 118px) 0 clamp(88px, 10vw, 136px);
+            background: #F6F7FA;
+        }
+        .wk-hwt-grid {
+            display: grid;
+            grid-template-columns: 0.78fr 1.22fr;
+            gap: clamp(32px, 5vw, 64px);
+            align-items: center;
+        }
+        .wk-hwt-heading {
+            font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            color: var(--wk-ink);
+            margin-bottom: 22px;
+        }
+        .wk-hwt-client {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--wk-ink);
+            margin-bottom: 6px;
+        }
+        .wk-hwt-meta {
+            font-size: 15px;
+            color: var(--wk-muted);
+            margin-bottom: 14px;
+        }
+        .wk-hwt-url {
+            display: inline-block;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--wk-ink);
+            margin-bottom: 26px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: rgba(17, 19, 26, 0.25);
+        }
+        .wk-hwt-url:hover {
+            color: var(--wk-primary);
+            text-decoration-color: var(--wk-primary);
+        }
+        .wk-hwt-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 700;
+            padding: 12px 14px 12px 22px;
+            border-radius: 999px;
+            box-shadow: 0 12px 28px rgba(29, 78, 216, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wk-hwt-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(29, 78, 216, 0.36);
+        }
+        .wk-hwt-cta-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: #1D4ED8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .wk-hwt-stage {
+            position: relative;
+            padding-right: 34px;
+            padding-bottom: 34px;
+        }
+        .wk-hwt-win {
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 1px solid rgba(17, 19, 26, 0.1);
+            box-shadow: 0 28px 68px rgba(17, 19, 26, 0.11);
+            overflow: hidden;
+        }
+        .wk-hwt-tabbar {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            background: #ECEEF3;
+            padding: 10px 12px 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .wk-hwt-tabbar::-webkit-scrollbar { display: none; }
+        .wk-hwt-tab {
+            border: none;
+            background: transparent;
+            color: #5B6170;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 9px 15px;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .wk-hwt-tab:hover {
+            color: var(--wk-ink);
+        }
+        .wk-hwt-tab[aria-selected="true"] {
+            background: #FFFFFF;
+            color: var(--wk-ink);
+            font-weight: 700;
+            box-shadow: 0 -2px 10px rgba(17, 19, 26, 0.04);
+        }
+        .wk-hwt-viewport {
+            position: relative;
+            height: 360px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+        .wk-hwt-scroll-track {
+            will-change: transform;
+            animation: wkHwtTour 14s linear infinite;
+        }
+        @keyframes wkHwtTour {
+            0% { transform: translateY(0%); }
+            100% { transform: translateY(-50%); }
+        }
+        .wk-hwt-phone {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 158px;
+            height: 310px;
+            background: #0F172A;
+            border-radius: 26px;
+            padding: 8px;
+            box-shadow: 0 24px 52px rgba(10, 13, 24, 0.28);
+            border: 2px solid #27324B;
+            z-index: 3;
+        }
+        .wk-hwt-phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #FFFFFF;
+            position: relative;
+        }
+        .wk-hwt-phone-notch {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 10px;
+            border-radius: 99px;
+            background: #0F172A;
+            z-index: 4;
+        }
         @media (max-width: 960px) {
+            .wk-fo-grid, .wk-hwt-grid {
+                grid-template-columns: 1fr;
+            }
+            .wk-fo-card--right {
+                margin-top: 0;
+            }
+            .wk-hwt-stage {
+                padding-right: 16px;
+                padding-bottom: 24px;
+            }
+            .wk-hwt-phone {
+                width: 124px;
+                height: 245px;
+            }
             .wk-about-grid, .wk-process-grid {
                 grid-template-columns: 1fr;
             }
@@ -222,100 +525,74 @@
             </div>
         </section>
 
-        <!-- WHO WE ARE -->
-        <section class="wk-section">
+        <!-- MEET THE FOUNDERS (Meridian-style staggered scroll unveil & parallax) -->
+        <section class="wk-fo-section" id="founders">
             <div class="wk-container">
-                <div class="wk-about-grid">
-                    <div>
-                        <div class="wk-eyebrow">Who We Are</div>
-                        <h2 class="wk-h2">Small, senior-led, and built for real business outcomes.</h2>
-                        <p class="wk-lead" style="margin-bottom:18px;">
-                            We are a focused <strong>team of 10 members</strong> &mdash; engineers, UI/UX designers, AI video creators, QA specialists, and growth strategists &mdash; collaborating directly with founders and enterprise teams.
-                        </p>
-                        <p class="wk-lead">
-                            We build scalable web and mobile applications, conversion-ready e-commerce platforms, and eye-soothing designs tailored for diverse industrial sectors, from manufacturing and real estate to healthcare, retail, and SaaS.
-                        </p>
-                        <div class="wk-sector-pills">
-                            <span class="wk-sector-pill">Industrial &amp; Manufacturing</span>
-                            <span class="wk-sector-pill">Real Estate</span>
-                            <span class="wk-sector-pill">E-Commerce &amp; Retail</span>
-                            <span class="wk-sector-pill">Healthcare</span>
-                            <span class="wk-sector-pill">Startups &amp; SaaS</span>
+                <div class="wk-fo-grid">
+                    <!-- Left Portrait Placeholder: Bhargavi J -->
+                    <div class="wk-fo-card wk-fo-card--left" id="wkFoLeft">
+                        <div class="wk-fo-avatar">BJ</div>
+                        <span class="wk-fo-ph-tag">[ Photo Placeholder &mdash; Bhargavi J ]</span>
+                        <div class="wk-fo-caption">
+                            <div class="wk-fo-name">Bhargavi J</div>
+                            <div class="wk-fo-role">CEO &amp; Co-Founder</div>
                         </div>
                     </div>
 
-                    <div class="wk-about-card">
-                        <div class="wk-eyebrow">Our Journey</div>
-                        <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
-                            <div>
-                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">2024 &mdash; The Beginning</h3>
-                                <p style="font-size:14.5px;color:var(--wk-muted);">Launched in Hyderabad with a clear mission: deliver reliable, modern websites and digital products without agency bloat.</p>
-                            </div>
-                            <div style="border-top:1px solid var(--wk-border);padding-top:18px;">
-                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Growth &amp; Industrial Expansion</h3>
-                                <p style="font-size:14.5px;color:var(--wk-muted);">Expanded into mobile apps, UI/UX design systems, QA, and performance lead generation for 15+ clients across industries.</p>
-                            </div>
-                            <div style="border-top:1px solid var(--wk-border);padding-top:18px;">
-                                <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Today &mdash; AI-First Studio</h3>
-                                <p style="font-size:14.5px;color:var(--wk-muted);">Launched our AI Video Marketing division alongside scalable full-stack engineering to give brands studio-grade speed and quality.</p>
-                            </div>
+                    <!-- Center Copy (reveals smoothly on scroll between the two portraits) -->
+                    <div class="wk-fo-center" id="wkFoCenter">
+                        <h2 class="wk-fo-title">Meet the founders</h2>
+                        <p class="wk-fo-sub">We started Willskrakt in Hyderabad to build scalable applications, industrial-grade designs, and AI video marketing.</p>
+                        <span class="wk-fo-pill">10-Member Studio &bull; Est. 2024</span>
+                    </div>
+
+                    <!-- Right Portrait Placeholder: Ramu (staggered lower) -->
+                    <div class="wk-fo-card wk-fo-card--right" id="wkFoRight">
+                        <div class="wk-fo-avatar">R</div>
+                        <span class="wk-fo-ph-tag">[ Photo Placeholder &mdash; Ramu ]</span>
+                        <div class="wk-fo-caption">
+                            <div class="wk-fo-name">Ramu</div>
+                            <div class="wk-fo-role">Managing Director &amp; Co-Founder</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- LEADERSHIP & KEY TEAM (3 IMAGE PLACEHOLDERS) -->
-        <section class="wk-section wk-section--white">
+        <!-- SITES WE BUILT (Meridian-style browser-tab + overlapping mobile showcase) -->
+        <section class="wk-hwt-section" id="sitesWeBuilt">
             <div class="wk-container">
-                <div class="wk-section-head">
-                    <div>
-                        <div class="wk-eyebrow">Leadership &amp; Growth</div>
-                        <h2 class="wk-h2">The people leading Willskrakt forward.</h2>
-                        <p class="wk-lead">Backed by a tight-knit 10-member team, our leadership works hands-on with every client from strategy through launch.</p>
+                <div class="wk-hwt-grid">
+                    <div class="wk-hwt-side">
+                        <h2 class="wk-hwt-heading">Sites we built</h2>
+                        <div class="wk-hwt-client" id="wkHwtName">Stripe</div>
+                        <div class="wk-hwt-meta" id="wkHwtMeta">Global Fintech &amp; Payments Platform</div>
+                        <a href="https://stripe.com" target="_blank" rel="noopener" class="wk-hwt-url" id="wkHwtUrl">stripe.com</a>
+                        <div>
+                            <a href="services" class="wk-hwt-cta">
+                                <span>See all our work</span>
+                                <span class="wk-hwt-cta-icon">&#8594;</span>
+                            </a>
+                        </div>
                     </div>
-                    <a href="careers" class="wk-btn-ghost-dark">Join our 10-member team &#8599;</a>
-                </div>
 
-                <div class="wk-team-grid">
-                    <!-- 1. Bhargavi J -->
-                    <article class="wk-leader-card">
-                        <div class="wk-leader-photo-placeholder">
-                            <div class="wk-leader-initials">BJ</div>
-                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Bhargavi J ]</span>
+                    <div class="wk-hwt-stage">
+                        <div class="wk-hwt-win">
+                            <div class="wk-hwt-tabbar" role="tablist" aria-label="Featured Websites">
+                                <button class="wk-hwt-tab" role="tab" aria-selected="true" data-site-idx="0">Stripe</button>
+                                <button class="wk-hwt-tab" role="tab" aria-selected="false" data-site-idx="1">Linear</button>
+                                <button class="wk-hwt-tab" role="tab" aria-selected="false" data-site-idx="2">Vercel</button>
+                                <button class="wk-hwt-tab" role="tab" aria-selected="false" data-site-idx="3">Loom</button>
+                                <button class="wk-hwt-tab" role="tab" aria-selected="false" data-site-idx="4">Figma</button>
+                            </div>
+                            <div class="wk-hwt-viewport" id="wkHwtDesktop"></div>
                         </div>
-                        <div class="wk-leader-body">
-                            <div class="wk-leader-role">CEO &amp; Co-Founder</div>
-                            <h3 class="wk-leader-name">Bhargavi J</h3>
-                            <p class="wk-leader-bio">Guides Willskrakt&rsquo;s long-term vision, client partnerships, and design-first culture &mdash; ensuring every product and AI campaign delivers measurable business value.</p>
-                        </div>
-                    </article>
 
-                    <!-- 2. Ramu -->
-                    <article class="wk-leader-card">
-                        <div class="wk-leader-photo-placeholder">
-                            <div class="wk-leader-initials">R</div>
-                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Ramu ]</span>
+                        <div class="wk-hwt-phone" aria-hidden="true">
+                            <div class="wk-hwt-phone-notch"></div>
+                            <div class="wk-hwt-phone-screen" id="wkHwtMobile"></div>
                         </div>
-                        <div class="wk-leader-body">
-                            <div class="wk-leader-role">Managing Director &amp; Co-Founder</div>
-                            <h3 class="wk-leader-name">Ramu</h3>
-                            <p class="wk-leader-bio">Leads technical architecture, scalable application engineering, and delivery excellence across web, mobile, and industrial sector solutions.</p>
-                        </div>
-                    </article>
-
-                    <!-- 3. Praveen Y -->
-                    <article class="wk-leader-card">
-                        <div class="wk-leader-photo-placeholder">
-                            <div class="wk-leader-initials">PY</div>
-                            <span class="wk-leader-placeholder-txt">[ Photo Placeholder &mdash; Praveen Y ]</span>
-                        </div>
-                        <div class="wk-leader-body">
-                            <div class="wk-leader-role">Business Development Manager</div>
-                            <h3 class="wk-leader-name">Praveen Y</h3>
-                            <p class="wk-leader-bio">Drives strategic brand building, client relationships, industry outreach, and high-impact project growth across AI video, web, and digital marketing.</p>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -398,6 +675,229 @@
         const mobileBtn = document.getElementById('wkMobileBtn');
         const mobileDrawer = document.getElementById('wkMobileDrawer');
         if (mobileBtn && mobileDrawer) mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+
+        // Meridian-style "Meet the founders" scroll unveil & vertical parallax
+        (function () {
+            const section = document.getElementById('founders');
+            const leftCard = document.getElementById('wkFoLeft');
+            const rightCard = document.getElementById('wkFoRight');
+            const centerEl = document.getElementById('wkFoCenter');
+            if (!section || !leftCard || !rightCard || !centerEl) return;
+
+            function updateFounders() {
+                const rect = section.getBoundingClientRect();
+                const vh = window.innerHeight || 800;
+                const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+                if (rect.top < vh * 0.88) {
+                    leftCard.classList.add('is-in');
+                    rightCard.classList.add('is-in');
+                }
+                if (rect.top < vh * 0.68) {
+                    centerEl.classList.add('is-in');
+                }
+                const pLeft = ((0.5 - progress) * 28).toFixed(1);
+                const pRight = ((0.5 - progress) * 44).toFixed(1);
+                leftCard.style.setProperty('--fo-py', `${pLeft}px`);
+                rightCard.style.setProperty('--fo-py', `${pRight}px`);
+            }
+            window.addEventListener('scroll', updateFounders, { passive: true });
+            updateFounders();
+        })();
+
+        // Meridian-style "Sites we built" interactive browser tabs + mobile showcase
+        (function () {
+            const SITES = [
+                {
+                    name: 'Stripe',
+                    meta: 'Global Fintech & Payments Infrastructure',
+                    url: 'https://stripe.com',
+                    label: 'stripe.com',
+                    bg: 'linear-gradient(135deg, #635BFF 0%, #00D4FF 55%, #FF6B8B 100%)',
+                    accent: '#635BFF',
+                    headline: 'Financial infrastructure to grow your revenue.',
+                    sub: 'Accept payments, automate billing, and scale globally with developer-first APIs.',
+                    tag: 'Fintech Platform',
+                    f1: ['Global Checkout', '135+ currencies & local wallets.'],
+                    f2: ['Smart Billing', 'Automated subscriptions & invoicing.'],
+                    f3: ['Radar AI', 'Real-time fraud prevention built in.'],
+                    stat: '$1T+',
+                    statLabel: 'Annual payment volume processed'
+                },
+                {
+                    name: 'Linear',
+                    meta: 'Product & Engineering Issue Tracking',
+                    url: 'https://linear.app',
+                    label: 'linear.app',
+                    bg: 'linear-gradient(135deg, #0B0D14 0%, #1B2238 60%, #5E6AD2 100%)',
+                    accent: '#5E6AD2',
+                    headline: 'Built for the future of software teams.',
+                    sub: 'Streamline issues, sprints, and product roadmaps at keyboard-first speed.',
+                    tag: 'SaaS Workspace',
+                    dark: true,
+                    f1: ['Sub-50ms Sync', 'Instant local-first interactions.'],
+                    f2: ['Cycle Planning', 'Automated sprint velocity & triage.'],
+                    f3: ['Git Workflows', 'Two-way PR & branch automation.'],
+                    stat: '2.4x',
+                    statLabel: 'Faster release velocity for teams'
+                },
+                {
+                    name: 'Vercel',
+                    meta: 'Frontend Cloud & Edge Deployment',
+                    url: 'https://vercel.com',
+                    label: 'vercel.com',
+                    bg: 'linear-gradient(135deg, #000000 0%, #171717 65%, #2B4DFF 100%)',
+                    accent: '#2B4DFF',
+                    headline: 'Build and deploy the best web experiences.',
+                    sub: 'Instant global edge previews, Next.js optimization, and zero-config scaling.',
+                    tag: 'Cloud Platform',
+                    dark: true,
+                    f1: ['Edge Network', 'Global low-latency CDN routing.'],
+                    f2: ['Preview URLs', 'Live shareable builds on every PR.'],
+                    f3: ['Web Vitals', 'Real-time speed & Core Vitals tracking.'],
+                    stat: '99.99%',
+                    statLabel: 'Global edge uptime SLA'
+                },
+                {
+                    name: 'Loom',
+                    meta: 'Async Video Messaging & Collaboration',
+                    url: 'https://loom.com',
+                    label: 'loom.com',
+                    bg: 'linear-gradient(135deg, #625DF5 0%, #9D5CFF 60%, #FF7CE5 100%)',
+                    accent: '#625DF5',
+                    headline: 'One video is worth a thousand meetings.',
+                    sub: 'Record instant screen & camera walkthroughs to move projects forward faster.',
+                    tag: 'Video Product',
+                    f1: ['Instant Share', 'One-click link right after recording.'],
+                    f2: ['AI Summaries', 'Auto chapters, titles & action items.'],
+                    f3: ['Team Reactions', 'Timestamped comments & emoji feedback.'],
+                    stat: '25M+',
+                    statLabel: 'Async videos shared worldwide'
+                },
+                {
+                    name: 'Figma',
+                    meta: 'Collaborative Interface Design Platform',
+                    url: 'https://figma.com',
+                    label: 'figma.com',
+                    bg: 'linear-gradient(135deg, #1E1E1E 0%, #2C2C2C 55%, #0ACF83 100%)',
+                    accent: '#0ACF83',
+                    headline: 'How you design, align, and build together.',
+                    sub: 'Multiplayer design systems, interactive prototyping, and seamless dev handoff.',
+                    tag: 'Design Tool',
+                    dark: true,
+                    f1: ['Multiplayer', 'Real-time co-editing in the browser.'],
+                    f2: ['Design Tokens', 'Shared variables synced to code.'],
+                    f3: ['Dev Mode', 'Inspect CSS, spacing & assets fast.'],
+                    stat: '60fps',
+                    statLabel: 'Smooth WebGL canvas engine'
+                }
+            ];
+
+            const tabs = Array.from(document.querySelectorAll('.wk-hwt-tab'));
+            const nameEl = document.getElementById('wkHwtName');
+            const metaEl = document.getElementById('wkHwtMeta');
+            const urlEl = document.getElementById('wkHwtUrl');
+            const desktopEl = document.getElementById('wkHwtDesktop');
+            const mobileEl = document.getElementById('wkHwtMobile');
+            if (!tabs.length || !desktopEl || !mobileEl) return;
+
+            function renderSite(idx) {
+                const s = SITES[idx] || SITES[0];
+                tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+                if (nameEl) nameEl.textContent = s.name;
+                if (metaEl) metaEl.textContent = s.meta;
+                if (urlEl) {
+                    urlEl.textContent = s.label;
+                    urlEl.href = s.url;
+                }
+
+                const textCol = '#FFFFFF';
+                const cardBg = s.dark ? 'rgba(255,255,255,0.06)' : '#FFFFFF';
+                const cardBorder = s.dark ? 'rgba(255,255,255,0.1)' : 'rgba(17,19,26,0.08)';
+                const pageBg = s.dark ? '#0B0D14' : '#F8FAFC';
+                const inkCol = s.dark ? '#FFFFFF' : '#0A0D18';
+                const mutedCol = s.dark ? 'rgba(255,255,255,0.68)' : '#5B6170';
+
+                const desktopPage = `
+                    <div style="padding-bottom:4px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:${s.dark ? 'rgba(255,255,255,0.04)' : '#FFFFFF'};border-bottom:1px solid ${cardBorder};">
+                            <span style="font-weight:800;font-size:14px;">${s.name}</span>
+                            <div style="display:flex;gap:14px;font-size:11px;font-weight:600;color:${mutedCol};">
+                                <span>Products</span><span>Solutions</span><span>Pricing</span>
+                            </div>
+                        </div>
+                        <div style="margin:16px;border-radius:14px;background:${s.bg};padding:28px;color:${textCol};">
+                            <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,0.18);margin-bottom:12px;">${s.tag}</span>
+                            <h3 style="font-size:23px;font-weight:800;line-height:1.12;letter-spacing:-0.03em;max-width:340px;margin-bottom:10px;">${s.headline}</h3>
+                            <p style="font-size:12.5px;opacity:0.88;max-width:320px;line-height:1.5;margin-bottom:16px;">${s.sub}</p>
+                            <span style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#0A0D18;font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:99px;">Visit ${s.label} &rarr;</span>
+                        </div>
+                        <div style="padding:10px 16px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:12px;padding:14px;">
+                                <div style="width:24px;height:24px;border-radius:7px;background:${s.accent};margin-bottom:8px;"></div>
+                                <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${s.f1[0]}</div>
+                                <div style="font-size:10.5px;color:${mutedCol};line-height:1.4;">${s.f1[1]}</div>
+                            </div>
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:12px;padding:14px;">
+                                <div style="width:24px;height:24px;border-radius:7px;background:${s.accent};opacity:0.8;margin-bottom:8px;"></div>
+                                <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${s.f2[0]}</div>
+                                <div style="font-size:10.5px;color:${mutedCol};line-height:1.4;">${s.f2[1]}</div>
+                            </div>
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:12px;padding:14px;">
+                                <div style="width:24px;height:24px;border-radius:7px;background:${s.accent};opacity:0.65;margin-bottom:8px;"></div>
+                                <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${s.f3[0]}</div>
+                                <div style="font-size:10.5px;color:${mutedCol};line-height:1.4;">${s.f3[1]}</div>
+                            </div>
+                        </div>
+                        <div style="margin:0 16px 16px;padding:18px;border-radius:12px;background:${cardBg};border:1px solid ${cardBorder};display:flex;align-items:center;justify-content:space-between;">
+                            <div>
+                                <div style="font-size:10px;font-weight:700;color:${s.accent};text-transform:uppercase;letter-spacing:0.08em;">Impact</div>
+                                <div style="font-size:15px;font-weight:800;margin-top:2px;">${s.statLabel}</div>
+                            </div>
+                            <div style="font-size:20px;font-weight:800;color:${s.accent};">${s.stat}</div>
+                        </div>
+                        <div style="margin:0 16px 16px;padding:20px;border-radius:14px;background:${s.bg};color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;">
+                            <div style="font-size:14px;font-weight:800;">Ready to get started with ${s.name}?</div>
+                            <span style="background:#FFFFFF;color:#0A0D18;font-size:10.5px;font-weight:700;padding:7px 14px;border-radius:99px;">Launch &rarr;</span>
+                        </div>
+                    </div>
+                `;
+
+                const mobilePage = `
+                    <div style="padding:22px 10px 10px;">
+                        <div style="font-weight:800;font-size:12px;margin-bottom:8px;padding:0 2px;">${s.name}</div>
+                        <div style="border-radius:12px;background:${s.bg};padding:14px;color:#FFFFFF;margin-bottom:10px;">
+                            <div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;opacity:0.85;margin-bottom:5px;">${s.tag}</div>
+                            <div style="font-size:12.5px;font-weight:800;line-height:1.15;margin-bottom:6px;">${s.headline}</div>
+                            <div style="font-size:9px;opacity:0.86;line-height:1.35;margin-bottom:10px;">${s.sub}</div>
+                            <div style="background:#FFFFFF;color:#0A0D18;font-size:8.5px;font-weight:700;padding:5px 10px;border-radius:99px;text-align:center;">${s.label}</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:10px;padding:10px;">
+                                <div style="font-size:10px;font-weight:700;">${s.f1[0]}</div>
+                                <div style="font-size:8.5px;color:${mutedCol};margin-top:2px;">${s.f1[1]}</div>
+                            </div>
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:10px;padding:10px;">
+                                <div style="font-size:10px;font-weight:700;">${s.f2[0]}</div>
+                                <div style="font-size:8.5px;color:${mutedCol};margin-top:2px;">${s.f2[1]}</div>
+                            </div>
+                            <div style="background:${cardBg};border:1px solid ${cardBorder};border-radius:10px;padding:10px;">
+                                <div style="font-size:10px;font-weight:700;color:${s.accent};">${s.stat}</div>
+                                <div style="font-size:8.5px;color:${mutedCol};margin-top:2px;">${s.statLabel}</div>
+                            </div>
+                            <div style="border-radius:10px;background:${s.bg};padding:12px;color:#FFFFFF;text-align:center;font-size:9.5px;font-weight:700;">
+                                Explore ${s.name} &rarr;
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                desktopEl.innerHTML = `<div class="wk-hwt-scroll-track" style="background:${pageBg};color:${inkCol};">${desktopPage}${desktopPage}</div>`;
+                mobileEl.innerHTML = `<div class="wk-hwt-scroll-track" style="background:${pageBg};color:${inkCol};">${mobilePage}${mobilePage}</div>`;
+            }
+
+            tabs.forEach((tab, idx) => tab.addEventListener('click', () => renderSite(idx)));
+            renderSite(0);
+        })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
         <span class="wk-whatsapp-dot"></span>
