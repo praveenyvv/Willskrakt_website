@@ -29,43 +29,159 @@
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <script src="assets/js/wk-logo-motion.js" defer></script>
     <style>
-        /* Minimal Luxury W-Emblem Opening Preloader */
+        /* Minimal Luxury Frosted-Glass Split-Curtain Opening Preloader */
         #wkPreloader {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background-color: #F6F7FA;
-            background-image: radial-gradient(circle at 50% 45%, rgba(43, 77, 255, 0.06) 0%, rgba(115, 27, 183, 0.03) 42%, rgba(246, 247, 250, 0) 78%);
+            pointer-events: auto;
+            overflow: hidden;
+        }
+
+        #wkPreloader.is-exit {
+            pointer-events: none;
+        }
+
+        .wk-pre-slab {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background:
+                linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 35%, rgba(43, 77, 255, 0.025) 52%, rgba(255, 255, 255, 0.08) 74%, rgba(115, 27, 183, 0.025) 100%);
+            backdrop-filter: blur(2.5px) saturate(145%) contrast(1.06);
+            -webkit-backdrop-filter: blur(2.5px) saturate(145%) contrast(1.06);
+            overflow: hidden;
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.85s;
+            will-change: transform;
+        }
+
+        .wk-pre-slab--left {
+            left: 0;
+            box-shadow: 12px 0 28px rgba(10, 13, 24, 0.12);
+        }
+
+        .wk-pre-slab--right {
+            right: 0;
+            box-shadow: -12px 0 28px rgba(10, 13, 24, 0.12);
+        }
+
+        /* Sharp crystal-glass specular light glint sweeping across clear glass */
+        .wk-pre-slab::before {
+            content: '';
+            position: absolute;
+            inset: -25%;
+            background: linear-gradient(
+                114deg,
+                transparent 28%,
+                rgba(255, 255, 255, 0.62) 31%,
+                rgba(255, 255, 255, 0.06) 34%,
+                transparent 44%,
+                rgba(43, 77, 255, 0.05) 54%,
+                rgba(255, 255, 255, 0.48) 56.5%,
+                rgba(255, 255, 255, 0.04) 60%,
+                transparent 68%
+            );
+            transform: translateX(-42%);
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        #wkPreloader.is-lined .wk-pre-slab::before {
+            transform: translateX(10%);
+        }
+
+        #wkPreloader.is-exit .wk-pre-slab::before {
+            transform: translateX(52%);
+        }
+
+        /* Crisp optical glass bevel along each smooth cut edge */
+        .wk-pre-slab::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .wk-pre-slab--left::after {
+            right: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, #2B4DFF 35%, #FFFFFF 50%, #731BB7 65%, rgba(255, 255, 255, 0.25) 100%);
+        }
+
+        .wk-pre-slab--right::after {
+            left: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, #731BB7 35%, #FFFFFF 50%, #2B4DFF 65%, rgba(255, 255, 255, 0.25) 100%);
+        }
+
+        #wkPreloader.is-exit .wk-pre-slab::after {
+            opacity: 0.95;
+        }
+
+        #wkPreloader.is-exit .wk-pre-slab--left {
+            transform: translateX(-104%);
+            opacity: 0;
+        }
+
+        #wkPreloader.is-exit .wk-pre-slab--right {
+            transform: translateX(104%);
+            opacity: 0;
+        }
+
+        /* Smooth center-outward vertical slice (expands equally to top and bottom) */
+        .wk-pre-seam {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            transform: translateX(-50%) scaleY(0);
+            transform-origin: center center;
+            background: linear-gradient(180deg, rgba(43, 77, 255, 0.15) 0%, #2B4DFF 28%, #FFFFFF 50%, #731BB7 72%, rgba(115, 27, 183, 0.15) 100%);
+            box-shadow: 0 0 14px rgba(43, 77, 255, 0.45);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        #wkPreloader.is-lined .wk-pre-seam {
+            transform: translateX(-50%) scaleY(1);
+        }
+
+        #wkPreloader.is-exit .wk-pre-seam {
+            opacity: 0;
+        }
+
+        .wk-pre-center {
+            position: relative;
+            z-index: 3;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 22px;
-            transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform;
+            gap: 18px;
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        #wkPreloader.is-exit {
-            transform: translateY(-100%);
-            pointer-events: none;
+        #wkPreloader.is-exit .wk-pre-center {
+            opacity: 0;
+            transform: scale(0.92);
         }
 
         .wk-pre-emblem-wrap {
             position: relative;
-            width: 82px;
-            height: 76px;
+            width: 78px;
+            height: 74px;
             overflow: hidden;
-            animation: wkPreEmblemIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
-        }
-
-        #wkPreloader.is-exit .wk-pre-emblem-wrap {
-            transform: translateY(-34px) scale(0.78);
-            opacity: 0;
+            animation: wkPreEmblemIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .wk-pre-emblem-wrap img {
-            height: 74px;
+            height: 72px;
             width: auto;
             max-width: none;
             display: block;
@@ -75,35 +191,19 @@
         .wk-pre-sheen {
             position: absolute;
             inset: 0;
-            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.75) 50%, transparent 75%);
             transform: translateX(-120%);
-            animation: wkPreSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            animation: wkPreSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
             pointer-events: none;
         }
 
         @keyframes wkPreEmblemIn {
-            0% { opacity: 0; transform: scale(0.84) translateY(14px); filter: blur(6px); }
+            0% { opacity: 0; transform: scale(0.84) translateY(12px); filter: blur(6px); }
             100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
         }
 
         @keyframes wkPreSheen {
             to { transform: translateX(140%); }
-        }
-
-        .wk-pre-line {
-            width: min(210px, 56vw);
-            height: 2px;
-            border-radius: 99px;
-            background: rgba(10, 13, 24, 0.08);
-            overflow: hidden;
-        }
-
-        .wk-pre-line-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #2B4DFF 0%, #731BB7 100%);
-            transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .wk-pre-caption {
@@ -112,8 +212,11 @@
             letter-spacing: 0.32em;
             text-transform: uppercase;
             color: var(--wk-muted);
+            background: rgba(246, 247, 250, 0.85);
+            padding: 4px 12px;
+            border-radius: 99px;
             opacity: 0;
-            animation: wkPreCapIn 0.7s ease 0.2s forwards;
+            animation: wkPreCapIn 0.6s ease 0.15s forwards;
         }
 
         @keyframes wkPreCapIn {
@@ -134,7 +237,7 @@
 
         .wk-story-wrap {
             position: relative;
-            height: 760vh;
+            height: 1080vh;
             margin-top: -76px;
             z-index: 2;
         }
@@ -166,10 +269,20 @@
             pointer-events: auto;
         }
 
-        /* Scene 1: Thanos Snap Opening */
+        /* Scene 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres */
         .wk-scene-intro {
             flex-direction: column;
             text-align: center;
+            padding-bottom: 145px;
+        }
+
+        .wk-intro-fg {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
         }
 
         .wk-intro-kicker-row {
@@ -186,11 +299,27 @@
         }
 
         .wk-intro-particle-slot {
-            height: clamp(145px, 25vh, 235px);
-            margin: 10px 0;
+            height: clamp(130px, 22vh, 210px);
+            margin: 6px 0;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .wk-intro-solid-brand {
+            font-family: "Arial Black", "Plus Jakarta Sans", sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.85rem, 8.8vw, 7.6rem);
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: #0A0D18;
+            user-select: none;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .wk-intro-solid-brand.is-locked {
+            opacity: 1;
         }
 
         .wk-intro-motto {
@@ -204,9 +333,11 @@
 
         .wk-scroll-cue {
             position: absolute;
-            bottom: 44px;
+            bottom: 122px;
             left: 50%;
             transform: translateX(-50%);
+            z-index: 4;
+            pointer-events: none;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -321,7 +452,7 @@
 
         .wk-svc-spotlight-stage {
             position: relative;
-            min-height: 175px;
+            min-height: 235px;
         }
 
         .wk-svc-spotlight-card {
@@ -348,11 +479,19 @@
             letter-spacing: -0.035em;
             line-height: 1.08;
             color: var(--wk-ink);
-            margin-bottom: 24px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 14px;
             flex-wrap: wrap;
+        }
+
+        .wk-svc-spotlight-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--wk-muted);
+            max-width: 440px;
+            margin-bottom: 24px;
         }
 
         .wk-svc-visual-slot {
@@ -787,7 +926,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            z-index: 2;
             cursor: grab;
         }
 
@@ -850,14 +989,18 @@
     </style>
 </head>
 <body class="wk-modern">
-    <!-- Minimal W-Emblem Opening Preloader -->
+    <!-- Invisible Center-Slice Crystal Glass Preloader -->
     <div id="wkPreloader" aria-hidden="true">
-        <div class="wk-pre-emblem-wrap">
-            <img src="assets/img/logo.svg" alt="">
-            <span class="wk-pre-sheen"></span>
+        <div class="wk-pre-slab wk-pre-slab--left"></div>
+        <div class="wk-pre-slab wk-pre-slab--right"></div>
+        <div class="wk-pre-seam"></div>
+        <div class="wk-pre-center">
+            <div class="wk-pre-emblem-wrap">
+                <img src="assets/img/logo.svg" alt="">
+                <span class="wk-pre-sheen"></span>
+            </div>
+            <div class="wk-pre-caption">THE MOTTO FOR INNOVATION</div>
         </div>
-        <div class="wk-pre-line"><div class="wk-pre-line-fill" id="wkPreFill"></div></div>
-        <div class="wk-pre-caption">THE MOTTO FOR INNOVATION</div>
     </div>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -920,14 +1063,19 @@
         <div class="wk-story-wrap" id="wkStoryWrap">
             <div class="wk-story-sticky">
 
-                <!-- SCENE 1: Full Particle Thanos Snap Opening -->
+                <!-- SCENE 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres -->
                 <section class="wk-scene wk-scene-intro is-active" id="wkScene1">
-                    <div class="wk-intro-kicker-row">
-                        <span>WE ARE</span>
-                        <span>HYDERABAD &bull; EST. 2024</span>
+                    <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
+                    <div class="wk-intro-fg">
+                        <div class="wk-intro-kicker-row">
+                            <span>WE ARE</span>
+                            <span>HYDERABAD &bull; EST. 2024</span>
+                        </div>
+                        <div class="wk-intro-particle-slot" aria-label="WILLSKRAKT">
+                            <div class="wk-intro-solid-brand" id="wkIntroSolidBrand" aria-hidden="true">WILLSKRAKT</div>
+                        </div>
+                        <div class="wk-intro-motto">THE MOTTO FOR INNOVATION</div>
                     </div>
-                    <div class="wk-intro-particle-slot" aria-label="WILLSKRAKT"></div>
-                    <div class="wk-intro-motto">THE MOTTO FOR INNOVATION</div>
                     <div class="wk-scroll-cue" id="wkScrollCue">
                         <span>&darr;</span>
                         <span>Scroll to begin</span>
@@ -972,6 +1120,7 @@
                                         <span>AI Video Marketing</span>
                                         <span class="wk-badge-new">NEW SERVICE</span>
                                     </h2>
+                                    <p class="wk-svc-spotlight-desc">Studio-grade AI promotional videos &amp; brand films — delivered in days at up to 80% lower cost.</p>
                                     <div>
                                         <a href="ai-video-marketing" class="wk-btn-primary">Explore AI Video &#8599;</a>
                                     </div>
@@ -979,6 +1128,7 @@
 
                                 <div class="wk-svc-spotlight-card" data-svc-idx="1">
                                     <h2 class="wk-svc-spotlight-title">Web Development</h2>
+                                    <p class="wk-svc-spotlight-desc">High-performance React, Next.js &amp; custom web applications engineered for speed and scale.</p>
                                     <div>
                                         <a href="web-development" class="wk-btn-primary">Explore Web Development &#8599;</a>
                                     </div>
@@ -986,6 +1136,7 @@
 
                                 <div class="wk-svc-spotlight-card" data-svc-idx="2">
                                     <h2 class="wk-svc-spotlight-title">Mobile App Development</h2>
+                                    <p class="wk-svc-spotlight-desc">Intuitive iOS &amp; Android apps built with clean architecture and smooth native interactions.</p>
                                     <div>
                                         <a href="mobile-app-development" class="wk-btn-primary">Explore Mobile Apps &#8599;</a>
                                     </div>
@@ -993,6 +1144,7 @@
 
                                 <div class="wk-svc-spotlight-card" data-svc-idx="3">
                                     <h2 class="wk-svc-spotlight-title">UI/UX Designing</h2>
+                                    <p class="wk-svc-spotlight-desc">Eye-soothing interfaces, design systems &amp; user flows crafted for clarity and conversion.</p>
                                     <div>
                                         <a href="ui-ux-designing" class="wk-btn-primary">Explore UI/UX Design &#8599;</a>
                                     </div>
@@ -1000,6 +1152,7 @@
 
                                 <div class="wk-svc-spotlight-card" data-svc-idx="4">
                                     <h2 class="wk-svc-spotlight-title">E-Commerce Development</h2>
+                                    <p class="wk-svc-spotlight-desc">High-converting online stores with fast discovery, secure checkout &amp; seamless inventory.</p>
                                     <div>
                                         <a href="e-commerce-development" class="wk-btn-primary">Explore E-Commerce &#8599;</a>
                                     </div>
@@ -1007,6 +1160,7 @@
 
                                 <div class="wk-svc-spotlight-card" data-svc-idx="5">
                                     <h2 class="wk-svc-spotlight-title">Lead Generation &amp; Growth</h2>
+                                    <p class="wk-svc-spotlight-desc">Targeted SEO, paid media &amp; conversion funnels built to bring qualified leads consistently.</p>
                                     <div>
                                         <a href="lead-generation" class="wk-btn-primary">Explore Lead Gen &#8599;</a>
                                     </div>
@@ -1170,22 +1324,6 @@
             </div>
         </section>
 
-        <!-- 3.5 INTERACTIVE GRAVITY SPHERES + WATER SPLASH -->
-        <section class="wk-gravity-section" id="wkGravitySection">
-            <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
-            <div class="wk-gravity-content">
-                <h2 class="wk-gravity-title">Get seen everywhere.</h2>
-                <p class="wk-gravity-sub">
-                    From AI video storytelling to search visibility and scalable digital products, we help brands capture attention and convert.
-                </p>
-                <div class="wk-gravity-actions">
-                    <a href="contact" class="wk-btn-primary">Start a Project &#8599;</a>
-                    <a href="services" class="wk-btn-ghost-dark">Explore Services</a>
-                </div>
-                <div class="wk-gravity-hint">Drag or toss spheres into the water</div>
-            </div>
-        </section>
-
         <!-- 4. INSIGHTS / BLOG PREVIEW -->
         <section class="wk-section">
             <div class="wk-container">
@@ -1284,19 +1422,20 @@
     </footer>
 
     <script>
-        // Minimal W-Emblem Preloader Reveal
+        // Frosted-Glass Split-Curtain Preloader Reveal
         (function () {
             const pre = document.getElementById('wkPreloader');
-            const fill = document.getElementById('wkPreFill');
             if (!pre) return;
             requestAnimationFrame(() => {
-                if (fill) fill.style.width = '100%';
+                pre.classList.add('is-lined');
             });
             const dismiss = () => {
                 setTimeout(() => {
                     pre.classList.add('is-exit');
-                    setTimeout(() => { pre.style.display = 'none'; }, 1000);
-                }, 1050);
+                    window.wkGlassOpened = true;
+                    window.dispatchEvent(new CustomEvent('wk:glass-open'));
+                    setTimeout(() => { pre.style.display = 'none'; }, 1500);
+                }, 980);
             };
             if (document.readyState === 'complete') dismiss();
             else window.addEventListener('load', dismiss, { once: true });
@@ -1341,7 +1480,7 @@
         })();
 
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="assets/js/three.min.js"></script>
     <script>
         // 3D Particle Scroll-Driven Storytelling Engine (Three.js, 3,500 GPU Particles)
         (function () {
@@ -1387,8 +1526,8 @@
             const isMobile = window.innerWidth <= 900;
             let renderer = null, threeScene = null, camera = null, points = null;
             let posAttr = null, currentPos = null;
-            const COUNT = isMobile ? 14000 : 38000;
-            let posIntro, posScatter, posSphere, posServices;
+            const COUNT = isMobile ? 35000 : 90000;
+            let posIntro, posScatter, posSpaceBelow, posSphere, posServices;
             let mouseX = 0, mouseY = 0;
 
             window.addEventListener('mousemove', (e) => {
@@ -1402,8 +1541,8 @@
                 const g = c.getContext('2d');
                 const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
                 grad.addColorStop(0, 'rgba(255,255,255,1)');
-                grad.addColorStop(0.68, 'rgba(255,255,255,0.96)');
-                grad.addColorStop(0.88, 'rgba(255,255,255,0.45)');
+                grad.addColorStop(0.86, 'rgba(255,255,255,1)');
+                grad.addColorStop(0.98, 'rgba(255,255,255,0.65)');
                 grad.addColorStop(1, 'rgba(255,255,255,0)');
                 g.fillStyle = grad;
                 g.fillRect(0, 0, 64, 64);
@@ -1430,7 +1569,7 @@
                 const pts = [];
                 const wScale = isMobile ? 2.35 : 8.2;
                 const hScale = isMobile ? 0.62 : 1.75;
-                const yOff = isMobile ? 0.08 : 0.08;
+                const yOff = isMobile ? 0.36 : 0.42;
                 for (let y = 0; y < c.height; y += 2) {
                     for (let x = 0; x < c.width; x += 2) {
                         if (data[(y * c.width + x) * 4] > 128) {
@@ -1461,6 +1600,16 @@
                     arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
                     arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
                     arr[i * 3 + 2] = r * Math.cos(phi) * 0.7;
+                }
+                return arr;
+            }
+
+            function buildSpaceBelowTargets() {
+                const arr = new Float32Array(COUNT * 3);
+                for (let i = 0; i < COUNT; i++) {
+                    arr[i * 3] = (Math.random() - 0.5) * 11.5;
+                    arr[i * 3 + 1] = -2.6 - Math.random() * 4.4;
+                    arr[i * 3 + 2] = (Math.random() - 0.5) * 5.2;
                 }
                 return arr;
             }
@@ -1534,65 +1683,121 @@
 
             let colorAttr = null;
             let colorBrand = null;
-            let colorPresenter = null;
+            let colorServices = [];
 
-            function loadPresenterParticles(cx, cy) {
-                const img = new Image();
-                img.onload = function () {
-                    const cw = 260, ch = 260;
-                    const c = document.createElement('canvas');
-                    c.width = cw; c.height = ch;
-                    const ctx = c.getContext('2d');
-                    ctx.clearRect(0, 0, cw, ch);
-                    ctx.drawImage(img, 0, 0, cw, ch);
-                    const data = ctx.getImageData(0, 0, cw, ch).data;
+            function getVisualSlotWorldCenter() {
+                if (isMobile) return { cx: 0, cy: -0.95 };
+                const stageEl = document.getElementById('wkVisualStage');
+                if (!stageEl) return { cx: 2.25, cy: 0.08 };
+                const rect = stageEl.getBoundingClientRect();
+                if (!rect.width || !rect.height) return { cx: 2.25, cy: 0.08 };
+                const ndcX = ((rect.left + rect.width * 0.5) / window.innerWidth) * 2 - 1;
+                const ndcY = -(((rect.top + rect.height * 0.5) / window.innerHeight) * 2 - 1);
+                const halfH = Math.tan((45 * Math.PI / 180) / 2) * 7.8;
+                const halfW = halfH * (window.innerWidth / window.innerHeight);
+                return { cx: ndcX * halfW, cy: ndcY * halfH };
+            }
 
-                    const pts = [];
-                    const scale = isMobile ? 2.85 : 3.95;
-                    for (let y = 0; y < ch; y++) {
-                        for (let x = 0; x < cw; x++) {
-                            const idx = (y * cw + x) * 4;
-                            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            function loadAllServiceParticles() {
+                const { cx, cy } = getVisualSlotWorldCenter();
+                const srcs = [
+                    'assets/img/ai-presenter.jpg',
+                    'assets/img/svc-web.jpg',
+                    'assets/img/svc-mobile.jpg',
+                    'assets/img/svc-uiux.jpg',
+                    'assets/img/svc-ecom.jpg',
+                    'assets/img/svc-growth.jpg'
+                ];
+                srcs.forEach((src, sIdx) => {
+                    const img = new Image();
+                    img.onload = function () {
+                        const cw = 220, ch = 220;
+                        const c = document.createElement('canvas');
+                        c.width = cw; c.height = ch;
+                        const ctx = c.getContext('2d');
+                        ctx.clearRect(0, 0, cw, ch);
+                        ctx.drawImage(img, 0, 0, cw, ch);
+                        const data = ctx.getImageData(0, 0, cw, ch).data;
+
+                        // Flood-fill from outer border so white eyes, teeth & inner UI cards stay 100% solid
+                        const totalPx = cw * ch;
+                        const bgMask = new Uint8Array(totalPx);
+                        const queue = new Int32Array(totalPx);
+                        let qHead = 0, qTail = 0;
+                        const isOuterWhite = (pIdx) => {
+                            const o = pIdx * 4;
+                            const r = data[o], g = data[o + 1], b = data[o + 2];
                             const lum = (r + g + b) / 3;
-                            // Skip outer studio off-white background & bright edge halo pixels
-                            const isInnerShirt = y > ch * 0.60 && x > cw * 0.37 && x < cw * 0.61;
-                            if (!isInnerShirt && lum > 205 && Math.max(r, g, b) - Math.min(r, g, b) < 28) continue;
-                            if (y > ch * 0.90 && Math.random() > (1 - (y - ch * 0.90) / (ch * 0.10))) continue;
-
-                            // Bold, rich color depth (no chalky/pale washout)
-                            const dr = Math.pow(r / 255, 1.42) * 0.88;
-                            const dg = Math.pow(g / 255, 1.46) * 0.84;
-                            const db = Math.pow(b / 255, 1.38) * 0.88;
-                            pts.push([
-                                cx + (x / cw - 0.5) * scale,
-                                cy + (0.5 - y / ch) * scale,
-                                (1 - lum / 255) * 0.35 - 0.10,
-                                dr, dg, db
-                            ]);
+                            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                            return lum > 234 && sat < 18;
+                        };
+                        for (let x = 0; x < cw; x++) {
+                            if (isOuterWhite(x)) { bgMask[x] = 1; queue[qTail++] = x; }
+                            const bot = (ch - 1) * cw + x;
+                            if (!bgMask[bot] && isOuterWhite(bot)) { bgMask[bot] = 1; queue[qTail++] = bot; }
                         }
-                    }
+                        for (let y = 1; y < ch - 1; y++) {
+                            const l = y * cw;
+                            if (!bgMask[l] && isOuterWhite(l)) { bgMask[l] = 1; queue[qTail++] = l; }
+                            const rIdx = y * cw + (cw - 1);
+                            if (!bgMask[rIdx] && isOuterWhite(rIdx)) { bgMask[rIdx] = 1; queue[qTail++] = rIdx; }
+                        }
+                        while (qHead < qTail) {
+                            const cur = queue[qHead++];
+                            const x = cur % cw, y = (cur / cw) | 0;
+                            if (x > 0) { const n = cur - 1; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
+                            if (x < cw - 1) { const n = cur + 1; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
+                            if (y > 0) { const n = cur - cw; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
+                            if (y < ch - 1) { const n = cur + cw; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
+                        }
 
-                    for (let j = pts.length - 1; j > 0; j--) {
-                        const k = Math.floor(Math.random() * (j + 1));
-                        const tmp = pts[j]; pts[j] = pts[k]; pts[k] = tmp;
-                    }
+                        const pts = [];
+                        const scale = isMobile ? 2.85 : 3.9;
+                        for (let y = 0; y < ch; y++) {
+                            for (let x = 0; x < cw; x++) {
+                                const pIdx = y * cw + x;
+                                if (bgMask[pIdx]) continue;
+                                const idx = pIdx * 4;
+                                const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                                const lum = (r + g + b) / 3;
 
-                    if (!pts.length || !posServices) return;
-                    const pArr = new Float32Array(COUNT * 3);
-                    const cArr = new Float32Array(COUNT * 3);
-                    for (let i = 0; i < COUNT; i++) {
-                        const pt = pts[i % pts.length];
-                        pArr[i * 3] = pt[0] + (Math.random() - 0.5) * 0.012;
-                        pArr[i * 3 + 1] = pt[1] + (Math.random() - 0.5) * 0.012;
-                        pArr[i * 3 + 2] = pt[2] + (Math.random() - 0.5) * 0.025;
-                        cArr[i * 3] = pt[3];
-                        cArr[i * 3 + 1] = pt[4];
-                        cArr[i * 3 + 2] = pt[5];
-                    }
-                    posServices[0] = pArr;
-                    colorPresenter = cArr;
-                };
-                img.src = 'assets/img/ai-presenter.jpg';
+                                const powR = sIdx === 0 ? 1.28 : 1.15;
+                                const powG = sIdx === 0 ? 1.30 : 1.16;
+                                const powB = sIdx === 0 ? 1.24 : 1.12;
+                                const gain = sIdx === 0 ? 0.92 : 0.97;
+                                pts.push([
+                                    cx + (x / cw - 0.5) * scale,
+                                    cy + (0.5 - y / ch) * scale,
+                                    (1 - lum / 255) * 0.06 - 0.03,
+                                    Math.pow(r / 255, powR) * gain,
+                                    Math.pow(g / 255, powG) * gain,
+                                    Math.pow(b / 255, powB) * gain
+                                ]);
+                            }
+                        }
+
+                        for (let j = pts.length - 1; j > 0; j--) {
+                            const k = Math.floor(Math.random() * (j + 1));
+                            const tmp = pts[j]; pts[j] = pts[k]; pts[k] = tmp;
+                        }
+
+                        if (!pts.length || !posServices) return;
+                        const pArr = new Float32Array(COUNT * 3);
+                        const cArr = new Float32Array(COUNT * 3);
+                        for (let i = 0; i < COUNT; i++) {
+                            const pt = pts[i % pts.length];
+                            pArr[i * 3] = pt[0];
+                            pArr[i * 3 + 1] = pt[1];
+                            pArr[i * 3 + 2] = pt[2] + (Math.random() - 0.5) * 0.006;
+                            cArr[i * 3] = pt[3];
+                            cArr[i * 3 + 1] = pt[4];
+                            cArr[i * 3 + 2] = pt[5];
+                        }
+                        posServices[sIdx] = pArr;
+                        colorServices[sIdx] = cArr;
+                    };
+                    img.src = src;
+                });
             }
 
             if (canvas && typeof THREE !== 'undefined') {
@@ -1607,6 +1812,7 @@
 
                     posIntro = buildIntroTextTargets();
                     posScatter = buildScatterTargets();
+                    posSpaceBelow = buildSpaceBelowTargets();
                     posSphere = buildSphereTargets(isMobile ? 0 : -1.92);
                     if (isMobile) {
                         for (let i = 0; i < COUNT; i++) {
@@ -1615,11 +1821,11 @@
                             posSphere[i * 3 + 2] *= 0.65;
                         }
                     }
-                    posServices = buildServiceTargets(isMobile ? 0 : 2.38);
-                    loadPresenterParticles(isMobile ? 0 : 2.38, isMobile ? -0.95 : 0.14);
+                    posServices = buildServiceTargets(isMobile ? 0 : 2.25);
+                    loadAllServiceParticles();
 
                     const geom = new THREE.BufferGeometry();
-                    currentPos = new Float32Array(posIntro);
+                    currentPos = new Float32Array(posScatter);
                     const colors = new Float32Array(COUNT * 3);
                     const cBlue = new THREE.Color('#2B4DFF');
                     const cPurple = new THREE.Color('#731BB7');
@@ -1663,39 +1869,78 @@
                 }
             }
 
+            // Guaranteed 2D Canvas fallback if WebGL is unavailable or context-lost
+            let ctx2d = null, fbCanvas = null, fbPos = null, fbCol = null;
+            if (!renderer && canvas) {
+                posIntro = posIntro || buildIntroTextTargets();
+                posScatter = posScatter || buildScatterTargets();
+                posSpaceBelow = posSpaceBelow || buildSpaceBelowTargets();
+                posSphere = posSphere || buildSphereTargets(isMobile ? 0 : -1.92);
+                posServices = posServices || buildServiceTargets(isMobile ? 0 : 2.25);
+                loadAllServiceParticles();
+                fbPos = new Float32Array(posScatter);
+                fbCol = new Float32Array(COUNT * 3);
+                for (let i = 0; i < COUNT; i++) {
+                    fbCol[i * 3] = 0.17; fbCol[i * 3 + 1] = 0.30; fbCol[i * 3 + 2] = 1.0;
+                }
+                colorBrand = new Float32Array(fbCol);
+                fbCanvas = document.createElement('canvas');
+                fbCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;';
+                canvas.parentNode.insertBefore(fbCanvas, canvas.nextSibling);
+                ctx2d = fbCanvas.getContext('2d');
+                const sizeFb = () => { fbCanvas.width = window.innerWidth; fbCanvas.height = window.innerHeight; };
+                sizeFb();
+                window.addEventListener('resize', sizeFb);
+            }
+
             let time = 0;
             let lastActiveSvc = -1;
+            const solidBrand = document.getElementById('wkIntroSolidBrand');
+            let glassOpenAt = window.wkGlassOpened ? performance.now() + 350 : 0;
+            window.addEventListener('wk:glass-open', () => {
+                if (!glassOpenAt) glassOpenAt = performance.now() + 450;
+            }, { once: true });
 
             function animate() {
                 requestAnimationFrame(animate);
                 time += 0.014;
 
+                const rawAssemble = glassOpenAt ? clamp((performance.now() - glassOpenAt) / 2400, 0, 1) : 0;
+                const heroAssemble = rawAssemble * rawAssemble * (3 - 2 * rawAssemble);
+
                 const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
                 const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
 
-                const s1Out = smoothstep(0.015, 0.13, p);
+                const lockSolid = heroAssemble >= 0.96;
+                if (solidBrand) solidBrand.classList.toggle('is-locked', lockSolid);
+                const heroSolidFade = smoothstep(0.96, 1.0, heroAssemble) * (1 - smoothstep(0.06, 0.14, p));
+
+                const s1Out = smoothstep(0.015, 0.12, p);
                 const s1Alpha = 1 - s1Out;
                 scene1.style.opacity = s1Alpha.toFixed(3);
+                scene1.style.transform = `translateY(${(-s1Out * 110).toFixed(1)}px)`;
                 scene1.classList.toggle('is-active', s1Alpha > 0.1);
                 if (scrollCue) {
                     scrollCue.style.opacity = clamp(1 - p * 30, 0, 1).toFixed(3);
                 }
 
-                const s2In = smoothstep(0.14, 0.20, p);
-                const s2Out = smoothstep(0.32, 0.37, p);
+                const s2In = smoothstep(0.12, 0.18, p);
+                const s2Out = smoothstep(0.26, 0.31, p);
                 const s2Alpha = s2In * (1 - s2Out);
                 scene2.style.opacity = s2Alpha.toFixed(3);
                 scene2.style.transform = `translateY(${((1 - s2In) * 24 - s2Out * 20).toFixed(1)}px)`;
                 scene2.classList.toggle('is-active', s2Alpha > 0.15);
 
-                const s3In = smoothstep(0.36, 0.40, p);
-                const s3Out = smoothstep(0.90, 0.96, p);
+                const s3In = smoothstep(0.38, 0.43, p);
+                const s3Out = smoothstep(0.94, 0.985, p);
                 const s3Alpha = s3In * (1 - s3Out);
                 scene3.style.opacity = s3Alpha.toFixed(3);
                 scene3.style.transform = `translateY(${((1 - s3In) * 24 - s3Out * 20).toFixed(1)}px)`;
                 scene3.classList.toggle('is-active', s3Alpha > 0.15);
 
-                const activeSvc = Math.min(5, Math.max(0, Math.floor(((p - 0.39) / 0.51) * 6)));
+                const svcFloat = clamp((p - 0.44) / 0.50, 0, 0.9999) * 6;
+                const activeSvc = Math.floor(svcFloat);
+                const svcLocal = svcFloat - activeSvc;
                 if (activeSvc !== lastActiveSvc) {
                     lastActiveSvc = activeSvc;
                     svcCards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeSvc));
@@ -1704,12 +1949,12 @@
                     if (svcLabel) svcLabel.textContent = SVC_LABELS[activeSvc] || SVC_LABELS[0];
                 }
 
-                const stageFade = 1 - smoothstep(0.88, 0.95, p);
+                const stageFade = 1 - smoothstep(0.93, 0.985, p);
                 if (canvas) canvas.style.opacity = stageFade.toFixed(3);
                 if (dotsWrap) {
                     dotsWrap.style.opacity = stageFade.toFixed(3);
                     dotsWrap.style.pointerEvents = stageFade > 0.1 ? 'auto' : 'none';
-                    const activeDot = p < 0.15 ? 0 : (p < 0.37 ? 1 : 2);
+                    const activeDot = p < 0.14 ? 0 : (p < 0.37 ? 1 : 2);
                     dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeDot));
                 }
 
@@ -1718,80 +1963,131 @@
                     let targetB = posScatter;
                     let blend = 0;
 
-                    if (p < 0.14) {
-                        targetA = posIntro;
-                        targetB = posScatter;
-                        blend = smoothstep(0.01, 0.125, p);
-                    } else if (p < 0.34) {
+                    if (p < 0.06) {
                         targetA = posScatter;
+                        targetB = posIntro;
+                        blend = heroAssemble;
+                    } else if (p < 0.28) {
+                        targetA = posSpaceBelow;
                         targetB = posSphere;
-                        blend = smoothstep(0.14, 0.21, p);
-                    } else if (p < 0.44 || activeSvc === 0) {
+                        blend = smoothstep(0.09, 0.18, p);
+                    } else if (p < 0.36) {
                         targetA = posSphere;
+                        targetB = posScatter;
+                        blend = smoothstep(0.28, 0.355, p);
+                    } else if (p < 0.44 || activeSvc === 0) {
+                        targetA = posScatter;
                         targetB = posServices[0];
-                        blend = smoothstep(0.32, 0.39, p);
+                        blend = smoothstep(0.36, 0.435, p);
                     } else {
-                        targetA = posServices[0];
+                        targetA = posServices[activeSvc - 1];
                         targetB = posServices[activeSvc];
-                        blend = smoothstep(0.45, 0.49, p);
+                        blend = smoothstep(0.0, 0.38, svcLocal);
                     }
 
                     const visualItems = document.querySelectorAll('.wk-visual-item');
-                    const showScene3Visuals = s3Alpha > 0.15;
-                    visualItems.forEach((item, idx) => {
-                        const isVis = showScene3Visuals && idx === activeSvc;
-                        item.classList.toggle('is-visible', isVis);
-                        if (isVis) {
-                            const tiltEl = item.querySelector('.wk-visual-tilt');
-                            if (tiltEl) {
-                                const ry = (mouseX * 13).toFixed(2);
-                                const rx = (-mouseY * 9).toFixed(2);
-                                const tx = (mouseX * 10).toFixed(1);
-                                const ty = (mouseY * 6).toFixed(1);
-                                tiltEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg)`;
-                            }
-                        }
-                    });
+                    visualItems.forEach((item) => item.classList.remove('is-visible'));
 
+                    const isServiceArtView = p >= 0.36;
+                    const lerpRate = isServiceArtView ? 0.145 : 0.09;
                     const arr = posAttr.array;
                     for (let i = 0; i < COUNT * 3; i++) {
                         const goal = targetA[i] + (targetB[i] - targetA[i]) * blend;
-                        arr[i] += (goal - arr[i]) * 0.085;
+                        arr[i] += (goal - arr[i]) * lerpRate;
                     }
                     posAttr.needsUpdate = true;
 
-                    // Morph particle colors smoothly between brand palette and presenter portrait
-                    if (colorAttr && colorBrand && colorPresenter) {
+                    // Morph particle colors smoothly across brand palette and all 6 service artworks
+                    if (colorAttr && colorBrand) {
                         const cArr = colorAttr.array;
-                        const usePresenterColor = p >= 0.34 && activeSvc === 0;
-                        const targetC = usePresenterColor ? colorPresenter : colorBrand;
+                        let targetC = colorBrand;
+                        if (p >= 0.36 && colorServices[activeSvc]) {
+                            targetC = colorServices[activeSvc];
+                        }
                         for (let i = 0; i < COUNT * 3; i++) {
-                            cArr[i] += (targetC[i] - cArr[i]) * 0.09;
+                            cArr[i] += (targetC[i] - cArr[i]) * 0.14;
                         }
                         colorAttr.needsUpdate = true;
                     }
 
-                    const isPresenterView = p >= 0.35 && activeSvc === 0;
-                    const targetRotY = isPresenterView ? mouseX * 0.08 : (p >= 0.34 ? mouseX * 0.24 : (mouseX * 0.14 + (p >= 0.14 ? Math.sin(time * 0.45) * 0.22 : 0)));
-                    const targetRotX = isPresenterView ? -mouseY * 0.06 : (p >= 0.34 ? -mouseY * 0.16 : (-mouseY * 0.10));
+                    const targetRotY = p < 0.02 ? 0 : (isServiceArtView ? mouseX * 0.07 : (mouseX * 0.14 + (p >= 0.10 ? Math.sin(time * 0.45) * 0.22 : 0)));
+                    const targetRotX = p < 0.02 ? 0 : (isServiceArtView ? -mouseY * 0.05 : (-mouseY * 0.10));
                     points.rotation.y += (targetRotY - points.rotation.y) * 0.06;
                     points.rotation.x += (targetRotX - points.rotation.x) * 0.06;
 
-                    const starMix = (p >= 0.44 && activeSvc >= 1) ? smoothstep(0.44, 0.49, p) : 0;
-                    const baseSize = isPresenterView ? (isMobile ? 0.062 : 0.084) : (isMobile ? 0.036 : 0.056);
-                    const starSize = isMobile ? 0.072 : 0.092;
-                    points.material.size = baseSize + (starSize - baseSize) * starMix;
-                    points.material.opacity = (isPresenterView ? 1.0 : 0.95) - starMix * 0.45;
+                    points.material.size = isServiceArtView ? (isMobile ? 0.042 : 0.056) : (isMobile ? 0.032 : 0.048);
+                    const baseOpacity = isServiceArtView ? 1.0 : 0.95;
+                    points.material.opacity = baseOpacity * (1 - heroSolidFade);
 
                     renderer.render(threeScene, camera);
+                } else if (ctx2d && fbCanvas && fbPos && fbCol) {
+                    let targetA = posIntro;
+                    let targetB = posScatter;
+                    let blend = 0;
+
+                    if (p < 0.06) {
+                        targetA = posScatter; targetB = posIntro; blend = heroAssemble;
+                    } else if (p < 0.28) {
+                        targetA = posSpaceBelow; targetB = posSphere; blend = smoothstep(0.09, 0.18, p);
+                    } else if (p < 0.36) {
+                        targetA = posSphere; targetB = posScatter; blend = smoothstep(0.28, 0.355, p);
+                    } else if (p < 0.44 || activeSvc === 0) {
+                        targetA = posScatter; targetB = posServices[0]; blend = smoothstep(0.36, 0.435, p);
+                    } else {
+                        targetA = posServices[activeSvc - 1]; targetB = posServices[activeSvc]; blend = smoothstep(0.0, 0.38, svcLocal);
+                    }
+
+                    const isServiceArtView = p >= 0.36;
+                    const targetC = (isServiceArtView && colorServices[activeSvc]) ? colorServices[activeSvc] : colorBrand;
+                    const W = fbCanvas.width | 0, H = fbCanvas.height | 0;
+                    ctx2d.clearRect(0, 0, W, H);
+                    const alpha = (isServiceArtView ? 1.0 : 0.95) * (1 - heroSolidFade) * stageFade;
+                    if (alpha > 0.02 && W > 0 && H > 0) {
+                        const imgData = ctx2d.createImageData(W, H);
+                        const buf32 = new Uint32Array(imgData.data.buffer);
+                        const aByte = Math.round(alpha * 255) << 24;
+                        const focal = Math.min(W, H) * 0.95;
+                        const lerp = isServiceArtView ? 0.16 : 0.12;
+                        for (let i = 0; i < COUNT; i++) {
+                            const j = i * 3;
+                            fbPos[j] += ((targetA[j] + (targetB[j] - targetA[j]) * blend) - fbPos[j]) * lerp;
+                            fbPos[j + 1] += ((targetA[j + 1] + (targetB[j + 1] - targetA[j + 1]) * blend) - fbPos[j + 1]) * lerp;
+                            fbPos[j + 2] += ((targetA[j + 2] + (targetB[j + 2] - targetA[j + 2]) * blend) - fbPos[j + 2]) * lerp;
+                            fbCol[j] += (targetC[j] - fbCol[j]) * lerp;
+                            fbCol[j + 1] += (targetC[j + 1] - fbCol[j + 1]) * lerp;
+                            fbCol[j + 2] += (targetC[j + 2] - fbCol[j + 2]) * lerp;
+                            const zDist = 7.8 - fbPos[j + 2];
+                            if (zDist <= 0.4) continue;
+                            const sc = focal / zDist;
+                            const sx = (W * 0.5 + fbPos[j] * sc) | 0;
+                            const sy = (H * 0.5 - fbPos[j + 1] * sc) | 0;
+                            if (sx < 1 || sx >= W - 2 || sy < 1 || sy >= H - 2) continue;
+                            const rB = (fbCol[j] * 255) | 0;
+                            const gB = (fbCol[j + 1] * 255) | 0;
+                            const bB = (fbCol[j + 2] * 255) | 0;
+                            const col32 = aByte | (bB << 16) | (gB << 8) | rB;
+                            const idx = sy * W + sx;
+                            buf32[idx] = col32;
+                            buf32[idx + 1] = col32;
+                            buf32[idx + W] = col32;
+                            buf32[idx + W + 1] = col32;
+                            if (isServiceArtView) {
+                                buf32[idx + 2] = col32;
+                                buf32[idx + W + 2] = col32;
+                                buf32[idx + W * 2] = col32;
+                                buf32[idx + W * 2 + 1] = col32;
+                            }
+                        }
+                        ctx2d.putImageData(imgData, 0, 0);
+                    }
                 }
             }
             animate();
         })();
 
-        // Interactive Gravity Spheres + Live Water Spring-Wave & Splash Engine
+        // Interactive Gravity Spheres + Continuous-Wave Water & Splash Engine (Hero Scene 1)
         (function () {
-            const section = document.getElementById('wkGravitySection');
+            const section = document.getElementById('wkScene1');
             const canvas = document.getElementById('wkGravityCanvas');
             if (!section || !canvas) return;
             const ctx = canvas.getContext('2d');
@@ -1803,6 +2099,7 @@
             const droplets = [];
             let balls = [];
             let dropped = false;
+            let waveTime = 0;
 
             function svgImg(svg) {
                 const img = new Image();
@@ -1878,7 +2175,7 @@
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 W = section.clientWidth;
                 H = section.clientHeight;
-                waterY = H - 108;
+                waterY = H - 104;
                 canvas.width = W * dpr;
                 canvas.height = H * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1887,12 +2184,13 @@
             window.addEventListener('resize', resize);
             resize();
 
-            const io = new IntersectionObserver((entries) => {
-                if (entries[0].isIntersecting && !dropped) {
+            if (window.wkGlassOpened) {
+                dropped = true;
+            } else {
+                window.addEventListener('wk:glass-open', () => {
                     dropped = true;
-                }
-            }, { threshold: 0.18 });
-            io.observe(section);
+                }, { once: true });
+            }
 
             function spawnSplash(x, strength) {
                 const col = Math.max(1, Math.min(COLS - 2, Math.floor((x / W) * COLS)));
@@ -1900,15 +2198,15 @@
                 velocities[col - 1] += strength * 0.85;
                 velocities[col + 1] += strength * 0.85;
 
-                const count = Math.min(18, Math.max(6, Math.floor(Math.abs(strength) * 0.9)));
+                const count = Math.min(26, Math.max(10, Math.floor(Math.abs(strength) * 1.25)));
                 for (let i = 0; i < count; i++) {
                     droplets.push({
-                        x: x + (Math.random() - 0.5) * 24,
-                        y: waterY - 2,
-                        vx: (Math.random() - 0.5) * 5.2,
-                        vy: -Math.random() * Math.min(10, Math.abs(strength) * 0.55) - 2.2,
-                        r: 1.8 + Math.random() * 2.6,
-                        alpha: 0.85
+                        x: x + (Math.random() - 0.5) * 34,
+                        y: waterY - 3,
+                        vx: (Math.random() - 0.5) * 7.2,
+                        vy: -Math.random() * Math.min(13, Math.abs(strength) * 0.72) - 3.2,
+                        r: 2.0 + Math.random() * 3.0,
+                        alpha: 0.92
                     });
                 }
             }
@@ -2074,7 +2372,8 @@
                 // Draw spheres
                 for (let i = 0; i < balls.length; i++) drawSphereIcon(balls[i]);
 
-                // Update 1D spring water wave
+                // Continuous ambient living wave + 1D spring water wave
+                waveTime += 0.048;
                 const k = 0.025, damp = 0.965, spread = 0.22;
                 for (let i = 0; i < COLS; i++) {
                     const force = -k * heights[i];
@@ -2088,20 +2387,34 @@
                     }
                 }
 
-                // Draw translucent Willskrakt blue-purple water surface
+                // Back depth-wave layer (offset phase for continuous fluid motion)
                 ctx.beginPath();
                 ctx.moveTo(0, H);
                 for (let i = 0; i < COLS; i++) {
                     const x = (i / (COLS - 1)) * W;
-                    const y = waterY + heights[i];
+                    const backWave = Math.sin(waveTime * 0.85 - i * 0.14) * 5.2 + Math.cos(waveTime * 1.25 + i * 0.2) * 2.4;
+                    ctx.lineTo(x, waterY - 4 + heights[i] * 0.6 + backWave);
+                }
+                ctx.lineTo(W, H);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(115, 27, 183, 0.09)';
+                ctx.fill();
+
+                // Front translucent Willskrakt blue-purple water surface
+                ctx.beginPath();
+                ctx.moveTo(0, H);
+                for (let i = 0; i < COLS; i++) {
+                    const x = (i / (COLS - 1)) * W;
+                    const ambient = Math.sin(waveTime + i * 0.16) * 4.5 + Math.cos(waveTime * 0.72 - i * 0.25) * 2.6;
+                    const y = waterY + heights[i] + ambient;
                     ctx.lineTo(x, y);
                 }
                 ctx.lineTo(W, H);
                 ctx.closePath();
 
-                const wGrad = ctx.createLinearGradient(0, waterY - 10, 0, H);
-                wGrad.addColorStop(0, 'rgba(43, 77, 255, 0.16)');
-                wGrad.addColorStop(1, 'rgba(115, 27, 183, 0.24)');
+                const wGrad = ctx.createLinearGradient(0, waterY - 12, 0, H);
+                wGrad.addColorStop(0, 'rgba(43, 77, 255, 0.18)');
+                wGrad.addColorStop(1, 'rgba(115, 27, 183, 0.26)');
                 ctx.fillStyle = wGrad;
                 ctx.fill();
 
@@ -2109,11 +2422,12 @@
                 ctx.beginPath();
                 for (let i = 0; i < COLS; i++) {
                     const x = (i / (COLS - 1)) * W;
-                    const y = waterY + heights[i];
+                    const ambient = Math.sin(waveTime + i * 0.16) * 4.5 + Math.cos(waveTime * 0.72 - i * 0.25) * 2.6;
+                    const y = waterY + heights[i] + ambient;
                     if (i === 0) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 }
-                ctx.strokeStyle = 'rgba(43, 77, 255, 0.45)';
+                ctx.strokeStyle = 'rgba(43, 77, 255, 0.48)';
                 ctx.lineWidth = 2;
                 ctx.stroke();
 

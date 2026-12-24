@@ -174,7 +174,8 @@ a {
 .wk-nav-link {
     position: relative;
     font-size: 14.5px;
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--wk-text);
     padding: 4px 0;
     transition: color 0.25s ease;
@@ -899,74 +900,4 @@ a {
 }
 .wk-whatsapp-float:hover .wk-whatsapp-dot {
     background: #FFFFFF;
-}
-
-/* ── CUSTOM 60FPS BLACK DOT CURSOR WITH "VIEW" HOVER ── */
-@media (hover: hover) and (pointer: fine) {
-    body.wk-has-cursor,
-    body.wk-has-cursor a,
-    body.wk-has-cursor button,
-    body.wk-has-cursor label[for] {
-        cursor: none !important;
-    }
-
-    body.wk-has-cursor input,
-    body.wk-has-cursor textarea,
-    body.wk-has-cursor select {
-        cursor: text !important;
-    }
-
-    .wk-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: #0A0D18;
-        border: 1.5px solid rgba(255, 255, 255, 0.78);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-        pointer-events: none;
-        z-index: 99999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
-        transition:
-            width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-            height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-            background-color 0.25s ease,
-            opacity 0.2s ease,
-            border-color 0.25s ease;
-        will-change: transform, width, height;
-    }
-
-    .wk-cursor-label {
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        color: #FFFFFF;
-        opacity: 0;
-        transform: scale(0.75);
-        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        user-select: none;
-    }
-
-    .wk-cursor.is-view {
-        width: 68px;
-        height: 68px;
-        background: #0A0D18;
-        border-color: rgba(255, 255, 255, 0.24);
-        box-shadow: 0 12px 30px rgba(10, 13, 24, 0.28);
-    }
-
-    .wk-cursor.is-view .wk-cursor-label {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    .wk-cursor.is-hidden {
-        opacity: 0;
-    }
 }
