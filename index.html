@@ -31,7 +31,7 @@
     <style>
         .wk-story-wrap {
             position: relative;
-            height: 760vh;
+            height: 560vh;
             margin-top: -76px;
             z-index: 2;
         }
@@ -111,7 +111,10 @@
             font-size: clamp(3rem, 9.2vw, 7.8rem);
             letter-spacing: -0.035em;
             line-height: 1;
-            color: #000000;
+            background: linear-gradient(135deg, #102A56 0%, #2B4DFF 50%, #731BB7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             user-select: none;
             opacity: 1;
         }
@@ -752,6 +755,19 @@
             user-select: none;
         }
 
+        .wk-hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.78;
+            transform: scale(1.04);
+            will-change: transform;
+        }
+
         #wkGravityCanvas {
             position: absolute;
             inset: 0;
@@ -870,8 +886,7 @@
         <!-- Vertical Story Progress Dots -->
         <nav class="wk-story-dots" id="wkStoryDots" aria-label="Story progress">
             <button class="wk-story-dot is-active" data-target="0" aria-label="Scene 1: Introduction"></button>
-            <button class="wk-story-dot" data-target="0.22" aria-label="Scene 2: AI Identity"></button>
-            <button class="wk-story-dot" data-target="0.46" aria-label="Scene 3: Services"></button>
+            <button class="wk-story-dot" data-target="0.18" aria-label="Scene 2: Services"></button>
         </nav>
 
         <!-- 760vh Scroll-Driven Storytelling Stage -->
@@ -880,6 +895,9 @@
 
                 <!-- SCENE 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres -->
                 <section class="wk-scene wk-scene-intro is-active" id="wkScene1">
+                    <video id="wkHeroVideo" class="wk-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                        <source src="assets/video/Hero-video.mp4" type="video/mp4">
+                    </video>
                     <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
                     <div class="wk-intro-fg">
                         <div class="wk-intro-particle-slot" aria-label="WILLSKRAKT">
@@ -893,34 +911,7 @@
                     </div>
                 </section>
 
-                <!-- SCENE 2: Identity -->
-                <section class="wk-scene" id="wkScene2">
-                    <div class="wk-scene-split">
-                        <div style="display:flex;justify-content:center;">
-                            <div class="wk-scene2-orb" id="wkScene2Orb">
-                                <span style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--wk-primary);margin-bottom:12px;">AI-First Studio</span>
-                                <div style="font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;letter-spacing:-0.04em;line-height:1.05;background:var(--wk-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;">10+</div>
-                                <div style="font-size:15px;font-weight:700;color:var(--wk-ink);margin-bottom:6px;">Engineers, Designers &amp; AI Creators</div>
-                                <div style="font-size:13px;color:var(--wk-muted);line-height:1.5;">Hyderabad &bull; Web, Mobile, UI/UX &amp; AI Video</div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="wk-scene-eyebrow">10-Member Studio &bull; Built for Impact</div>
-                            <h2 class="wk-scene-title">
-                                Next-gen <span class="wk-ai-accent">AI</span> marketing &amp; scalable digital products.
-                            </h2>
-                            <p class="wk-scene-sub">
-                                From intelligent video storytelling to enterprise-grade web and mobile engineering, we turn complex ideas into measurable growth.
-                            </p>
-                            <div class="wk-scene-actions">
-                                <a href="contact" class="wk-btn-primary">Start a Project &#8599;</a>
-                                <a href="about" class="wk-btn-ghost-dark">Meet Our Team</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- SCENE 3: One-by-One Services Spotlight (Interactive White 3D Blocks + Cutout HD Visuals) -->
+                <!-- SCENE 2: One-by-One Services Spotlight (Interactive White 3D Blocks + Cutout HD Visuals) -->
                 <section class="wk-scene" id="wkScene3">
                     <canvas id="wkBlocksCanvas" aria-hidden="true"></canvas>
                     <div class="wk-svc-story-grid">
@@ -1197,7 +1188,7 @@
             const svcLabel = document.getElementById('wkSvcShapeLabel');
             const blocksCanvas = document.getElementById('wkBlocksCanvas');
 
-            if (!wrap || !scene1 || !scene2 || !scene3) return;
+            if (!wrap || !scene1 || !scene3) return;
 
             const SVC_LABELS = [
                 '01 • AI Virtual Presenter',
@@ -1386,7 +1377,7 @@
                 const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
                 const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
 
-                const s1Out = smoothstep(0.015, 0.12, p);
+                const s1Out = smoothstep(0.02, 0.14, p);
                 const s1Alpha = 1 - s1Out;
                 scene1.style.opacity = s1Alpha.toFixed(3);
                 scene1.style.transform = `translateY(${(-s1Out * 110).toFixed(1)}px)`;
@@ -1395,24 +1386,14 @@
                     scrollCue.style.opacity = clamp(1 - p * 30, 0, 1).toFixed(3);
                 }
 
-                const s2In = smoothstep(0.11, 0.18, p);
-                const s2Out = smoothstep(0.28, 0.34, p);
-                const s2Alpha = s2In * (1 - s2Out);
-                scene2.style.opacity = s2Alpha.toFixed(3);
-                scene2.style.transform = `translateY(${((1 - s2In) * 24 - s2Out * 20).toFixed(1)}px)`;
-                scene2.classList.toggle('is-active', s2Alpha > 0.15);
-                if (scene2Orb && s2Alpha > 0.05) {
-                    scene2Orb.style.transform = `translate3d(${(mouseX * 14).toFixed(1)}px, ${(mouseY * 10).toFixed(1)}px, 0) rotateY(${(mouseX * 8).toFixed(2)}deg) rotateX(${(-mouseY * 6).toFixed(2)}deg)`;
-                }
-
-                const s3In = smoothstep(0.34, 0.40, p);
+                const s3In = smoothstep(0.11, 0.17, p);
                 const s3Out = smoothstep(0.94, 0.985, p);
                 const s3Alpha = s3In * (1 - s3Out);
                 scene3.style.opacity = s3Alpha.toFixed(3);
                 scene3.style.transform = `translateY(${((1 - s3In) * 24 - s3Out * 20).toFixed(1)}px)`;
                 scene3.classList.toggle('is-active', s3Alpha > 0.15);
 
-                const activeSvc = Math.min(5, Math.max(0, Math.floor(clamp((p - 0.38) / 0.56, 0, 0.9999) * 6)));
+                const activeSvc = Math.min(5, Math.max(0, Math.floor(clamp((p - 0.16) / 0.78, 0, 0.9999) * 6)));
                 if (activeSvc !== lastActiveSvc) {
                     lastActiveSvc = activeSvc;
                     svcCards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeSvc));
@@ -1435,7 +1416,7 @@
                 if (dotsWrap) {
                     dotsWrap.style.opacity = stageFade.toFixed(3);
                     dotsWrap.style.pointerEvents = stageFade > 0.1 ? 'auto' : 'none';
-                    const activeDot = p < 0.14 ? 0 : (p < 0.34 ? 1 : 2);
+                    const activeDot = p < 0.12 ? 0 : 1;
                     dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeDot));
                 }
             }
@@ -1504,20 +1485,50 @@
                 {
                     bg: '#F7F9FF',
                     img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 5c-7.7 0-14 6.3-14 14 0 3.2 1.1 6.2 2.9 8.6L24 43l11.1-15.4c1.8-2.4 2.9-5.4 2.9-8.6 0-7.7-6.3-14-14-14z"/><circle cx="24" cy="19" r="6.5" fill="#fff"/><circle cx="24" cy="19" r="3.5" fill="#1976D2"/></svg>')
+                },
+                // 9. Facebook
+                {
+                    bg: '#F2F7FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#1877F2"/><path fill="#fff" d="M26.7 39.8V26.2h4.5l.7-5.3h-5.2v-3.4c0-1.5.4-2.6 2.6-2.6h2.8v-4.7c-.5-.1-2.2-.2-4.1-.2-4 0-6.8 2.5-6.8 7v3.9h-4.6v5.3h4.6v13.6h5.5z"/></svg>')
+                },
+                // 10. Meta
+                {
+                    bg: '#F3F8FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="meta" x1="4" y1="24" x2="44" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0081FB"/><stop offset="1" stop-color="#0064E0"/></linearGradient></defs><path fill="none" stroke="url(#meta)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" d="M14 33c-4.4 0-8-4-8-9s3.6-9 8-9c4.8 0 7.6 5.2 10 9s5.2 9 10 9c4.4 0 8-4 8-9s-3.6-9-8-9c-4.8 0-7.6 5.2-10 9s-5.2 9-10 9z"/></svg>')
+                },
+                // 11. Google Search Console
+                {
+                    bg: '#F4FBF7',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="7" y="9" width="28" height="24" rx="4" fill="#34A853"/><rect x="11" y="13" width="20" height="16" rx="2" fill="#fff"/><rect x="14" y="21" width="3.5" height="6" rx="1" fill="#4285F4"/><rect x="19.5" y="17" width="3.5" height="10" rx="1" fill="#FBBC05"/><rect x="25" y="15" width="3.5" height="12" rx="1" fill="#EA4335"/><circle cx="33" cy="33" r="6.5" fill="#fff" stroke="#4285F4" stroke-width="3.2"/><line x1="37.8" y1="37.8" x2="42.5" y2="42.5" stroke="#4285F4" stroke-width="3.6" stroke-linecap="round"/></svg>')
+                },
+                // 12. Google My Business (Business Profile)
+                {
+                    bg: '#F3F7FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#4285F4" d="M10 19h28v19a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V19z"/><path fill="#1967D2" d="M7 11a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3l2 7a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0l2-7z"/><text x="24" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#fff">G</text></svg>')
+                },
+                // 13. Google Ads
+                {
+                    bg: '#F6F9FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="19" y="6" width="10" height="34" rx="5" transform="rotate(-26 24 23)" fill="#FBBC05"/><rect x="19" y="6" width="10" height="34" rx="5" transform="rotate(26 24 23)" fill="#4285F4"/><circle cx="13.5" cy="35" r="5.5" fill="#34A853"/></svg>')
+                },
+                // 14. SEO
+                {
+                    bg: '#F5F4FF',
+                    img: svgImg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="seog" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2B4DFF"/><stop offset="1" stop-color="#731BB7"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="url(#seog)"/><text x="24" y="28.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.5" fill="#fff">SEO</text></svg>')
                 }
             ];
 
             function initBalls() {
                 const mobile = W < 700;
-                const count = mobile ? 6 : 8;
+                const count = mobile ? 8 : 14;
                 balls = [];
                 for (let i = 0; i < count; i++) {
-                    const r = mobile ? (34 + (i % 3) * 5) : (48 + (i % 3) * 7);
-                    const spreadX = (W * 0.09) + (i / Math.max(1, count - 1)) * (W * 0.69);
+                    const r = mobile ? (28 + (i % 3) * 4) : (38 + (i % 3) * 5);
+                    const spreadX = (W * 0.08) + (i / Math.max(1, count - 1)) * (W * 0.72);
                     balls.push({
-                        x: spreadX + (Math.random() - 0.5) * 20,
-                        y: -r - 30 - i * 48,
-                        vx: (Math.random() - 0.5) * 3.6,
+                        x: spreadX + (Math.random() - 0.5) * 16,
+                        y: -r - 24 - i * 32,
+                        vx: (Math.random() - 0.5) * 3.8,
                         vy: 0,
                         r,
                         angle: (Math.random() - 0.5) * 0.4,
@@ -1820,6 +1831,27 @@
                 }
             }
             step();
+        })();
+    </script>
+    <script>
+        // Subtle cursor parallax & scroll-aware playback for Hero-video.mp4
+        (function () {
+            const vid = document.getElementById('wkHeroVideo');
+            if (!vid) return;
+            vid.play().catch(() => {});
+            let mx = 0, my = 0;
+            window.addEventListener('pointermove', (e) => {
+                mx = (e.clientX / window.innerWidth - 0.5) * -18;
+                my = (e.clientY / window.innerHeight - 0.5) * -12;
+                vid.style.transform = `scale(1.04) translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+            }, { passive: true });
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > window.innerHeight * 1.05) {
+                    if (!vid.paused) vid.pause();
+                } else if (vid.paused) {
+                    vid.play().catch(() => {});
+                }
+            }, { passive: true });
         })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
