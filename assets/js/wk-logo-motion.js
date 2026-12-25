@@ -28,10 +28,10 @@
     s.onload = function () {
         if (typeof window.Lenis !== 'function') return;
         const lenis = new window.Lenis({
-            duration: 1.2,
-            easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            duration: 0.68,
+            easing: function (t) { return 1 - Math.pow(1 - t, 3); },
             smoothWheel: true,
-            wheelMultiplier: 0.95,
+            wheelMultiplier: 1.05,
             touchMultiplier: 1.5
         });
 

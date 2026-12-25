@@ -25,219 +25,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <script src="assets/js/wk-logo-motion.js" defer></script>
     <style>
-        /* Minimal Luxury Frosted-Glass Split-Curtain Opening Preloader */
-        #wkPreloader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            pointer-events: auto;
-            overflow: hidden;
-        }
-
-        #wkPreloader.is-exit {
-            pointer-events: none;
-        }
-
-        .wk-pre-slab {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 50%;
-            background:
-                linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 35%, rgba(43, 77, 255, 0.025) 52%, rgba(255, 255, 255, 0.08) 74%, rgba(115, 27, 183, 0.025) 100%);
-            backdrop-filter: blur(2.5px) saturate(145%) contrast(1.06);
-            -webkit-backdrop-filter: blur(2.5px) saturate(145%) contrast(1.06);
-            overflow: hidden;
-            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.85s;
-            will-change: transform;
-        }
-
-        .wk-pre-slab--left {
-            left: 0;
-            box-shadow: 12px 0 28px rgba(10, 13, 24, 0.12);
-        }
-
-        .wk-pre-slab--right {
-            right: 0;
-            box-shadow: -12px 0 28px rgba(10, 13, 24, 0.12);
-        }
-
-        /* Sharp crystal-glass specular light glint sweeping across clear glass */
-        .wk-pre-slab::before {
-            content: '';
-            position: absolute;
-            inset: -25%;
-            background: linear-gradient(
-                114deg,
-                transparent 28%,
-                rgba(255, 255, 255, 0.62) 31%,
-                rgba(255, 255, 255, 0.06) 34%,
-                transparent 44%,
-                rgba(43, 77, 255, 0.05) 54%,
-                rgba(255, 255, 255, 0.48) 56.5%,
-                rgba(255, 255, 255, 0.04) 60%,
-                transparent 68%
-            );
-            transform: translateX(-42%);
-            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-
-        #wkPreloader.is-lined .wk-pre-slab::before {
-            transform: translateX(10%);
-        }
-
-        #wkPreloader.is-exit .wk-pre-slab::before {
-            transform: translateX(52%);
-        }
-
-        /* Crisp optical glass bevel along each smooth cut edge */
-        .wk-pre-slab::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-            pointer-events: none;
-        }
-
-        .wk-pre-slab--left::after {
-            right: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, #2B4DFF 35%, #FFFFFF 50%, #731BB7 65%, rgba(255, 255, 255, 0.25) 100%);
-        }
-
-        .wk-pre-slab--right::after {
-            left: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, #731BB7 35%, #FFFFFF 50%, #2B4DFF 65%, rgba(255, 255, 255, 0.25) 100%);
-        }
-
-        #wkPreloader.is-exit .wk-pre-slab::after {
-            opacity: 0.95;
-        }
-
-        #wkPreloader.is-exit .wk-pre-slab--left {
-            transform: translateX(-104%);
-            opacity: 0;
-        }
-
-        #wkPreloader.is-exit .wk-pre-slab--right {
-            transform: translateX(104%);
-            opacity: 0;
-        }
-
-        /* Smooth center-outward vertical slice (expands equally to top and bottom) */
-        .wk-pre-seam {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            transform: translateX(-50%) scaleY(0);
-            transform-origin: center center;
-            background: linear-gradient(180deg, rgba(43, 77, 255, 0.15) 0%, #2B4DFF 28%, #FFFFFF 50%, #731BB7 72%, rgba(115, 27, 183, 0.15) 100%);
-            box-shadow: 0 0 14px rgba(43, 77, 255, 0.45);
-            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        #wkPreloader.is-lined .wk-pre-seam {
-            transform: translateX(-50%) scaleY(1);
-        }
-
-        #wkPreloader.is-exit .wk-pre-seam {
-            opacity: 0;
-        }
-
-        .wk-pre-center {
-            position: relative;
-            z-index: 3;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        #wkPreloader.is-exit .wk-pre-center {
-            opacity: 0;
-            transform: scale(0.92);
-        }
-
-        .wk-pre-emblem-wrap {
-            position: relative;
-            width: 78px;
-            height: 74px;
-            overflow: hidden;
-            animation: wkPreEmblemIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .wk-pre-emblem-wrap img {
-            height: 72px;
-            width: auto;
-            max-width: none;
-            display: block;
-            clip-path: inset(0 75.5% 0 0);
-        }
-
-        .wk-pre-sheen {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.75) 50%, transparent 75%);
-            transform: translateX(-120%);
-            animation: wkPreSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-            pointer-events: none;
-        }
-
-        @keyframes wkPreEmblemIn {
-            0% { opacity: 0; transform: scale(0.84) translateY(12px); filter: blur(6px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-        }
-
-        @keyframes wkPreSheen {
-            to { transform: translateX(140%); }
-        }
-
-        .wk-pre-caption {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            color: var(--wk-muted);
-            background: rgba(246, 247, 250, 0.85);
-            padding: 4px 12px;
-            border-radius: 99px;
-            opacity: 0;
-            animation: wkPreCapIn 0.6s ease 0.15s forwards;
-        }
-
-        @keyframes wkPreCapIn {
-            to { opacity: 1; }
-        }
-
-        /* 3D Particle Scroll-Driven Storytelling Stage */
-        #wkParticleStage {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1;
-            pointer-events: none;
-            transition: opacity 0.45s ease;
-            background: radial-gradient(circle at 50% 45%, rgba(43, 77, 255, 0.05) 0%, rgba(115, 27, 183, 0.03) 40%, rgba(246, 247, 250, 0) 75%);
-        }
-
         .wk-story-wrap {
             position: relative;
-            height: 1080vh;
+            height: 760vh;
             margin-top: -76px;
             z-index: 2;
         }
@@ -267,6 +61,11 @@
 
         .wk-scene.is-active {
             pointer-events: auto;
+        }
+
+        .wk-scene:not(.is-active),
+        .wk-scene:not(.is-active) * {
+            pointer-events: none !important;
         }
 
         /* Scene 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres */
@@ -307,18 +106,13 @@
         }
 
         .wk-intro-solid-brand {
-            font-family: "Arial Black", "Plus Jakarta Sans", sans-serif;
-            font-weight: 900;
-            font-size: clamp(2.85rem, 8.8vw, 7.6rem);
-            letter-spacing: -0.02em;
+            font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
+            font-weight: 700;
+            font-size: clamp(3rem, 9.2vw, 7.8rem);
+            letter-spacing: -0.035em;
             line-height: 1;
-            color: #0A0D18;
+            color: #000000;
             user-select: none;
-            opacity: 0;
-            transition: opacity 0.45s ease;
-        }
-
-        .wk-intro-solid-brand.is-locked {
             opacity: 1;
         }
 
@@ -405,14 +199,25 @@
             flex-wrap: wrap;
         }
 
-        /* Scene 3: One-by-One Services Spotlight (1/6 .. 6/6 on Left, 3D Morph on Right) */
-        .wk-svc-story-grid {
+        #wkBlocksCanvas {
+            position: absolute;
+            inset: 0;
             width: 100%;
-            max-width: 1200px;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Scene 3: One-by-One Services Spotlight */
+        .wk-svc-story-grid {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1220px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 48px;
+            grid-template-columns: 0.94fr 1.06fr;
+            gap: 36px;
             align-items: center;
         }
 
@@ -500,13 +305,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 430px;
+            min-height: 490px;
         }
 
         .wk-visual-stage {
             position: relative;
-            width: min(390px, 84vw);
-            height: min(370px, 78vw);
+            width: min(510px, 88vw);
+            height: min(450px, 76vw);
             perspective: 950px;
         }
 
@@ -538,9 +343,35 @@
         }
 
         .wk-visual-item img {
-            width: 94%;
-            height: 94%;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
+            filter: drop-shadow(0 24px 38px rgba(10, 13, 24, 0.14));
+        }
+        .wk-visual-item[data-visual-idx="0"] img {
+            max-height: 90%;
+        }
+
+        .wk-scene2-orb {
+            width: min(360px, 80vw);
+            aspect-ratio: 1;
+            border-radius: 36px;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(43, 77, 255, 0.22), transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(115, 27, 183, 0.22), transparent 55%),
+                rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(10, 13, 24, 0.08);
+            box-shadow: 0 30px 70px rgba(43, 77, 255, 0.12);
+            backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            text-align: center;
+            will-change: transform;
         }
 
         /* 02 Laptop Website Template Mockup */
@@ -989,19 +820,6 @@
     </style>
 </head>
 <body class="wk-modern">
-    <!-- Invisible Center-Slice Crystal Glass Preloader -->
-    <div id="wkPreloader" aria-hidden="true">
-        <div class="wk-pre-slab wk-pre-slab--left"></div>
-        <div class="wk-pre-slab wk-pre-slab--right"></div>
-        <div class="wk-pre-seam"></div>
-        <div class="wk-pre-center">
-            <div class="wk-pre-emblem-wrap">
-                <img src="assets/img/logo.svg" alt="">
-                <span class="wk-pre-sheen"></span>
-            </div>
-            <div class="wk-pre-caption">THE MOTTO FOR INNOVATION</div>
-        </div>
-    </div>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -1049,9 +867,6 @@
     </header>
 
     <main>
-        <!-- Fixed 3D Three.js Particle Canvas -->
-        <canvas id="wkParticleStage" aria-hidden="true"></canvas>
-
         <!-- Vertical Story Progress Dots -->
         <nav class="wk-story-dots" id="wkStoryDots" aria-label="Story progress">
             <button class="wk-story-dot is-active" data-target="0" aria-label="Scene 1: Introduction"></button>
@@ -1067,10 +882,6 @@
                 <section class="wk-scene wk-scene-intro is-active" id="wkScene1">
                     <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
                     <div class="wk-intro-fg">
-                        <div class="wk-intro-kicker-row">
-                            <span>WE ARE</span>
-                            <span>HYDERABAD &bull; EST. 2024</span>
-                        </div>
                         <div class="wk-intro-particle-slot" aria-label="WILLSKRAKT">
                             <div class="wk-intro-solid-brand" id="wkIntroSolidBrand" aria-hidden="true">WILLSKRAKT</div>
                         </div>
@@ -1082,10 +893,17 @@
                     </div>
                 </section>
 
-                <!-- SCENE 2: Identity (3D Neural Sphere on Left, Copy on Right) -->
+                <!-- SCENE 2: Identity -->
                 <section class="wk-scene" id="wkScene2">
                     <div class="wk-scene-split">
-                        <div class="wk-scene-spacer" aria-hidden="true"></div>
+                        <div style="display:flex;justify-content:center;">
+                            <div class="wk-scene2-orb" id="wkScene2Orb">
+                                <span style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--wk-primary);margin-bottom:12px;">AI-First Studio</span>
+                                <div style="font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;letter-spacing:-0.04em;line-height:1.05;background:var(--wk-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;">10+</div>
+                                <div style="font-size:15px;font-weight:700;color:var(--wk-ink);margin-bottom:6px;">Engineers, Designers &amp; AI Creators</div>
+                                <div style="font-size:13px;color:var(--wk-muted);line-height:1.5;">Hyderabad &bull; Web, Mobile, UI/UX &amp; AI Video</div>
+                            </div>
+                        </div>
                         <div>
                             <div class="wk-scene-eyebrow">10-Member Studio &bull; Built for Impact</div>
                             <h2 class="wk-scene-title">
@@ -1102,8 +920,9 @@
                     </div>
                 </section>
 
-                <!-- SCENE 3: One-by-One Services Spotlight (01/06 .. 06/06 on Left, Morphing 3D Shape on Right) -->
+                <!-- SCENE 3: One-by-One Services Spotlight (Interactive White 3D Blocks + Cutout HD Visuals) -->
                 <section class="wk-scene" id="wkScene3">
+                    <canvas id="wkBlocksCanvas" aria-hidden="true"></canvas>
                     <div class="wk-svc-story-grid">
                         <div>
                             <div class="wk-svc-progress-head">
@@ -1170,124 +989,23 @@
 
                         <div class="wk-svc-visual-slot">
                             <div class="wk-visual-stage" id="wkVisualStage">
-                                <!-- 01: AI Video Marketing (Formed directly by 14,000 Three.js particles) -->
-                                <div class="wk-visual-item is-visible" data-visual-idx="0"></div>
-
-                                <!-- 02: Web Development (Laptop Website Template) -->
+                                <div class="wk-visual-item is-visible" data-visual-idx="0">
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/ai-presenter.jpg" src="assets/img/ai-presenter.jpg" alt="AI Virtual Presenter"></div>
+                                </div>
                                 <div class="wk-visual-item" data-visual-idx="1">
-                                    <div class="wk-visual-tilt">
-                                        <div class="wk-3d-laptop">
-                                            <div class="wk-laptop-screen">
-                                                <div class="wk-laptop-ui">
-                                                    <div class="wk-laptop-nav">
-                                                        <div class="wk-laptop-dots"><span></span><span></span><span></span></div>
-                                                        <div style="width:46px;height:6px;border-radius:99px;background:#E2E8F0;"></div>
-                                                    </div>
-                                                    <div class="wk-laptop-hero">
-                                                        <div style="font-size:8px;letter-spacing:0.12em;opacity:0.85;">WILLSKRAKT STUDIO</div>
-                                                        <div style="font-size:13px;font-weight:800;line-height:1.15;">Scalable Web Apps &amp; Brand Experiences</div>
-                                                        <div style="width:64px;height:14px;border-radius:99px;background:rgba(255,255,255,0.24);margin-top:4px;"></div>
-                                                    </div>
-                                                    <div class="wk-laptop-cards">
-                                                        <div class="wk-laptop-card"><div style="width:60%;height:5px;border-radius:99px;background:#2B4DFF;"></div><div style="width:85%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
-                                                        <div class="wk-laptop-card"><div style="width:55%;height:5px;border-radius:99px;background:#731BB7;"></div><div style="width:80%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
-                                                        <div class="wk-laptop-card"><div style="width:65%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:75%;height:4px;border-radius:99px;background:#E2E8F0;"></div></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="wk-laptop-base"></div>
-                                        </div>
-                                    </div>
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-web.jpg" src="assets/img/svc-web.jpg" alt="Web Development Showcase"></div>
                                 </div>
-
-                                <!-- 03: Mobile App Development -->
                                 <div class="wk-visual-item" data-visual-idx="2">
-                                    <div class="wk-visual-tilt">
-                                        <div class="wk-3d-phone-wrap">
-                                            <div class="wk-3d-phone">
-                                                <div class="wk-phone-ui">
-                                                    <div class="wk-phone-notch"></div>
-                                                    <div class="wk-phone-banner">
-                                                        <div style="font-size:8px;opacity:0.85;">iOS &bull; Android</div>
-                                                        <div style="font-size:12px;font-weight:800;">Live App Suite</div>
-                                                    </div>
-                                                    <div class="wk-phone-tile">
-                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(43,77,255,0.14);"></span>
-                                                        <div style="flex:1;"><div style="width:70%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:45%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
-                                                    </div>
-                                                    <div class="wk-phone-tile">
-                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(115,27,183,0.14);"></span>
-                                                        <div style="flex:1;"><div style="width:62%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:50%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
-                                                    </div>
-                                                    <div class="wk-phone-tile">
-                                                        <span style="width:22px;height:22px;border-radius:8px;background:rgba(16,185,129,0.16);"></span>
-                                                        <div style="flex:1;"><div style="width:76%;height:5px;border-radius:99px;background:#0A0D18;"></div><div style="width:40%;height:4px;border-radius:99px;background:#CBD5E1;margin-top:4px;"></div></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="wk-phone-float-pill">60fps Native UX</div>
-                                        </div>
-                                    </div>
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-mobile.jpg" src="assets/img/svc-mobile.jpg" alt="Mobile App Development"></div>
                                 </div>
-
-                                <!-- 04: UI/UX Designing -->
                                 <div class="wk-visual-item" data-visual-idx="3">
-                                    <div class="wk-visual-tilt">
-                                        <div class="wk-3d-uiux">
-                                            <div class="wk-uiux-board">
-                                                <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#2B4DFF;">DESIGN SYSTEM</div>
-                                                <div class="wk-uiux-swatches">
-                                                    <span style="background:#2B4DFF;"></span>
-                                                    <span style="background:#731BB7;"></span>
-                                                    <span style="background:#0A0D18;"></span>
-                                                    <span style="background:#E2E8F0;"></span>
-                                                </div>
-                                                <div style="height:10px;width:82%;border-radius:99px;background:#E2E8F0;"></div>
-                                                <div style="height:10px;width:58%;border-radius:99px;background:#F1F5F9;"></div>
-                                            </div>
-                                            <div class="wk-uiux-float">
-                                                <div style="opacity:0.85;font-size:9px;margin-bottom:4px;">FIGMA PROTOTYPE</div>
-                                                <div style="font-size:14px;font-weight:800;">Clarity First</div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-uiux.jpg" src="assets/img/svc-uiux.jpg" alt="UI/UX Design System"></div>
                                 </div>
-
-                                <!-- 05: E-Commerce Development -->
                                 <div class="wk-visual-item" data-visual-idx="4">
-                                    <div class="wk-visual-tilt">
-                                        <div class="wk-3d-ecom">
-                                            <div class="wk-ecom-thumb">
-                                                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2B4DFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                                            </div>
-                                            <div style="display:flex;justify-content:space-between;align-items:center;">
-                                                <div>
-                                                    <div style="font-size:13px;font-weight:800;color:#0A0D18;">High-Converting Store</div>
-                                                    <div style="font-size:11px;color:#64748B;">Instant Checkout &bull; Payments</div>
-                                                </div>
-                                                <span style="font-size:12px;font-weight:800;color:#2B4DFF;">1-Click</span>
-                                            </div>
-                                            <div class="wk-ecom-btn">Complete Order &rarr;</div>
-                                        </div>
-                                    </div>
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-ecom.jpg" src="assets/img/svc-ecom.jpg" alt="E-Commerce Storefront"></div>
                                 </div>
-
-                                <!-- 06: Lead Generation & Growth -->
                                 <div class="wk-visual-item" data-visual-idx="5">
-                                    <div class="wk-visual-tilt">
-                                        <div class="wk-3d-growth">
-                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                                                <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#64748B;">QUALIFIED LEADS</span>
-                                                <span style="font-size:12px;font-weight:800;color:#10B981;background:rgba(16,185,129,0.12);padding:4px 10px;border-radius:99px;">+184% ROI</span>
-                                            </div>
-                                            <div class="wk-growth-bars">
-                                                <div class="wk-growth-bar" style="height:34%;"></div>
-                                                <div class="wk-growth-bar" style="height:52%;"></div>
-                                                <div class="wk-growth-bar" style="height:74%;"></div>
-                                                <div class="wk-growth-bar" style="height:100%;"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-growth.jpg" src="assets/img/svc-growth.jpg" alt="Lead Generation and Growth"></div>
                                 </div>
                             </div>
                             <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Virtual Presenter</div>
@@ -1422,25 +1140,6 @@
     </footer>
 
     <script>
-        // Frosted-Glass Split-Curtain Preloader Reveal
-        (function () {
-            const pre = document.getElementById('wkPreloader');
-            if (!pre) return;
-            requestAnimationFrame(() => {
-                pre.classList.add('is-lined');
-            });
-            const dismiss = () => {
-                setTimeout(() => {
-                    pre.classList.add('is-exit');
-                    window.wkGlassOpened = true;
-                    window.dispatchEvent(new CustomEvent('wk:glass-open'));
-                    setTimeout(() => { pre.style.display = 'none'; }, 1500);
-                }, 980);
-            };
-            if (document.readyState === 'complete') dismiss();
-            else window.addEventListener('load', dismiss, { once: true });
-        })();
-
         // Header scroll state & mobile drawer
         const header = document.getElementById('wkHeader');
         window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 12));
@@ -1480,23 +1179,23 @@
         })();
 
     </script>
-    <script src="assets/js/three.min.js"></script>
     <script>
-        // 3D Particle Scroll-Driven Storytelling Engine (Three.js, 3,500 GPU Particles)
+        // Scroll Story + Cutout Shaped HD Images + Interactive White Isometric 3D Blocks (Scene 3 Only)
         (function () {
             const wrap = document.getElementById('wkStoryWrap');
-            const canvas = document.getElementById('wkParticleStage');
             const scene1 = document.getElementById('wkScene1');
             const scene2 = document.getElementById('wkScene2');
             const scene3 = document.getElementById('wkScene3');
-            const wordmark = document.getElementById('wkIntroWordmark');
+            const scene2Orb = document.getElementById('wkScene2Orb');
             const scrollCue = document.getElementById('wkScrollCue');
             const dotsWrap = document.getElementById('wkStoryDots');
             const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.wk-story-dot')) : [];
             const svcCards = Array.from(document.querySelectorAll('.wk-svc-spotlight-card'));
+            const visualItems = Array.from(document.querySelectorAll('.wk-visual-item'));
             const svcCounter = document.getElementById('wkSvcCounter');
             const svcProgressFill = document.getElementById('wkSvcProgressFill');
             const svcLabel = document.getElementById('wkSvcShapeLabel');
+            const blocksCanvas = document.getElementById('wkBlocksCanvas');
 
             if (!wrap || !scene1 || !scene2 || !scene3) return;
 
@@ -1517,403 +1216,175 @@
                 });
             });
 
+            // Cleanly cut out outer white background of each service image (razor-sharp HD, zero white box)
+            document.querySelectorAll('img[data-cutout-src]').forEach((imgEl) => {
+                const src = imgEl.getAttribute('data-cutout-src');
+                const srcImg = new Image();
+                srcImg.onload = function () {
+                    const W = srcImg.naturalWidth || 1024;
+                    const H = srcImg.naturalHeight || 1024;
+                    const c = document.createElement('canvas');
+                    c.width = W; c.height = H;
+                    const g = c.getContext('2d');
+                    g.drawImage(srcImg, 0, 0, W, H);
+                    const imgData = g.getImageData(0, 0, W, H);
+                    const d = imgData.data;
+                    const total = W * H;
+                    const bgMask = new Uint8Array(total);
+                    const q = new Int32Array(total);
+                    let qh = 0, qt = 0;
+                    const isBg = (p) => {
+                        const o = p * 4;
+                        const r = d[o], gr = d[o + 1], b = d[o + 2];
+                        const lum = (r + gr + b) / 3;
+                        const sat = Math.max(r, gr, b) - Math.min(r, gr, b);
+                        return lum > 238 && sat < 16;
+                    };
+                    for (let x = 0; x < W; x++) {
+                        if (isBg(x)) { bgMask[x] = 1; q[qt++] = x; }
+                        const bot = (H - 1) * W + x;
+                        if (!bgMask[bot] && isBg(bot)) { bgMask[bot] = 1; q[qt++] = bot; }
+                    }
+                    for (let y = 1; y < H - 1; y++) {
+                        const l = y * W;
+                        if (!bgMask[l] && isBg(l)) { bgMask[l] = 1; q[qt++] = l; }
+                        const r = y * W + (W - 1);
+                        if (!bgMask[r] && isBg(r)) { bgMask[r] = 1; q[qt++] = r; }
+                    }
+                    while (qh < qt) {
+                        const cur = q[qh++];
+                        const x = cur % W, y = (cur / W) | 0;
+                        if (x > 0) { const n = cur - 1; if (!bgMask[n] && isBg(n)) { bgMask[n] = 1; q[qt++] = n; } }
+                        if (x < W - 1) { const n = cur + 1; if (!bgMask[n] && isBg(n)) { bgMask[n] = 1; q[qt++] = n; } }
+                        if (y > 0) { const n = cur - W; if (!bgMask[n] && isBg(n)) { bgMask[n] = 1; q[qt++] = n; } }
+                        if (y < H - 1) { const n = cur + W; if (!bgMask[n] && isBg(n)) { bgMask[n] = 1; q[qt++] = n; } }
+                    }
+                    let minX = W, minY = H, maxX = 0, maxY = 0;
+                    for (let p = 0; p < total; p++) {
+                        if (bgMask[p]) {
+                            d[p * 4 + 3] = 0;
+                        } else {
+                            const x = p % W, y = (p / W) | 0;
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                    }
+                    g.putImageData(imgData, 0, 0);
+                    if (maxX > minX && maxY > minY) {
+                        const pad = 12;
+                        const sx = Math.max(0, minX - pad);
+                        const sy = Math.max(0, minY - pad);
+                        const cw = Math.min(W - sx, maxX - minX + 1 + pad * 2);
+                        const ch = Math.min(H - sy, maxY - minY + 1 + pad * 2);
+                        const crop = document.createElement('canvas');
+                        crop.width = cw; crop.height = ch;
+                        crop.getContext('2d').drawImage(c, sx, sy, cw, ch, 0, 0, cw, ch);
+                        imgEl.src = crop.toDataURL('image/png');
+                    } else {
+                        imgEl.src = c.toDataURL('image/png');
+                    }
+                };
+                srcImg.src = src;
+            });
+
             const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
             const smoothstep = (e0, e1, x) => {
                 const t = clamp((x - e0) / (e1 - e0), 0, 1);
                 return t * t * (3 - 2 * t);
             };
 
-            const isMobile = window.innerWidth <= 900;
-            let renderer = null, threeScene = null, camera = null, points = null;
-            let posAttr = null, currentPos = null;
-            const COUNT = isMobile ? 35000 : 90000;
-            let posIntro, posScatter, posSpaceBelow, posSphere, posServices;
-            let mouseX = 0, mouseY = 0;
-
-            window.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            let targetMX = 0, targetMY = 0, mouseX = 0, mouseY = 0;
+            let ptrPX = -9999, ptrPY = -9999;
+            window.addEventListener('pointermove', (e) => {
+                ptrPX = e.clientX;
+                ptrPY = e.clientY;
+                targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
             }, { passive: true });
 
-            function makeGlowTexture() {
-                const c = document.createElement('canvas');
-                c.width = 64; c.height = 64;
-                const g = c.getContext('2d');
-                const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-                grad.addColorStop(0, 'rgba(255,255,255,1)');
-                grad.addColorStop(0.86, 'rgba(255,255,255,1)');
-                grad.addColorStop(0.98, 'rgba(255,255,255,0.65)');
-                grad.addColorStop(1, 'rgba(255,255,255,0)');
-                g.fillStyle = grad;
-                g.fillRect(0, 0, 64, 64);
-                return new THREE.CanvasTexture(c);
+            // Interactive White 3D Isometric Blocks Background (Scene 3 Only)
+            const bCtx = blocksCanvas ? blocksCanvas.getContext('2d') : null;
+            let bW = 0, bH = 0;
+            function resizeBlocks() {
+                if (!blocksCanvas || !bCtx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                bW = scene3.clientWidth || window.innerWidth;
+                bH = scene3.clientHeight || window.innerHeight;
+                blocksCanvas.width = bW * dpr;
+                blocksCanvas.height = bH * dpr;
+                bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
+            window.addEventListener('resize', resizeBlocks);
+            resizeBlocks();
 
-            function buildIntroTextTargets() {
-                const arr = new Float32Array(COUNT * 3);
-                const c = document.createElement('canvas');
-                c.width = 1100; c.height = 240;
-                const ctx = c.getContext('2d');
-                ctx.fillStyle = '#000';
-                ctx.fillRect(0, 0, c.width, c.height);
-                ctx.fillStyle = '#fff';
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 4;
-                ctx.font = '900 138px "Arial Black", "Plus Jakarta Sans", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.strokeText('WILLSKRAKT', c.width / 2, c.height / 2);
-                ctx.fillText('WILLSKRAKT', c.width / 2, c.height / 2);
+            function drawIsoBlocks(alpha) {
+                if (!bCtx || alpha <= 0.02 || !bW || !bH) return;
+                bCtx.clearRect(0, 0, bW, bH);
+                const hw = 74;
+                const hh = 38;
+                const baseDepth = 46;
+                const shiftX = -mouseX * 28;
+                const shiftY = -mouseY * 18;
+                const cols = Math.ceil(bW / (hw * 2)) + 3;
+                const rows = Math.ceil(bH / (hh * 1.45)) + 4;
 
-                const data = ctx.getImageData(0, 0, c.width, c.height).data;
-                const pts = [];
-                const wScale = isMobile ? 2.35 : 8.2;
-                const hScale = isMobile ? 0.62 : 1.75;
-                const yOff = isMobile ? 0.36 : 0.42;
-                for (let y = 0; y < c.height; y += 2) {
-                    for (let x = 0; x < c.width; x += 2) {
-                        if (data[(y * c.width + x) * 4] > 128) {
-                            pts.push([(x / c.width - 0.5) * wScale, (0.5 - y / c.height) * hScale + yOff]);
-                        }
+                for (let row = -1; row < rows; row++) {
+                    for (let col = -1; col < cols; col++) {
+                        const cx = col * hw * 2 + (row % 2 ? hw : 0) + shiftX;
+                        const cy = row * (hh + 26) + shiftY;
+                        const dx = cx - ptrPX;
+                        const dy = cy - ptrPY;
+                        const dist = Math.hypot(dx, dy);
+                        const lift = dist < 240 ? Math.pow(1 - dist / 240, 2) * 26 : 0;
+                        const y = cy - lift;
+                        const depth = baseDepth + lift * 0.45;
+
+                        // Top white diamond face
+                        bCtx.beginPath();
+                        bCtx.moveTo(cx, y - hh);
+                        bCtx.lineTo(cx + hw, y);
+                        bCtx.lineTo(cx, y + hh);
+                        bCtx.lineTo(cx - hw, y);
+                        bCtx.closePath();
+                        bCtx.fillStyle = lift > 4 ? '#FFFFFF' : '#FAFBFD';
+                        bCtx.fill();
+                        bCtx.strokeStyle = 'rgba(10, 13, 24, 0.035)';
+                        bCtx.lineWidth = 1;
+                        bCtx.stroke();
+
+                        // Left shaded face
+                        bCtx.beginPath();
+                        bCtx.moveTo(cx - hw, y);
+                        bCtx.lineTo(cx, y + hh);
+                        bCtx.lineTo(cx, y + hh + depth);
+                        bCtx.lineTo(cx - hw, y + depth);
+                        bCtx.closePath();
+                        bCtx.fillStyle = '#EEF0F6';
+                        bCtx.fill();
+
+                        // Right deeper shaded face
+                        bCtx.beginPath();
+                        bCtx.moveTo(cx, y + hh);
+                        bCtx.lineTo(cx + hw, y);
+                        bCtx.lineTo(cx + hw, y + depth);
+                        bCtx.lineTo(cx, y + hh + depth);
+                        bCtx.closePath();
+                        bCtx.fillStyle = '#E2E5EE';
+                        bCtx.fill();
                     }
                 }
-                // Shuffle evenly so every letter stroke is uniformly filled
-                for (let j = pts.length - 1; j > 0; j--) {
-                    const k = Math.floor(Math.random() * (j + 1));
-                    const tmp = pts[j]; pts[j] = pts[k]; pts[k] = tmp;
-                }
-                for (let i = 0; i < COUNT; i++) {
-                    const p = pts.length ? pts[i % pts.length] : [0, 0];
-                    arr[i * 3] = p[0] + (Math.random() - 0.5) * 0.022;
-                    arr[i * 3 + 1] = p[1] + (Math.random() - 0.5) * 0.022;
-                    arr[i * 3 + 2] = (Math.random() - 0.5) * 0.12;
-                }
-                return arr;
             }
 
-            function buildScatterTargets() {
-                const arr = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    const theta = Math.random() * Math.PI * 2;
-                    const phi = Math.acos(2 * Math.random() - 1);
-                    const r = 3.2 + Math.random() * 5.8;
-                    arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                    arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-                    arr[i * 3 + 2] = r * Math.cos(phi) * 0.7;
-                }
-                return arr;
-            }
-
-            function buildSpaceBelowTargets() {
-                const arr = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    arr[i * 3] = (Math.random() - 0.5) * 11.5;
-                    arr[i * 3 + 1] = -2.6 - Math.random() * 4.4;
-                    arr[i * 3 + 2] = (Math.random() - 0.5) * 5.2;
-                }
-                return arr;
-            }
-
-            function buildSphereTargets(cx) {
-                const arr = new Float32Array(COUNT * 3);
-                const golden = Math.PI * (3 - Math.sqrt(5));
-                for (let i = 0; i < COUNT; i++) {
-                    if (i < COUNT * 0.78) {
-                        const t = i / (COUNT * 0.78);
-                        const y = 1 - t * 2;
-                        const rad = Math.sqrt(Math.max(0, 1 - y * y));
-                        const ang = golden * i;
-                        const R = 1.65;
-                        arr[i * 3] = cx + Math.cos(ang) * rad * R;
-                        arr[i * 3 + 1] = y * R;
-                        arr[i * 3 + 2] = Math.sin(ang) * rad * R;
-                    } else {
-                        const a = (i / (COUNT * 0.22)) * Math.PI * 2 * 3;
-                        const R = 2.08 + (Math.random() - 0.5) * 0.12;
-                        arr[i * 3] = cx + Math.cos(a) * R;
-                        arr[i * 3 + 1] = Math.sin(a) * R * 0.35;
-                        arr[i * 3 + 2] = Math.sin(a) * R * 0.92;
-                    }
-                }
-                return arr;
-            }
-
-            function sampleLine(pts, cx, cy, scale) {
-                const arr = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    const seg = pts[i % pts.length];
-                    const t = Math.random();
-                    arr[i * 3] = cx + (seg[0] + (seg[2] - seg[0]) * t) * scale + (Math.random() - 0.5) * 0.08;
-                    arr[i * 3 + 1] = cy + (seg[1] + (seg[3] - seg[1]) * t) * scale + (Math.random() - 0.5) * 0.08;
-                    arr[i * 3 + 2] = ((seg[4] || 0) + ((seg[5] || 0) - (seg[4] || 0)) * t) * scale + (Math.random() - 0.5) * 0.28;
-                }
-                return arr;
-            }
-
-            function buildHaloTarget(cx) {
-                const arr = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    const a = Math.random() * Math.PI * 2;
-                    const ring = i % 2 === 0 ? 2.15 : 2.48;
-                    const r = ring + (Math.random() - 0.5) * 0.2;
-                    const tilt = i % 2 === 0 ? 0.35 : -0.28;
-                    arr[i * 3] = cx + Math.cos(a) * r;
-                    arr[i * 3 + 1] = Math.sin(a) * r * tilt + 0.15 + (Math.random() - 0.5) * 0.15;
-                    arr[i * 3 + 2] = Math.sin(a) * r * 0.85;
-                }
-                return arr;
-            }
-
-            function buildStarfieldTarget() {
-                // Disperse particles like a calm, luminous starfield across 3D space
-                const arr = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    arr[i * 3] = (Math.random() - 0.5) * 14;
-                    arr[i * 3 + 1] = (Math.random() - 0.5) * 8.5;
-                    arr[i * 3 + 2] = (Math.random() - 0.5) * 6 - 0.4;
-                }
-                return arr;
-            }
-
-            function buildServiceTargets(cx) {
-                const stars = buildStarfieldTarget();
-                const presenterFallback = buildSphereTargets(cx);
-                return [presenterFallback, stars, stars, stars, stars, stars];
-            }
-
-            let colorAttr = null;
-            let colorBrand = null;
-            let colorServices = [];
-
-            function getVisualSlotWorldCenter() {
-                if (isMobile) return { cx: 0, cy: -0.95 };
-                const stageEl = document.getElementById('wkVisualStage');
-                if (!stageEl) return { cx: 2.25, cy: 0.08 };
-                const rect = stageEl.getBoundingClientRect();
-                if (!rect.width || !rect.height) return { cx: 2.25, cy: 0.08 };
-                const ndcX = ((rect.left + rect.width * 0.5) / window.innerWidth) * 2 - 1;
-                const ndcY = -(((rect.top + rect.height * 0.5) / window.innerHeight) * 2 - 1);
-                const halfH = Math.tan((45 * Math.PI / 180) / 2) * 7.8;
-                const halfW = halfH * (window.innerWidth / window.innerHeight);
-                return { cx: ndcX * halfW, cy: ndcY * halfH };
-            }
-
-            function loadAllServiceParticles() {
-                const { cx, cy } = getVisualSlotWorldCenter();
-                const srcs = [
-                    'assets/img/ai-presenter.jpg',
-                    'assets/img/svc-web.jpg',
-                    'assets/img/svc-mobile.jpg',
-                    'assets/img/svc-uiux.jpg',
-                    'assets/img/svc-ecom.jpg',
-                    'assets/img/svc-growth.jpg'
-                ];
-                srcs.forEach((src, sIdx) => {
-                    const img = new Image();
-                    img.onload = function () {
-                        const cw = 220, ch = 220;
-                        const c = document.createElement('canvas');
-                        c.width = cw; c.height = ch;
-                        const ctx = c.getContext('2d');
-                        ctx.clearRect(0, 0, cw, ch);
-                        ctx.drawImage(img, 0, 0, cw, ch);
-                        const data = ctx.getImageData(0, 0, cw, ch).data;
-
-                        // Flood-fill from outer border so white eyes, teeth & inner UI cards stay 100% solid
-                        const totalPx = cw * ch;
-                        const bgMask = new Uint8Array(totalPx);
-                        const queue = new Int32Array(totalPx);
-                        let qHead = 0, qTail = 0;
-                        const isOuterWhite = (pIdx) => {
-                            const o = pIdx * 4;
-                            const r = data[o], g = data[o + 1], b = data[o + 2];
-                            const lum = (r + g + b) / 3;
-                            const sat = Math.max(r, g, b) - Math.min(r, g, b);
-                            return lum > 234 && sat < 18;
-                        };
-                        for (let x = 0; x < cw; x++) {
-                            if (isOuterWhite(x)) { bgMask[x] = 1; queue[qTail++] = x; }
-                            const bot = (ch - 1) * cw + x;
-                            if (!bgMask[bot] && isOuterWhite(bot)) { bgMask[bot] = 1; queue[qTail++] = bot; }
-                        }
-                        for (let y = 1; y < ch - 1; y++) {
-                            const l = y * cw;
-                            if (!bgMask[l] && isOuterWhite(l)) { bgMask[l] = 1; queue[qTail++] = l; }
-                            const rIdx = y * cw + (cw - 1);
-                            if (!bgMask[rIdx] && isOuterWhite(rIdx)) { bgMask[rIdx] = 1; queue[qTail++] = rIdx; }
-                        }
-                        while (qHead < qTail) {
-                            const cur = queue[qHead++];
-                            const x = cur % cw, y = (cur / cw) | 0;
-                            if (x > 0) { const n = cur - 1; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
-                            if (x < cw - 1) { const n = cur + 1; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
-                            if (y > 0) { const n = cur - cw; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
-                            if (y < ch - 1) { const n = cur + cw; if (!bgMask[n] && isOuterWhite(n)) { bgMask[n] = 1; queue[qTail++] = n; } }
-                        }
-
-                        const pts = [];
-                        const scale = isMobile ? 2.85 : 3.9;
-                        for (let y = 0; y < ch; y++) {
-                            for (let x = 0; x < cw; x++) {
-                                const pIdx = y * cw + x;
-                                if (bgMask[pIdx]) continue;
-                                const idx = pIdx * 4;
-                                const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-                                const lum = (r + g + b) / 3;
-
-                                const powR = sIdx === 0 ? 1.28 : 1.15;
-                                const powG = sIdx === 0 ? 1.30 : 1.16;
-                                const powB = sIdx === 0 ? 1.24 : 1.12;
-                                const gain = sIdx === 0 ? 0.92 : 0.97;
-                                pts.push([
-                                    cx + (x / cw - 0.5) * scale,
-                                    cy + (0.5 - y / ch) * scale,
-                                    (1 - lum / 255) * 0.06 - 0.03,
-                                    Math.pow(r / 255, powR) * gain,
-                                    Math.pow(g / 255, powG) * gain,
-                                    Math.pow(b / 255, powB) * gain
-                                ]);
-                            }
-                        }
-
-                        for (let j = pts.length - 1; j > 0; j--) {
-                            const k = Math.floor(Math.random() * (j + 1));
-                            const tmp = pts[j]; pts[j] = pts[k]; pts[k] = tmp;
-                        }
-
-                        if (!pts.length || !posServices) return;
-                        const pArr = new Float32Array(COUNT * 3);
-                        const cArr = new Float32Array(COUNT * 3);
-                        for (let i = 0; i < COUNT; i++) {
-                            const pt = pts[i % pts.length];
-                            pArr[i * 3] = pt[0];
-                            pArr[i * 3 + 1] = pt[1];
-                            pArr[i * 3 + 2] = pt[2] + (Math.random() - 0.5) * 0.006;
-                            cArr[i * 3] = pt[3];
-                            cArr[i * 3 + 1] = pt[4];
-                            cArr[i * 3 + 2] = pt[5];
-                        }
-                        posServices[sIdx] = pArr;
-                        colorServices[sIdx] = cArr;
-                    };
-                    img.src = src;
-                });
-            }
-
-            if (canvas && typeof THREE !== 'undefined') {
-                try {
-                    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-                    renderer.setSize(window.innerWidth, window.innerHeight);
-
-                    threeScene = new THREE.Scene();
-                    camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-                    camera.position.z = 7.8;
-
-                    posIntro = buildIntroTextTargets();
-                    posScatter = buildScatterTargets();
-                    posSpaceBelow = buildSpaceBelowTargets();
-                    posSphere = buildSphereTargets(isMobile ? 0 : -1.92);
-                    if (isMobile) {
-                        for (let i = 0; i < COUNT; i++) {
-                            posSphere[i * 3] *= 0.65;
-                            posSphere[i * 3 + 1] = posSphere[i * 3 + 1] * 0.65 + 1.35;
-                            posSphere[i * 3 + 2] *= 0.65;
-                        }
-                    }
-                    posServices = buildServiceTargets(isMobile ? 0 : 2.25);
-                    loadAllServiceParticles();
-
-                    const geom = new THREE.BufferGeometry();
-                    currentPos = new Float32Array(posScatter);
-                    const colors = new Float32Array(COUNT * 3);
-                    const cBlue = new THREE.Color('#2B4DFF');
-                    const cPurple = new THREE.Color('#731BB7');
-                    const cSky = new THREE.Color('#4F46E5');
-
-                    for (let i = 0; i < COUNT; i++) {
-                        const r = Math.random();
-                        const col = r < 0.5 ? cBlue : (r < 0.85 ? cPurple : cSky);
-                        colors[i * 3] = col.r;
-                        colors[i * 3 + 1] = col.g;
-                        colors[i * 3 + 2] = col.b;
-                    }
-
-                    colorBrand = new Float32Array(colors);
-                    posAttr = new THREE.BufferAttribute(currentPos, 3);
-                    colorAttr = new THREE.BufferAttribute(colors, 3);
-                    geom.setAttribute('position', posAttr);
-                    geom.setAttribute('color', colorAttr);
-
-                    const mat = new THREE.PointsMaterial({
-                        size: isMobile ? 0.036 : 0.056,
-                        map: makeGlowTexture(),
-                        vertexColors: true,
-                        transparent: true,
-                        opacity: 0.95,
-                        depthWrite: false,
-                        blending: THREE.NormalBlending
-                    });
-
-                    points = new THREE.Points(geom, mat);
-                    threeScene.add(points);
-
-                    window.addEventListener('resize', () => {
-                        if (!renderer || !camera) return;
-                        camera.aspect = window.innerWidth / window.innerHeight;
-                        camera.updateProjectionMatrix();
-                        renderer.setSize(window.innerWidth, window.innerHeight);
-                    });
-                } catch {
-                    renderer = null;
-                }
-            }
-
-            // Guaranteed 2D Canvas fallback if WebGL is unavailable or context-lost
-            let ctx2d = null, fbCanvas = null, fbPos = null, fbCol = null;
-            if (!renderer && canvas) {
-                posIntro = posIntro || buildIntroTextTargets();
-                posScatter = posScatter || buildScatterTargets();
-                posSpaceBelow = posSpaceBelow || buildSpaceBelowTargets();
-                posSphere = posSphere || buildSphereTargets(isMobile ? 0 : -1.92);
-                posServices = posServices || buildServiceTargets(isMobile ? 0 : 2.25);
-                loadAllServiceParticles();
-                fbPos = new Float32Array(posScatter);
-                fbCol = new Float32Array(COUNT * 3);
-                for (let i = 0; i < COUNT; i++) {
-                    fbCol[i * 3] = 0.17; fbCol[i * 3 + 1] = 0.30; fbCol[i * 3 + 2] = 1.0;
-                }
-                colorBrand = new Float32Array(fbCol);
-                fbCanvas = document.createElement('canvas');
-                fbCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;';
-                canvas.parentNode.insertBefore(fbCanvas, canvas.nextSibling);
-                ctx2d = fbCanvas.getContext('2d');
-                const sizeFb = () => { fbCanvas.width = window.innerWidth; fbCanvas.height = window.innerHeight; };
-                sizeFb();
-                window.addEventListener('resize', sizeFb);
-            }
-
-            let time = 0;
             let lastActiveSvc = -1;
-            const solidBrand = document.getElementById('wkIntroSolidBrand');
-            let glassOpenAt = window.wkGlassOpened ? performance.now() + 350 : 0;
-            window.addEventListener('wk:glass-open', () => {
-                if (!glassOpenAt) glassOpenAt = performance.now() + 450;
-            }, { once: true });
-
             function animate() {
                 requestAnimationFrame(animate);
-                time += 0.014;
-
-                const rawAssemble = glassOpenAt ? clamp((performance.now() - glassOpenAt) / 2400, 0, 1) : 0;
-                const heroAssemble = rawAssemble * rawAssemble * (3 - 2 * rawAssemble);
+                mouseX += (targetMX - mouseX) * 0.1;
+                mouseY += (targetMY - mouseY) * 0.1;
 
                 const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
                 const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
-
-                const lockSolid = heroAssemble >= 0.96;
-                if (solidBrand) solidBrand.classList.toggle('is-locked', lockSolid);
-                const heroSolidFade = smoothstep(0.96, 1.0, heroAssemble) * (1 - smoothstep(0.06, 0.14, p));
 
                 const s1Out = smoothstep(0.015, 0.12, p);
                 const s1Alpha = 1 - s1Out;
@@ -1924,162 +1395,48 @@
                     scrollCue.style.opacity = clamp(1 - p * 30, 0, 1).toFixed(3);
                 }
 
-                const s2In = smoothstep(0.12, 0.18, p);
-                const s2Out = smoothstep(0.26, 0.31, p);
+                const s2In = smoothstep(0.11, 0.18, p);
+                const s2Out = smoothstep(0.28, 0.34, p);
                 const s2Alpha = s2In * (1 - s2Out);
                 scene2.style.opacity = s2Alpha.toFixed(3);
                 scene2.style.transform = `translateY(${((1 - s2In) * 24 - s2Out * 20).toFixed(1)}px)`;
                 scene2.classList.toggle('is-active', s2Alpha > 0.15);
+                if (scene2Orb && s2Alpha > 0.05) {
+                    scene2Orb.style.transform = `translate3d(${(mouseX * 14).toFixed(1)}px, ${(mouseY * 10).toFixed(1)}px, 0) rotateY(${(mouseX * 8).toFixed(2)}deg) rotateX(${(-mouseY * 6).toFixed(2)}deg)`;
+                }
 
-                const s3In = smoothstep(0.38, 0.43, p);
+                const s3In = smoothstep(0.34, 0.40, p);
                 const s3Out = smoothstep(0.94, 0.985, p);
                 const s3Alpha = s3In * (1 - s3Out);
                 scene3.style.opacity = s3Alpha.toFixed(3);
                 scene3.style.transform = `translateY(${((1 - s3In) * 24 - s3Out * 20).toFixed(1)}px)`;
                 scene3.classList.toggle('is-active', s3Alpha > 0.15);
 
-                const svcFloat = clamp((p - 0.44) / 0.50, 0, 0.9999) * 6;
-                const activeSvc = Math.floor(svcFloat);
-                const svcLocal = svcFloat - activeSvc;
+                const activeSvc = Math.min(5, Math.max(0, Math.floor(clamp((p - 0.38) / 0.56, 0, 0.9999) * 6)));
                 if (activeSvc !== lastActiveSvc) {
                     lastActiveSvc = activeSvc;
                     svcCards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeSvc));
+                    visualItems.forEach((item, idx) => item.classList.toggle('is-visible', idx === activeSvc));
                     if (svcCounter) svcCounter.textContent = `0${activeSvc + 1} / 06`;
                     if (svcProgressFill) svcProgressFill.style.width = `${((activeSvc + 1) / 6) * 100}%`;
                     if (svcLabel) svcLabel.textContent = SVC_LABELS[activeSvc] || SVC_LABELS[0];
                 }
 
+                if (s3Alpha > 0.05) {
+                    drawIsoBlocks(s3Alpha);
+                    const activeItem = visualItems[activeSvc];
+                    const tiltEl = activeItem ? activeItem.querySelector('.wk-visual-tilt') : null;
+                    if (tiltEl) {
+                        tiltEl.style.transform = `translate3d(${(mouseX * 14).toFixed(1)}px, ${(mouseY * 10).toFixed(1)}px, 0) rotateY(${(mouseX * 11).toFixed(2)}deg) rotateX(${(-mouseY * 8).toFixed(2)}deg)`;
+                    }
+                }
+
                 const stageFade = 1 - smoothstep(0.93, 0.985, p);
-                if (canvas) canvas.style.opacity = stageFade.toFixed(3);
                 if (dotsWrap) {
                     dotsWrap.style.opacity = stageFade.toFixed(3);
                     dotsWrap.style.pointerEvents = stageFade > 0.1 ? 'auto' : 'none';
-                    const activeDot = p < 0.14 ? 0 : (p < 0.37 ? 1 : 2);
+                    const activeDot = p < 0.14 ? 0 : (p < 0.34 ? 1 : 2);
                     dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeDot));
-                }
-
-                if (renderer && threeScene && camera && points && posAttr) {
-                    let targetA = posIntro;
-                    let targetB = posScatter;
-                    let blend = 0;
-
-                    if (p < 0.06) {
-                        targetA = posScatter;
-                        targetB = posIntro;
-                        blend = heroAssemble;
-                    } else if (p < 0.28) {
-                        targetA = posSpaceBelow;
-                        targetB = posSphere;
-                        blend = smoothstep(0.09, 0.18, p);
-                    } else if (p < 0.36) {
-                        targetA = posSphere;
-                        targetB = posScatter;
-                        blend = smoothstep(0.28, 0.355, p);
-                    } else if (p < 0.44 || activeSvc === 0) {
-                        targetA = posScatter;
-                        targetB = posServices[0];
-                        blend = smoothstep(0.36, 0.435, p);
-                    } else {
-                        targetA = posServices[activeSvc - 1];
-                        targetB = posServices[activeSvc];
-                        blend = smoothstep(0.0, 0.38, svcLocal);
-                    }
-
-                    const visualItems = document.querySelectorAll('.wk-visual-item');
-                    visualItems.forEach((item) => item.classList.remove('is-visible'));
-
-                    const isServiceArtView = p >= 0.36;
-                    const lerpRate = isServiceArtView ? 0.145 : 0.09;
-                    const arr = posAttr.array;
-                    for (let i = 0; i < COUNT * 3; i++) {
-                        const goal = targetA[i] + (targetB[i] - targetA[i]) * blend;
-                        arr[i] += (goal - arr[i]) * lerpRate;
-                    }
-                    posAttr.needsUpdate = true;
-
-                    // Morph particle colors smoothly across brand palette and all 6 service artworks
-                    if (colorAttr && colorBrand) {
-                        const cArr = colorAttr.array;
-                        let targetC = colorBrand;
-                        if (p >= 0.36 && colorServices[activeSvc]) {
-                            targetC = colorServices[activeSvc];
-                        }
-                        for (let i = 0; i < COUNT * 3; i++) {
-                            cArr[i] += (targetC[i] - cArr[i]) * 0.14;
-                        }
-                        colorAttr.needsUpdate = true;
-                    }
-
-                    const targetRotY = p < 0.02 ? 0 : (isServiceArtView ? mouseX * 0.07 : (mouseX * 0.14 + (p >= 0.10 ? Math.sin(time * 0.45) * 0.22 : 0)));
-                    const targetRotX = p < 0.02 ? 0 : (isServiceArtView ? -mouseY * 0.05 : (-mouseY * 0.10));
-                    points.rotation.y += (targetRotY - points.rotation.y) * 0.06;
-                    points.rotation.x += (targetRotX - points.rotation.x) * 0.06;
-
-                    points.material.size = isServiceArtView ? (isMobile ? 0.042 : 0.056) : (isMobile ? 0.032 : 0.048);
-                    const baseOpacity = isServiceArtView ? 1.0 : 0.95;
-                    points.material.opacity = baseOpacity * (1 - heroSolidFade);
-
-                    renderer.render(threeScene, camera);
-                } else if (ctx2d && fbCanvas && fbPos && fbCol) {
-                    let targetA = posIntro;
-                    let targetB = posScatter;
-                    let blend = 0;
-
-                    if (p < 0.06) {
-                        targetA = posScatter; targetB = posIntro; blend = heroAssemble;
-                    } else if (p < 0.28) {
-                        targetA = posSpaceBelow; targetB = posSphere; blend = smoothstep(0.09, 0.18, p);
-                    } else if (p < 0.36) {
-                        targetA = posSphere; targetB = posScatter; blend = smoothstep(0.28, 0.355, p);
-                    } else if (p < 0.44 || activeSvc === 0) {
-                        targetA = posScatter; targetB = posServices[0]; blend = smoothstep(0.36, 0.435, p);
-                    } else {
-                        targetA = posServices[activeSvc - 1]; targetB = posServices[activeSvc]; blend = smoothstep(0.0, 0.38, svcLocal);
-                    }
-
-                    const isServiceArtView = p >= 0.36;
-                    const targetC = (isServiceArtView && colorServices[activeSvc]) ? colorServices[activeSvc] : colorBrand;
-                    const W = fbCanvas.width | 0, H = fbCanvas.height | 0;
-                    ctx2d.clearRect(0, 0, W, H);
-                    const alpha = (isServiceArtView ? 1.0 : 0.95) * (1 - heroSolidFade) * stageFade;
-                    if (alpha > 0.02 && W > 0 && H > 0) {
-                        const imgData = ctx2d.createImageData(W, H);
-                        const buf32 = new Uint32Array(imgData.data.buffer);
-                        const aByte = Math.round(alpha * 255) << 24;
-                        const focal = Math.min(W, H) * 0.95;
-                        const lerp = isServiceArtView ? 0.16 : 0.12;
-                        for (let i = 0; i < COUNT; i++) {
-                            const j = i * 3;
-                            fbPos[j] += ((targetA[j] + (targetB[j] - targetA[j]) * blend) - fbPos[j]) * lerp;
-                            fbPos[j + 1] += ((targetA[j + 1] + (targetB[j + 1] - targetA[j + 1]) * blend) - fbPos[j + 1]) * lerp;
-                            fbPos[j + 2] += ((targetA[j + 2] + (targetB[j + 2] - targetA[j + 2]) * blend) - fbPos[j + 2]) * lerp;
-                            fbCol[j] += (targetC[j] - fbCol[j]) * lerp;
-                            fbCol[j + 1] += (targetC[j + 1] - fbCol[j + 1]) * lerp;
-                            fbCol[j + 2] += (targetC[j + 2] - fbCol[j + 2]) * lerp;
-                            const zDist = 7.8 - fbPos[j + 2];
-                            if (zDist <= 0.4) continue;
-                            const sc = focal / zDist;
-                            const sx = (W * 0.5 + fbPos[j] * sc) | 0;
-                            const sy = (H * 0.5 - fbPos[j + 1] * sc) | 0;
-                            if (sx < 1 || sx >= W - 2 || sy < 1 || sy >= H - 2) continue;
-                            const rB = (fbCol[j] * 255) | 0;
-                            const gB = (fbCol[j + 1] * 255) | 0;
-                            const bB = (fbCol[j + 2] * 255) | 0;
-                            const col32 = aByte | (bB << 16) | (gB << 8) | rB;
-                            const idx = sy * W + sx;
-                            buf32[idx] = col32;
-                            buf32[idx + 1] = col32;
-                            buf32[idx + W] = col32;
-                            buf32[idx + W + 1] = col32;
-                            if (isServiceArtView) {
-                                buf32[idx + 2] = col32;
-                                buf32[idx + W + 2] = col32;
-                                buf32[idx + W * 2] = col32;
-                                buf32[idx + W * 2 + 1] = col32;
-                            }
-                        }
-                        ctx2d.putImageData(imgData, 0, 0);
-                    }
                 }
             }
             animate();
@@ -2156,15 +1513,15 @@
                 balls = [];
                 for (let i = 0; i < count; i++) {
                     const r = mobile ? (34 + (i % 3) * 5) : (48 + (i % 3) * 7);
-                    const spreadX = (W * 0.12) + (i / Math.max(1, count - 1)) * (W * 0.76);
+                    const spreadX = (W * 0.09) + (i / Math.max(1, count - 1)) * (W * 0.69);
                     balls.push({
-                        x: spreadX + (Math.random() - 0.5) * 30,
-                        y: -r - 60 - i * 75,
-                        vx: (Math.random() - 0.5) * 2.4,
+                        x: spreadX + (Math.random() - 0.5) * 20,
+                        y: -r - 30 - i * 48,
+                        vx: (Math.random() - 0.5) * 3.6,
                         vy: 0,
                         r,
                         angle: (Math.random() - 0.5) * 0.4,
-                        va: (Math.random() - 0.5) * 0.02,
+                        va: (Math.random() - 0.5) * 0.025,
                         icon: ICONS[i % ICONS.length],
                         inWater: false
                     });
@@ -2184,13 +1541,7 @@
             window.addEventListener('resize', resize);
             resize();
 
-            if (window.wkGlassOpened) {
-                dropped = true;
-            } else {
-                window.addEventListener('wk:glass-open', () => {
-                    dropped = true;
-                }, { once: true });
-            }
+            dropped = true;
 
             function spawnSplash(x, strength) {
                 const col = Math.max(1, Math.min(COLS - 2, Math.floor((x / W) * COLS)));
@@ -2211,8 +1562,8 @@
                 }
             }
 
-            // Mouse / Touch Interaction (push on hover, grab & throw on drag)
-            let dragBall = null;
+            // Mouse / Touch Interaction (click to bounce + splash, drag to throw, push on hover)
+            let dragBall = null, downX = 0, downY = 0, dragMoved = false;
             let pointerX = -9999, pointerY = -9999, lastPX = 0, lastPY = 0;
 
             function getLocalPos(e) {
@@ -2221,18 +1572,27 @@
                 return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
             }
 
-            canvas.addEventListener('pointerdown', (e) => {
-                const pos = getLocalPos(e);
-                pointerX = lastPX = pos.x;
-                pointerY = lastPY = pos.y;
+            function findBallAt(x, y) {
                 for (let i = balls.length - 1; i >= 0; i--) {
                     const b = balls[i];
-                    if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 8) {
-                        dragBall = b;
-                        canvas.classList.add('is-dragging');
-                        canvas.setPointerCapture(e.pointerId);
-                        break;
-                    }
+                    if (Math.hypot(x - b.x, y - b.y) <= b.r + 14) return b;
+                }
+                return null;
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                const pos = getLocalPos(e);
+                pointerX = lastPX = downX = pos.x;
+                pointerY = lastPY = downY = pos.y;
+                dragMoved = false;
+                const hit = findBallAt(pos.x, pos.y);
+                if (hit) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dragBall = hit;
+                    canvas.classList.add('is-dragging');
+                    canvas.style.cursor = 'grabbing';
+                    try { canvas.setPointerCapture(e.pointerId); } catch {}
                 }
             });
 
@@ -2243,16 +1603,25 @@
                 pointerX = pos.x;
                 pointerY = pos.y;
                 if (dragBall) {
+                    if (Math.hypot(pos.x - downX, pos.y - downY) > 6) dragMoved = true;
                     dragBall.x = pos.x;
                     dragBall.y = pos.y;
-                    dragBall.vx = (pos.x - lastPX) * 0.85;
-                    dragBall.vy = (pos.y - lastPY) * 0.85;
+                    dragBall.vx = (pos.x - lastPX) * 1.15;
+                    dragBall.vy = (pos.y - lastPY) * 1.15;
+                } else {
+                    canvas.style.cursor = findBallAt(pos.x, pos.y) ? 'pointer' : 'default';
                 }
             });
 
             const releaseDrag = () => {
+                if (dragBall && !dragMoved) {
+                    dragBall.vy = -14;
+                    dragBall.vx += (Math.random() - 0.5) * 9;
+                    spawnSplash(dragBall.x, 18);
+                }
                 dragBall = null;
                 canvas.classList.remove('is-dragging');
+                canvas.style.cursor = 'default';
             };
             canvas.addEventListener('pointerup', releaseDrag);
             canvas.addEventListener('pointercancel', releaseDrag);
@@ -2261,12 +1630,14 @@
             function drawSphereIcon(b) {
                 ctx.save();
                 ctx.translate(b.x, b.y);
-                ctx.rotate(b.angle);
 
-                // Soft drop shadow + glossy 3D sphere shading
-                ctx.shadowColor = 'rgba(10, 13, 24, 0.14)';
-                ctx.shadowBlur = 22;
-                ctx.shadowOffsetY = 10;
+                // Fast crisp drop shadow (zero shadowBlur overhead)
+                ctx.fillStyle = 'rgba(10, 13, 24, 0.08)';
+                ctx.beginPath();
+                ctx.ellipse(0, b.r * 0.92, b.r * 0.85, b.r * 0.22, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.rotate(b.angle);
 
                 const grad = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.32, b.r * 0.08, 0, 0, b.r);
                 grad.addColorStop(0, '#FFFFFF');
@@ -2278,7 +1649,6 @@
                 ctx.arc(0, 0, b.r, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.shadowColor = 'transparent';
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
@@ -2294,54 +1664,55 @@
 
             function step() {
                 requestAnimationFrame(step);
+                if (window.scrollY > window.innerHeight * 1.05) return;
                 ctx.clearRect(0, 0, W, H);
 
                 // Update physics once section is visible
                 if (dropped) {
-                    const g = 0.42;
+                    const g = 0.72;
                     for (let i = 0; i < balls.length; i++) {
                         const b = balls[i];
                         if (b === dragBall) continue;
 
                         b.vy += g;
 
-                        // Gentle hover push
+                        // Responsive hover push
                         const dxM = b.x - pointerX;
                         const dyM = b.y - pointerY;
                         const distM = Math.hypot(dxM, dyM);
-                        if (distM > 0 && distM < b.r + 42) {
-                            const push = (1 - distM / (b.r + 42)) * 1.35;
+                        if (distM > 0 && distM < b.r + 56) {
+                            const push = (1 - distM / (b.r + 56)) * 3.4;
                             b.vx += (dxM / distM) * push;
-                            b.vy += (dyM / distM) * push * 0.6;
+                            b.vy += (dyM / distM) * push * 0.85;
                         }
 
                         // Water buoyancy + splash detection
                         const wasIn = b.inWater;
                         b.inWater = b.y + b.r > waterY;
                         if (b.inWater && !wasIn && Math.abs(b.vy) > 1.8) {
-                            spawnSplash(b.x, Math.min(18, b.vy * 1.15));
+                            spawnSplash(b.x, Math.min(20, b.vy * 1.2));
                         }
                         if (b.inWater) {
-                            const submerged = Math.min(1, (b.y + b.r - waterY) / (b.r * 1.4));
-                            b.vy -= submerged * 0.68; // Buoyant lift
-                            b.vx *= 0.94;
-                            b.vy *= 0.92;
-                            b.va *= 0.94;
+                            const submerged = Math.min(1, (b.y + b.r - waterY) / (b.r * 1.35));
+                            b.vy -= submerged * 1.18; // Lively buoyant lift
+                            b.vx *= 0.992;
+                            b.vy *= 0.968;
+                            b.va *= 0.97;
                         } else {
-                            b.vx *= 0.996;
+                            b.vx *= 0.998;
                         }
 
                         b.x += b.vx;
                         b.y += b.vy;
-                        b.angle += b.va + b.vx * 0.004;
+                        b.angle += b.va + b.vx * 0.005;
 
                         // Floor & walls
-                        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.7; }
-                        if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.7; }
+                        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.85; }
+                        if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.85; }
                         if (b.y + b.r > H - 6) {
                             b.y = H - 6 - b.r;
-                            b.vy *= -0.45;
-                            b.vx *= 0.88;
+                            b.vy *= -0.62;
+                            b.vx *= 0.94;
                         }
                     }
 
@@ -2351,16 +1722,16 @@
                             const a = balls[i], b = balls[j];
                             const dx = b.x - a.x, dy = b.y - a.y;
                             const dist = Math.hypot(dx, dy);
-                            const minDist = a.r + b.r;
+                            const minDist = a.r + b.r + 2;
                             if (dist > 0 && dist < minDist) {
                                 const nx = dx / dist, ny = dy / dist;
-                                const overlap = (minDist - dist) * 0.5;
+                                const overlap = (minDist - dist) * 0.55;
                                 if (a !== dragBall) { a.x -= nx * overlap; a.y -= ny * overlap; }
                                 if (b !== dragBall) { b.x += nx * overlap; b.y += ny * overlap; }
                                 const dvx = a.vx - b.vx, dvy = a.vy - b.vy;
                                 const impact = dvx * nx + dvy * ny;
                                 if (impact > 0) {
-                                    const imp = impact * 0.78;
+                                    const imp = impact * 0.92;
                                     if (a !== dragBall) { a.vx -= imp * nx; a.vy -= imp * ny; }
                                     if (b !== dragBall) { b.vx += imp * nx; b.vy += imp * ny; }
                                 }
