@@ -25,7 +25,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <script src="assets/js/wk-logo-motion.js" defer></script>
     <style>
@@ -68,11 +68,29 @@
             pointer-events: none !important;
         }
 
-        /* Scene 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres */
+        /* Scene 1: Bright Realistic Brick Wall + 3D Graffiti Spray + Wet Paint Drips */
         .wk-scene-intro {
             flex-direction: column;
             text-align: center;
             padding-bottom: 145px;
+            --wall-lx: 50%;
+            --wall-ly: 38%;
+            background-color: #EFF3FA;
+            background-image:
+                radial-gradient(ellipse 68% 58% at var(--wall-lx) var(--wall-ly), rgba(255, 255, 255, 0.56) 0%, rgba(245, 248, 253, 0.25) 52%, rgba(192, 206, 232, 0.48) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='108' viewBox='0 0 240 108'%3E%3Cdefs%3E%3Cfilter id='plaster'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='240' height='108' fill='%23CBD6EB'/%3E%3Cg%3E%3C!-- Row 1 --%3E%3Crect x='2' y='2' width='116' height='32' rx='2' fill='%23FFFFFF'/%3E%3Crect x='122' y='2' width='116' height='32' rx='2' fill='%23F4F7FC'/%3E%3C!-- Row 2 (staggered) --%3E%3Crect x='-58' y='38' width='116' height='32' rx='2' fill='%23F6F8FD'/%3E%3Crect x='62' y='38' width='116' height='32' rx='2' fill='%23FFFFFF'/%3E%3Crect x='182' y='38' width='116' height='32' rx='2' fill='%23F1F5FC'/%3E%3C!-- Row 3 --%3E%3Crect x='2' y='74' width='116' height='32' rx='2' fill='%23F2F6FC'/%3E%3Crect x='122' y='74' width='116' height='32' rx='2' fill='%23FAFBFD'/%3E%3C/g%3E%3Cg stroke='%23102A56' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cline x1='2' y1='2.5' x2='118' y2='2.5'/%3E%3Cline x1='122' y1='2.5' x2='238' y2='2.5'/%3E%3Cline x1='62' y1='38.5' x2='178' y2='38.5'/%3E%3Cline x1='2' y1='74.5' x2='118' y2='74.5'/%3E%3Cline x1='122' y1='74.5' x2='238' y2='74.5'/%3E%3C/g%3E%3Cg stroke='%23FFFFFF' stroke-opacity='0.95' stroke-width='1.2'%3E%3Cline x1='2' y1='33.5' x2='118' y2='33.5'/%3E%3Cline x1='122' y1='33.5' x2='238' y2='33.5'/%3E%3Cline x1='62' y1='69.5' x2='178' y2='69.5'/%3E%3Cline x1='2' y1='105.5' x2='118' y2='105.5'/%3E%3Cline x1='122' y1='105.5' x2='238' y2='105.5'/%3E%3C/g%3E%3Crect width='240' height='108' filter='url(%23plaster)' opacity='0.06'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 240px 108px;
+            background-repeat: no-repeat, repeat;
+        }
+
+        .wk-scene-intro::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 24%, rgba(16, 42, 86, 0.06) 100%);
         }
 
         .wk-intro-fg {
@@ -82,6 +100,7 @@
             flex-direction: column;
             align-items: center;
             pointer-events: none;
+            --reveal: 0;
         }
 
         .wk-intro-kicker-row {
@@ -103,29 +122,144 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
+        }
+
+        .wk-intro-3d-stage {
+            position: relative;
+            perspective: 950px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wk-intro-3d-wrap {
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+            display: inline-block;
+        }
+
+        .wk-intro-brand-text {
+            font-family: "Permanent Marker", "Poppins", cursive;
+            font-weight: 400;
+            font-size: clamp(3.1rem, 9.4vw, 8.2rem);
+            letter-spacing: 0.02em;
+            line-height: 1.04;
+            padding-right: 0.30em;
+            user-select: none;
+            white-space: nowrap;
+            clip-path: inset(-22% calc((1 - var(--reveal)) * 108% - 8%) -28% -8%);
+        }
+
+        .wk-intro-fg.is-revealed .wk-intro-brand-text {
+            clip-path: none;
+        }
+
+        .wk-paint-canvas {
+            position: absolute;
+            left: -40px;
+            top: -30px;
+            pointer-events: none;
+            z-index: 5;
+            transform: translate3d(0, 0, 12px);
+        }
+
+        .wk-spray-can {
+            position: absolute;
+            top: calc(50% + var(--spray-y, 0px));
+            left: calc(var(--reveal) * 100%);
+            transform: translate(-18%, -18%) rotate(var(--spray-rot, -18deg));
+            width: 56px;
+            height: 86px;
+            pointer-events: none;
+            z-index: 8;
+            opacity: 1;
+            transition: opacity 0.55s ease, transform 0.35s ease;
+            filter: drop-shadow(0 12px 18px rgba(16, 42, 86, 0.28));
+            will-change: left, top, transform, opacity;
+        }
+
+        .wk-intro-fg.is-revealed .wk-spray-can {
+            opacity: 0;
+            transform: translate(24%, -40%) rotate(-8deg) scale(0.88);
+        }
+
+        .wk-intro-brand-shadow {
+            position: absolute;
+            inset: 0;
+            color: rgba(16, 42, 86, 0.28);
+            filter: blur(10px);
+            transform: translate3d(var(--sx, 12px), var(--sy, 22px), -34px) scale(1.015);
+            text-shadow: 0 12px 30px rgba(16, 42, 86, 0.20);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .wk-intro-brand-depth {
+            position: absolute;
+            inset: 0;
+            color: #162447;
+            opacity: 0.42;
+            transform: translate3d(var(--dx, 2px), var(--dy, 4px), -8px);
+            pointer-events: none;
+            will-change: transform;
         }
 
         .wk-intro-solid-brand {
-            font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
-            font-weight: 700;
-            font-size: clamp(3rem, 9.2vw, 7.8rem);
-            letter-spacing: -0.035em;
-            line-height: 1;
-            background: linear-gradient(135deg, #102A56 0%, #2B4DFF 50%, #731BB7 100%);
+            position: relative;
+            background: linear-gradient(90deg, #102A56 0%, #2B4DFF 48%, #731BB7 96.5%, rgba(115, 27, 183, 0) 99.5%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            user-select: none;
-            opacity: 1;
+            transform: translate3d(0, 0, 8px);
         }
 
         .wk-intro-motto {
-            margin-top: 8px;
-            font-size: clamp(0.8rem, 1.25vw, 1rem);
-            font-weight: 700;
-            letter-spacing: 0.34em;
+            margin-top: 14px;
+            display: inline-block;
+            padding: 7px 20px;
+            border: 2px solid rgba(43, 77, 255, 0.78);
+            outline: 1px solid rgba(16, 42, 86, 0.25);
+            outline-offset: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.42);
+            box-shadow: 0 3px 12px rgba(16, 42, 86, 0.12);
+            font-size: clamp(0.75rem, 1.15vw, 0.95rem);
+            font-weight: 800;
+            letter-spacing: 0.28em;
             text-transform: uppercase;
-            color: var(--wk-primary);
+            color: #102A56;
+            opacity: 0;
+            transform: scale(2.1) rotate(-6deg);
+            transform-origin: center center;
+            will-change: transform, opacity, filter;
+        }
+
+        @keyframes wkStampSlam {
+            0% {
+                opacity: 0;
+                transform: scale(2.15) rotate(-6deg);
+                filter: blur(4px);
+            }
+            68% {
+                opacity: 1;
+                transform: scale(0.94) rotate(-1.6deg);
+                filter: blur(0px);
+            }
+            84% {
+                opacity: 1;
+                transform: scale(1.03) rotate(-1.6deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-1.6deg);
+                filter: blur(0px);
+            }
+        }
+
+        .wk-intro-fg.is-revealed .wk-intro-motto {
+            animation: wkStampSlam 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
         }
 
         .wk-scroll-cue {
@@ -325,9 +459,10 @@
             align-items: center;
             justify-content: center;
             opacity: 0;
-            transform: scale(0.92) translateY(16px);
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(0.95) translateY(10px);
+            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
+            --svc-spray: 0;
         }
 
         .wk-visual-item.is-visible {
@@ -343,6 +478,39 @@
             justify-content: center;
             will-change: transform;
             transform-style: preserve-3d;
+            clip-path: inset(-6% calc((1 - var(--svc-spray, 0)) * 108%) -6% -6%);
+        }
+
+        .wk-visual-item.is-sprayed .wk-visual-tilt {
+            clip-path: none;
+        }
+
+        .wk-svc-spray-canvas {
+            position: absolute;
+            inset: -24px;
+            width: calc(100% + 48px);
+            height: calc(100% + 48px);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .wk-svc-spray-can {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 54px;
+            height: 82px;
+            pointer-events: none;
+            z-index: 7;
+            opacity: 0;
+            transform: translate3d(0, 0, 0) rotate(-18deg) scale(0.9);
+            transition: opacity 0.28s ease;
+            filter: drop-shadow(0 12px 18px rgba(16, 42, 86, 0.26));
+            will-change: transform, opacity;
+        }
+
+        .wk-svc-spray-can.is-spraying {
+            opacity: 1;
         }
 
         .wk-visual-item img {
@@ -755,19 +923,6 @@
             user-select: none;
         }
 
-        .wk-hero-video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.78;
-            transform: scale(1.04);
-            will-change: transform;
-        }
-
         #wkGravityCanvas {
             position: absolute;
             inset: 0;
@@ -893,15 +1048,58 @@
         <div class="wk-story-wrap" id="wkStoryWrap">
             <div class="wk-story-sticky">
 
-                <!-- SCENE 1: Clear Glass -> Space Particles -> Bold Black Brand + Water Spheres -->
+                <!-- SCENE 1: Bright Brick Wall + 3D Graffiti Spray + Wet Paint Drips + Water Spheres -->
                 <section class="wk-scene wk-scene-intro is-active" id="wkScene1">
-                    <video id="wkHeroVideo" class="wk-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-                        <source src="assets/video/Hero-video.mp4" type="video/mp4">
-                    </video>
                     <canvas id="wkGravityCanvas" aria-hidden="true"></canvas>
-                    <div class="wk-intro-fg">
+                    <div class="wk-intro-fg" id="wkIntroFg">
                         <div class="wk-intro-particle-slot" aria-label="WILLSKRAKT">
-                            <div class="wk-intro-solid-brand" id="wkIntroSolidBrand" aria-hidden="true">WILLSKRAKT</div>
+                            <div class="wk-intro-3d-stage" id="wkIntro3dStage">
+                                <div class="wk-intro-3d-wrap" id="wkIntro3dWrap">
+                                    <div class="wk-intro-brand-text wk-intro-brand-shadow" aria-hidden="true">WILLSKRAKT</div>
+                                    <div class="wk-intro-brand-text wk-intro-brand-depth" aria-hidden="true">WILLSKRAKT</div>
+                                    <div class="wk-intro-brand-text wk-intro-solid-brand" id="wkIntroSolidBrand" aria-hidden="true">WILLSKRAKT</div>
+                                    <canvas id="wkPaintCanvas" class="wk-paint-canvas" aria-hidden="true"></canvas>
+                                </div>
+                                <div class="wk-spray-can" id="wkSprayCan" aria-hidden="true">
+                                    <svg viewBox="0 0 64 96" width="56" height="86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Mist plume from nozzle -->
+                                        <path d="M18 14 L2 4 L2 24 Z" fill="url(#wkMistCone)" opacity="0.72"/>
+                                        <!-- Nozzle cap -->
+                                        <rect x="26" y="7" width="12" height="9" rx="2.5" fill="#F8FAFF" stroke="#102A56" stroke-width="1.2"/>
+                                        <circle cx="28" cy="11.5" r="1.8" fill="#2B4DFF"/>
+                                        <!-- Chrome dome -->
+                                        <path d="M18 28 C18 19 24 15 32 15 C40 15 46 19 46 28 Z" fill="url(#wkCanChrome)" stroke="#94A3B8" stroke-width="0.9"/>
+                                        <rect x="17" y="27" width="30" height="4" rx="1.5" fill="#CBD5E1"/>
+                                        <!-- 3D cylindrical body -->
+                                        <rect x="16" y="30" width="32" height="54" rx="5" fill="url(#wkCanBody)"/>
+                                        <!-- 3D cylindrical specular highlight -->
+                                        <rect x="21" y="32" width="5.5" height="50" rx="2.5" fill="#FFFFFF" opacity="0.34"/>
+                                        <rect x="41" y="32" width="4" height="50" rx="2" fill="#091530" opacity="0.28"/>
+                                        <!-- Minimal brand band -->
+                                        <rect x="16" y="47" width="32" height="16" fill="#FFFFFF" opacity="0.16"/>
+                                        <path d="M23 53 L27 59 L32 51 L37 59 L41 53" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+                                        <!-- Bottom rim -->
+                                        <rect x="17" y="82" width="30" height="4" rx="2" fill="#94A3B8"/>
+                                        <defs>
+                                            <linearGradient id="wkCanBody" x1="16" y1="30" x2="48" y2="84" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#102A56"/>
+                                                <stop offset="50%" stop-color="#2B4DFF"/>
+                                                <stop offset="100%" stop-color="#731BB7"/>
+                                            </linearGradient>
+                                            <linearGradient id="wkCanChrome" x1="18" y1="21" x2="46" y2="21" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#CBD5E1"/>
+                                                <stop offset="35%" stop-color="#FFFFFF"/>
+                                                <stop offset="75%" stop-color="#94A3B8"/>
+                                                <stop offset="100%" stop-color="#64748B"/>
+                                            </linearGradient>
+                                            <linearGradient id="wkMistCone" x1="18" y1="14" x2="2" y2="14" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#2B4DFF" stop-opacity="0.85"/>
+                                                <stop offset="100%" stop-color="#731BB7" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
                         </div>
                         <div class="wk-intro-motto">THE MOTTO FOR INNOVATION</div>
                     </div>
@@ -997,6 +1195,39 @@
                                 </div>
                                 <div class="wk-visual-item" data-visual-idx="5">
                                     <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-growth.jpg" src="assets/img/svc-growth.jpg" alt="Lead Generation and Growth"></div>
+                                </div>
+                                <canvas id="wkSvcSprayCanvas" class="wk-svc-spray-canvas" aria-hidden="true"></canvas>
+                                <div class="wk-svc-spray-can" id="wkSvcSprayCan" aria-hidden="true">
+                                    <svg viewBox="0 0 64 96" width="54" height="82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18 14 L2 4 L2 24 Z" fill="url(#wkSvcMistCone)" opacity="0.72"/>
+                                        <rect x="26" y="7" width="12" height="9" rx="2.5" fill="#F8FAFF" stroke="#102A56" stroke-width="1.2"/>
+                                        <circle cx="28" cy="11.5" r="1.8" fill="#2B4DFF"/>
+                                        <path d="M18 28 C18 19 24 15 32 15 C40 15 46 19 46 28 Z" fill="url(#wkSvcCanChrome)" stroke="#94A3B8" stroke-width="0.9"/>
+                                        <rect x="17" y="27" width="30" height="4" rx="1.5" fill="#CBD5E1"/>
+                                        <rect x="16" y="30" width="32" height="54" rx="5" fill="url(#wkSvcCanBody)"/>
+                                        <rect x="21" y="32" width="5.5" height="50" rx="2.5" fill="#FFFFFF" opacity="0.34"/>
+                                        <rect x="41" y="32" width="4" height="50" rx="2" fill="#091530" opacity="0.28"/>
+                                        <rect x="16" y="47" width="32" height="16" fill="#FFFFFF" opacity="0.16"/>
+                                        <path d="M23 53 L27 59 L32 51 L37 59 L41 53" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+                                        <rect x="17" y="82" width="30" height="4" rx="2" fill="#94A3B8"/>
+                                        <defs>
+                                            <linearGradient id="wkSvcCanBody" x1="16" y1="30" x2="48" y2="84" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#102A56"/>
+                                                <stop offset="50%" stop-color="#2B4DFF"/>
+                                                <stop offset="100%" stop-color="#731BB7"/>
+                                            </linearGradient>
+                                            <linearGradient id="wkSvcCanChrome" x1="18" y1="21" x2="46" y2="21" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#CBD5E1"/>
+                                                <stop offset="35%" stop-color="#FFFFFF"/>
+                                                <stop offset="75%" stop-color="#94A3B8"/>
+                                                <stop offset="100%" stop-color="#64748B"/>
+                                            </linearGradient>
+                                            <linearGradient id="wkSvcMistCone" x1="18" y1="14" x2="2" y2="14" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#2B4DFF" stop-opacity="0.85"/>
+                                                <stop offset="100%" stop-color="#731BB7" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
                                 </div>
                             </div>
                             <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Virtual Presenter</div>
@@ -1368,8 +1599,115 @@
                 }
             }
 
+            // 3D Graffiti Spray-Paint Engine for the 6 Service Visuals
+            const visualStage = document.getElementById('wkVisualStage');
+            const svcSprayCanvas = document.getElementById('wkSvcSprayCanvas');
+            const svcSprayCan = document.getElementById('wkSvcSprayCan');
+            const svcCtx = svcSprayCanvas ? svcSprayCanvas.getContext('2d') : null;
+            let svcMist = [];
+            let svcSprayAnim = null;
+
+            function syncSvcSprayCanvas() {
+                if (!visualStage || !svcSprayCanvas || !svcCtx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = (visualStage.offsetWidth || 510) + 48;
+                const h = (visualStage.offsetHeight || 450) + 48;
+                svcSprayCanvas.width = Math.round(w * dpr);
+                svcSprayCanvas.height = Math.round(h * dpr);
+                svcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            syncSvcSprayCanvas();
+            window.addEventListener('resize', syncSvcSprayCanvas);
+
+            function triggerSvcSpray(targetIdx) {
+                const targetItem = visualItems[targetIdx];
+                if (!targetItem || !visualStage) return;
+                visualItems.forEach((item, idx) => {
+                    if (idx !== targetIdx) {
+                        item.classList.remove('is-sprayed');
+                        item.style.setProperty('--svc-spray', '0');
+                    }
+                });
+                targetItem.classList.remove('is-sprayed');
+                targetItem.style.setProperty('--svc-spray', '0');
+                svcMist = [];
+                if (svcSprayCan) svcSprayCan.classList.add('is-spraying');
+                svcSprayAnim = {
+                    idx: targetIdx,
+                    start: performance.now(),
+                    duration: 950
+                };
+            }
+
+            function stepSvcSpray(now) {
+                if (!svcCtx || !svcSprayCanvas || !visualStage) return;
+                const w = (visualStage.offsetWidth || 510) + 48;
+                const h = (visualStage.offsetHeight || 450) + 48;
+                svcCtx.clearRect(0, 0, w, h);
+
+                if (svcSprayAnim) {
+                    const t = Math.min(1, (now - svcSprayAnim.start) / svcSprayAnim.duration);
+                    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    const item = visualItems[svcSprayAnim.idx];
+                    if (item) {
+                        item.style.setProperty('--svc-spray', eased.toFixed(4));
+                    }
+
+                    const sw = visualStage.offsetWidth || 510;
+                    const sh = visualStage.offsetHeight || 450;
+                    const nozzleX = sw * (0.06 + eased * 0.88);
+                    const nozzleY = sh * (0.48 + Math.sin(eased * Math.PI * 3.5) * 0.22);
+
+                    if (svcSprayCan) {
+                        const tilt = -18 + Math.sin(eased * Math.PI * 3.5) * 8;
+                        svcSprayCan.style.transform = `translate3d(${(nozzleX - 4).toFixed(1)}px, ${(nozzleY - 10).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+                    }
+
+                    // Emit atomized blue/purple/white paint mist
+                    for (let i = 0; i < 6; i++) {
+                        const ang = (Math.random() - 0.5) * 1.6;
+                        const spd = 1.2 + Math.random() * 4.2;
+                        const palette = ['rgba(43, 77, 255,', 'rgba(115, 27, 183,', 'rgba(16, 42, 86,', 'rgba(255, 255, 255,'];
+                        svcMist.push({
+                            x: nozzleX + 24 + (Math.random() - 0.5) * 14,
+                            y: nozzleY + 24 + (Math.random() - 0.5) * 28,
+                            vx: Math.cos(ang) * spd - 0.8,
+                            vy: Math.sin(ang) * spd,
+                            r: 3 + Math.random() * 10,
+                            alpha: 0.24 + Math.random() * 0.22,
+                            col: palette[i % palette.length]
+                        });
+                    }
+
+                    if (t >= 1) {
+                        if (item) {
+                            item.style.setProperty('--svc-spray', '1');
+                            item.classList.add('is-sprayed');
+                        }
+                        if (svcSprayCan) svcSprayCan.classList.remove('is-spraying');
+                        svcSprayAnim = null;
+                    }
+                }
+
+                for (let i = svcMist.length - 1; i >= 0; i--) {
+                    const m = svcMist[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.r += 0.45;
+                    m.alpha *= 0.89;
+                    if (m.alpha < 0.015) {
+                        svcMist.splice(i, 1);
+                        continue;
+                    }
+                    svcCtx.fillStyle = `${m.col}${m.alpha.toFixed(3)})`;
+                    svcCtx.beginPath();
+                    svcCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    svcCtx.fill();
+                }
+            }
+
             let lastActiveSvc = -1;
-            function animate() {
+            function animate(now) {
                 requestAnimationFrame(animate);
                 mouseX += (targetMX - mouseX) * 0.1;
                 mouseY += (targetMY - mouseY) * 0.1;
@@ -1401,10 +1739,14 @@
                     if (svcCounter) svcCounter.textContent = `0${activeSvc + 1} / 06`;
                     if (svcProgressFill) svcProgressFill.style.width = `${((activeSvc + 1) / 6) * 100}%`;
                     if (svcLabel) svcLabel.textContent = SVC_LABELS[activeSvc] || SVC_LABELS[0];
+                    if (s3Alpha > 0.05) triggerSvcSpray(activeSvc);
+                } else if (s3Alpha > 0.18 && visualItems[activeSvc] && !visualItems[activeSvc].classList.contains('is-sprayed') && !svcSprayAnim) {
+                    triggerSvcSpray(activeSvc);
                 }
 
                 if (s3Alpha > 0.05) {
                     drawIsoBlocks(s3Alpha);
+                    stepSvcSpray(now || performance.now());
                     const activeItem = visualItems[activeSvc];
                     const tiltEl = activeItem ? activeItem.querySelector('.wk-visual-tilt') : null;
                     if (tiltEl) {
@@ -1834,24 +2176,285 @@
         })();
     </script>
     <script>
-        // Subtle cursor parallax & scroll-aware playback for Hero-video.mp4
+        // 3D Graffiti Spray Can (W -> T) + Wet Paint Drips + Cursor-Adaptive 3D Wall Shadow
         (function () {
-            const vid = document.getElementById('wkHeroVideo');
-            if (!vid) return;
-            vid.play().catch(() => {});
-            let mx = 0, my = 0;
-            window.addEventListener('pointermove', (e) => {
-                mx = (e.clientX / window.innerWidth - 0.5) * -18;
-                my = (e.clientY / window.innerHeight - 0.5) * -12;
-                vid.style.transform = `scale(1.04) translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
-            }, { passive: true });
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > window.innerHeight * 1.05) {
-                    if (!vid.paused) vid.pause();
-                } else if (vid.paused) {
-                    vid.play().catch(() => {});
+            const scene = document.getElementById('wkScene1');
+            const fg = document.getElementById('wkIntroFg');
+            const wrap = document.getElementById('wkIntro3dWrap');
+            const brand = document.getElementById('wkIntroSolidBrand');
+            const paintCanvas = document.getElementById('wkPaintCanvas');
+            if (!scene || !fg || !wrap || !brand || !paintCanvas) return;
+
+            const pctx = paintCanvas.getContext('2d');
+            const PAD_X = 40;
+            const PAD_TOP = 30;
+            const PAD_BOT = 175;
+            let bw = 600, bh = 120;
+
+            function syncPaintCanvas() {
+                bw = brand.offsetWidth || 600;
+                bh = brand.offsetHeight || 120;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const cw = bw + PAD_X * 2;
+                const ch = bh + PAD_TOP + PAD_BOT;
+                paintCanvas.width = Math.round(cw * dpr);
+                paintCanvas.height = Math.round(ch * dpr);
+                paintCanvas.style.width = cw + 'px';
+                paintCanvas.style.height = ch + 'px';
+                pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            syncPaintCanvas();
+            window.addEventListener('resize', syncPaintCanvas);
+
+            // Sample Willskrakt brand gradient (#102A56 -> #2B4DFF -> #731BB7) by normalized X
+            function brandColorAt(u, alpha) {
+                let r, g, b;
+                if (u < 0.5) {
+                    const k = u * 2;
+                    r = Math.round(16 + (43 - 16) * k);
+                    g = Math.round(42 + (77 - 42) * k);
+                    b = Math.round(86 + (255 - 86) * k);
+                } else {
+                    const k = (u - 0.5) * 2;
+                    r = Math.round(43 + (115 - 43) * k);
+                    g = Math.round(77 + (27 - 77) * k);
+                    b = Math.round(255 + (183 - 255) * k);
                 }
+                return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+
+            // Spray mist particles + static overspray specks + wet letter drips
+            const mist = [];
+            const specks = [];
+            const drips = [];
+            const fallingDrops = [];
+            const lettersCount = 10; // W I L L S K R A K T
+            let spawnedLetters = 0;
+
+            function spawnLetterDrips(idx) {
+                const baseU = (idx + 0.18 + Math.random() * 0.64) / lettersCount;
+                const count = 2 + (idx % 2); // 2-3 drips per letter
+                for (let j = 0; j < count; j++) {
+                    const u = Math.max(0.02, Math.min(0.98, baseU + (j - 0.5) * 0.032));
+                    const x = PAD_X + u * bw;
+                    const startY = PAD_TOP + bh * (0.82 + Math.random() * 0.07);
+                    const maxLen = 16 + Math.random() * 54;
+                    drips.push({
+                        x,
+                        y: startY,
+                        len: 2,
+                        maxLen,
+                        vy: 0.28 + Math.random() * 0.42,
+                        w: 2.2 + Math.random() * 2.1,
+                        u,
+                        released: false,
+                        willDrop: Math.random() < 0.45
+                    });
+                }
+            }
+
+            function emitSprayMist(progress) {
+                const cx = PAD_X + progress * bw;
+                const cy = PAD_TOP + bh * (0.48 + Math.sin(progress * Math.PI * 6) * 0.12);
+                const col = brandColorAt(progress, 1);
+                for (let i = 0; i < 7; i++) {
+                    const ang = (Math.random() - 0.5) * 1.4;
+                    const spd = 0.8 + Math.random() * 3.4;
+                    mist.push({
+                        x: cx + (Math.random() - 0.5) * 14,
+                        y: cy + (Math.random() - 0.5) * 26,
+                        vx: Math.cos(ang) * spd - 0.6,
+                        vy: Math.sin(ang) * spd,
+                        r: 2 + Math.random() * 6.5,
+                        alpha: 0.28 + Math.random() * 0.26,
+                        u: progress
+                    });
+                }
+                // Subtle realistic overspray dots that stay on the wall around the sprayed letters
+                if (Math.random() < 0.72) {
+                    specks.push({
+                        x: cx + (Math.random() - 0.5) * 26,
+                        y: cy + (Math.random() - 0.5) * (bh * 0.92),
+                        r: 0.7 + Math.random() * 1.7,
+                        color: brandColorAt(progress, (0.28 + Math.random() * 0.35).toFixed(2))
+                    });
+                }
+            }
+
+            // 1. Left-to-right 3D spray can sweep (~2.05s)
+            const duration = 2050;
+            const start = performance.now();
+            let revealDone = false;
+
+            function easeInOutSine(t) {
+                return -(Math.cos(Math.PI * t) - 1) / 2;
+            }
+
+            function tickSprayAndDrips(now) {
+                const elapsed = now - start;
+                const t = Math.min(1, elapsed / duration);
+                const eased = easeInOutSine(t);
+
+                if (!revealDone) {
+                    fg.style.setProperty('--reveal', eased.toFixed(4));
+                    const waveY = Math.sin(t * Math.PI * 6) * 14;
+                    const tilt = -18 + Math.sin(t * Math.PI * 6) * 7;
+                    fg.style.setProperty('--spray-y', `${waveY.toFixed(1)}px`);
+                    fg.style.setProperty('--spray-rot', `${tilt.toFixed(1)}deg`);
+
+                    emitSprayMist(eased);
+
+                    const letterIdx = Math.floor(eased * lettersCount);
+                    while (spawnedLetters < letterIdx && spawnedLetters < lettersCount) {
+                        spawnLetterDrips(spawnedLetters);
+                        spawnedLetters++;
+                    }
+
+                    if (t >= 1) {
+                        while (spawnedLetters < lettersCount) {
+                            spawnLetterDrips(spawnedLetters);
+                            spawnedLetters++;
+                        }
+                        fg.style.setProperty('--reveal', '1');
+                        fg.classList.add('is-revealed');
+                        revealDone = true;
+                    }
+                }
+
+                // Render overspray specks, active mist, wet letter drips, and falling droplets
+                pctx.clearRect(0, 0, bw + PAD_X * 2, bh + PAD_TOP + PAD_BOT);
+
+                for (let i = 0; i < specks.length; i++) {
+                    const s = specks[i];
+                    pctx.fillStyle = s.color;
+                    pctx.beginPath();
+                    pctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    pctx.fill();
+                }
+
+                for (let i = mist.length - 1; i >= 0; i--) {
+                    const m = mist[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.r += 0.35;
+                    m.alpha *= 0.91;
+                    if (m.alpha < 0.015) {
+                        mist.splice(i, 1);
+                        continue;
+                    }
+                    pctx.fillStyle = brandColorAt(m.u, m.alpha.toFixed(3));
+                    pctx.beginPath();
+                    pctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    pctx.fill();
+                }
+
+                for (let i = 0; i < drips.length; i++) {
+                    const d = drips[i];
+                    if (d.len < d.maxLen) {
+                        d.len += d.vy;
+                        d.vy *= 0.992;
+                        if (d.vy < 0.06) d.vy = 0.06;
+                    } else if (d.willDrop && !d.released) {
+                        d.released = true;
+                        fallingDrops.push({
+                            x: d.x,
+                            y: d.y + d.len,
+                            vy: 0.6,
+                            r: d.w * 0.72,
+                            alpha: 0.95,
+                            u: d.u
+                        });
+                    }
+
+                    const tipY = d.y + d.len;
+                    const grad = pctx.createLinearGradient(d.x, d.y, d.x, tipY);
+                    grad.addColorStop(0, brandColorAt(d.u, 0.95));
+                    grad.addColorStop(1, brandColorAt(d.u, 0.88));
+
+                    // Tapered wet paint run
+                    pctx.strokeStyle = grad;
+                    pctx.lineWidth = d.w;
+                    pctx.lineCap = 'round';
+                    pctx.beginPath();
+                    pctx.moveTo(d.x, d.y);
+                    pctx.lineTo(d.x, tipY);
+                    pctx.stroke();
+
+                    // Wet droplet bulb at tip
+                    const bulbR = d.w * 0.82;
+                    pctx.fillStyle = brandColorAt(d.u, 0.95);
+                    pctx.beginPath();
+                    pctx.arc(d.x, tipY, bulbR, 0, Math.PI * 2);
+                    pctx.fill();
+
+                    // Glossy specular highlight on wet drop
+                    pctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+                    pctx.beginPath();
+                    pctx.arc(d.x - bulbR * 0.28, tipY - bulbR * 0.28, Math.max(0.7, bulbR * 0.28), 0, Math.PI * 2);
+                    pctx.fill();
+                }
+
+                for (let i = fallingDrops.length - 1; i >= 0; i--) {
+                    const f = fallingDrops[i];
+                    f.vy += 0.22;
+                    f.y += f.vy;
+                    f.alpha -= 0.012;
+                    if (f.alpha <= 0.02 || f.y > bh + PAD_TOP + PAD_BOT - 6) {
+                        fallingDrops.splice(i, 1);
+                        continue;
+                    }
+                    pctx.fillStyle = brandColorAt(f.u, f.alpha.toFixed(2));
+                    pctx.beginPath();
+                    pctx.ellipse(f.x, f.y, f.r * 0.85, f.r * 1.25, 0, 0, Math.PI * 2);
+                    pctx.fill();
+                }
+
+                requestAnimationFrame(tickSprayAndDrips);
+            }
+            requestAnimationFrame(tickSprayAndDrips);
+
+            // 2. Smooth 60fps 3D tilt + wall cast shadow tracking cursor
+            let targetX = 0, targetY = 0;
+            let curX = 0, curY = 0;
+
+            window.addEventListener('pointermove', (e) => {
+                targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetY = (e.clientY / window.innerHeight - 0.5) * 2;
             }, { passive: true });
+
+            window.addEventListener('pointerleave', () => {
+                targetX = 0;
+                targetY = 0;
+            }, { passive: true });
+
+            function tick3D() {
+                curX += (targetX - curX) * 0.085;
+                curY += (targetY - curY) * 0.085;
+
+                const rotY = curX * 14;
+                const rotX = -curY * 10;
+                const shiftX = curX * 10;
+                const shiftY = curY * 6;
+                wrap.style.transform = `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+                const sx = (-curX * 26) + 8;
+                const sy = (-curY * 22) + 18;
+                wrap.style.setProperty('--sx', `${sx.toFixed(2)}px`);
+                wrap.style.setProperty('--sy', `${sy.toFixed(2)}px`);
+
+                const dx = -curX * 4;
+                const dy = -curY * 3.5 + 2;
+                wrap.style.setProperty('--dx', `${dx.toFixed(2)}px`);
+                wrap.style.setProperty('--dy', `${dy.toFixed(2)}px`);
+
+                const lx = 50 + curX * 16;
+                const ly = 38 + curY * 14;
+                scene.style.setProperty('--wall-lx', `${lx.toFixed(1)}%`);
+                scene.style.setProperty('--wall-ly', `${ly.toFixed(1)}%`);
+
+                requestAnimationFrame(tick3D);
+            }
+            requestAnimationFrame(tick3D);
         })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
