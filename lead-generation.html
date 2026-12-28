@@ -12,7 +12,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lead Generation & Digital Marketing Services in Hyderabad | Willskrakt</title>
-    <meta name="description" content="We connect your brand with decision-makers through search visibility, targeted ad campaigns, and high-converting landing pages.">
+    <meta name="description" content="Data-backed SEO, Google & Meta ads, and high-converting landing funnels built to deliver qualified business inquiries.">
     <link rel="canonical" href="https://willskrakt.com/lead-generation.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,11 +20,90 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <style>
+        /* Full-Bleed AI Video Hero Banner */
+        .wk-ai-hero {
+            position: relative;
+            min-height: clamp(560px, calc(100vh - 76px), 820px);
+            display: flex;
+            align-items: flex-end;
+            padding: 64px 0 56px;
+            overflow: hidden;
+            background: #060914;
+            color: #FFFFFF;
+        }
+        .wk-ai-hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .wk-ai-hero-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 9, 20, 0.22) 0%,
+                rgba(6, 9, 20, 0.42) 48%,
+                rgba(6, 9, 20, 0.88) 100%
+            );
+            pointer-events: none;
+        }
+        .wk-ai-hero-inner {
+            position: relative;
+            z-index: 3;
+            max-width: 760px;
+        }
+        .wk-ai-hero .wk-eyebrow {
+            color: #C7D2FE;
+        }
+        .wk-ai-hero-title {
+            font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+            margin: 10px 0 14px;
+        }
+        .wk-ai-hero-sub {
+            font-size: clamp(1rem, 1.25vw, 1.15rem);
+            line-height: 1.6;
+            color: rgba(241, 245, 255, 0.86);
+            max-width: 580px;
+            margin-bottom: 26px;
+        }
+        .wk-ai-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .wk-ai-hero-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .wk-ai-hero-ghost:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
         .wk-svc-pills-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 28px;
+            margin-bottom: 48px;
         }
         .wk-svc-pill {
             font-size: 13.5px;
@@ -118,12 +197,80 @@
             font-size: 15px;
             font-weight: 700;
         }
+        .wk-ai-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin: 56px 0 64px;
+        }
+        .wk-ai-gallery-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            overflow: hidden;
+            box-shadow: var(--wk-shadow-sm);
+        }
+        .wk-ai-gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .wk-ai-gallery-body {
+            padding: 20px;
+        }
+        .wk-ai-gallery-body h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .wk-ai-gallery-body p {
+            font-size: 14px;
+            color: var(--wk-muted);
+            line-height: 1.55;
+        }
+        .wk-workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .wk-workflow-step {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            padding: 26px 22px;
+        }
+        .wk-workflow-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--wk-grad);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .wk-workflow-step h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .wk-workflow-step p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--wk-muted);
+        }
         @media (max-width: 960px) {
             .wk-svc-split { grid-template-columns: 1fr; }
-            .wk-deliv-grid { grid-template-columns: 1fr 1fr; }
+            .wk-deliv-grid, .wk-workflow-grid { grid-template-columns: 1fr 1fr; }
+            .wk-ai-gallery { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
-            .wk-deliv-grid { grid-template-columns: 1fr; }
+            .wk-deliv-grid, .wk-workflow-grid { grid-template-columns: 1fr; }
         }
     </style>
     <script src="assets/js/wk-logo-motion.js" defer></script>
@@ -170,12 +317,27 @@
     </header>
 
     <main>
-        <section class="wk-page-hero">
+        <!-- HERO VIDEO BANNER -->
+        <section class="wk-ai-hero">
+            <video class="wk-ai-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="assets/video/lead-generation-showcase.mp4" type="video/mp4">
+            </video>
+            <div class="wk-ai-hero-scrim" aria-hidden="true"></div>
             <div class="wk-container">
-                <div class="wk-eyebrow">Lead Generation & Digital Marketing</div>
-                <h1 class="wk-page-title">Predictable lead pipelines driven by SEO and performance marketing.</h1>
-                <p class="wk-lead">We connect your brand with decision-makers through search visibility, targeted ad campaigns, and high-converting landing pages.</p>
+                <div class="wk-ai-hero-inner">
+                    <div class="wk-eyebrow">Lead Generation &amp; Digital Marketing &bull; What We Do</div>
+                    <h1 class="wk-ai-hero-title">Predictable, high-intent leads built for measurable ROI.</h1>
+                    <p class="wk-ai-hero-sub">Data-backed SEO, Google &amp; Meta ads, and high-converting landing funnels built to deliver qualified business inquiries.</p>
+                    <div class="wk-ai-hero-actions">
+                        <a href="contact" class="wk-btn-primary">Grow Your Pipeline &#8599;</a>
+                        <a href="#aiWorkflow" class="wk-ai-hero-ghost">&darr; How We Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section class="wk-section">
+            <div class="wk-container">
                 <div class="wk-svc-pills-bar">
                     <a href="ai-video-marketing" class="wk-svc-pill">AI Video Marketing <span class="wk-badge-new">NEW</span></a>
                     <a href="web-development" class="wk-svc-pill">Web Development</a>
@@ -185,38 +347,82 @@
                     <a href="lead-generation" class="wk-svc-pill active">Lead Generation & Digital Marketing</a>
                     <a href="quality-assurance" class="wk-svc-pill">Quality Assurance</a>
                 </div>
-            </div>
-        </section>
-
-        <section class="wk-section">
-            <div class="wk-container">
-                <div class="wk-svc-visual" style="padding:0;border:1px solid var(--wk-border);overflow:hidden;min-height:auto;background:linear-gradient(135deg,#EEF1F8 0%,#E4E9F5 100%);box-shadow:var(--wk-shadow-sm);">
-                    <img src="assets/img/service-leadgen.jpg" alt="Lead Generation" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                    <div style="display:none;width:100%;min-height:320px;align-items:center;justify-content:center;padding:32px;color:#64748B;font-size:14px;font-weight:600;">Add image at assets/img/service-leadgen.jpg (1920x1080)</div>
-                </div>
 
                 <div class="wk-svc-split">
                     <div>
-                        <div class="wk-eyebrow">Overview</div>
-                        <h2 class="wk-h2" style="font-size:clamp(1.6rem,2.6vw,2.3rem);">Lead Generation & Digital Marketing tailored to your business goals.</h2>
-                        <p class="wk-lead" style="margin-bottom:16px;">Traffic alone doesn't grow a business &mdash; qualified inquiries do. Our growth team combines technical SEO, Google & Meta ad campaigns, and sharp landing-page copy to fill your sales pipeline.</p>
+                        <div class="wk-eyebrow">What We Do</div>
+                        <h2 class="wk-h2" style="font-size:clamp(1.6rem,2.6vw,2.3rem);">Lead Generation &amp; Digital Marketing tailored to your business goals.</h2>
+                        <p class="wk-lead" style="margin-bottom:16px;"><p class="wk-lead" style="margin-bottom:16px;">Traffic alone doesn&rsquo;t grow a business &mdash; qualified inquiries do. Our growth team combines technical SEO, Google &amp; Meta ad campaigns, and sharp landing-page copy to fill your sales pipeline.</p>
                         <p class="wk-lead">Paired with our AI Video Marketing creatives, your campaigns achieve stronger click-through rates and lower cost per lead.</p>
                     </div>
 
                     <div class="wk-feat-panel">
                         <div class="wk-eyebrow">What&rsquo;s Included</div>
-                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Search Engine Optimization (SEO) for Top-3 local & category ranking</span></div>
-                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Targeted Google Ads, Meta Ads & LinkedIn B2B campaigns</span></div>
-                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Dedicated high-converting landing pages & lead forms</span></div>
-                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Competitor benchmarking & keyword strategy</span></div>
+                                                <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Search Engine Optimization (SEO) for Top-3 local &amp; category ranking</span></div>
+                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Targeted Google Ads, Meta Ads &amp; LinkedIn B2B campaigns</span></div>
+                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Dedicated high-converting landing pages &amp; lead forms</span></div>
+                        <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Competitor benchmarking &amp; keyword strategy</span></div>
                         <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Clear monthly reporting on leads and ROI</span></div>
+                    </div>
+                </div>
+
+                <!-- VISUAL SHOWCASE PICTURES -->
+                <div class="wk-ai-gallery">
+                                        <div class="wk-ai-gallery-card">
+                        <img src="assets/img/svc-growth.jpg" alt="Performance &amp; ROI Funnels" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>Performance &amp; ROI Funnels</h3>
+                            <p>Targeted search and social campaigns structured around cost-per-lead and booked calls.</p>
+                        </div>
+                    </div>
+                    <div class="wk-ai-gallery-card">
+                        <img src="assets/img/service-6.jpg" alt="SEO &amp; Local Dominance" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>SEO &amp; Local Dominance</h3>
+                            <p>Technical SEO, Google Business optimization, and high-intent service landing pages.</p>
+                        </div>
+                    </div>
+                    <div class="wk-ai-gallery-card">
+                        <img src="assets/img/inner-service-5.jpg" alt="Conversion Landing Pages" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>Conversion Landing Pages</h3>
+                            <p>Focused messaging, fast load times, and frictionless WhatsApp &amp; form capture.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOW WE TAKE UP & HOW WE CLOSE -->
+                <div id="aiWorkflow" style="margin-top:24px;">
+                    <div class="wk-eyebrow">How We Take Up &amp; Close</div>
+                    <h2 class="wk-h2" style="font-size:clamp(1.6rem,2.5vw,2.2rem);">From brief to final master in four clear steps.</h2>
+                    <div class="wk-workflow-grid">
+                                                <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">01</span>
+                            <h3>How We Take Up</h3>
+                            <p>We audit your current funnel, ideal customer profile, competitors, and search demand.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">02</span>
+                            <h3>Funnel &amp; Creative Setup</h3>
+                            <p>High-converting landing pages paired with sharp ad copy and AI video creatives.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">03</span>
+                            <h3>Launch &amp; Optimization</h3>
+                            <p>Live Google, Meta, and SEO execution with weekly A/B testing and bid refinement.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">04</span>
+                            <h3>How We Close</h3>
+                            <p>Transparent monthly ROI reporting, lead-quality reviews, and scalable next-quarter plans.</p>
+                        </div>
                     </div>
                 </div>
 
                 <div style="margin-top:64px;">
                     <div class="wk-eyebrow">Key Deliverables</div>
                     <div class="wk-deliv-grid">
-                        <div class="wk-deliv-box">SEO & Local Ranking</div>
+                                                <div class="wk-deliv-box">SEO &amp; Local Ranking</div>
                         <div class="wk-deliv-box">Performance Ads</div>
                         <div class="wk-deliv-box">B2B Lead Funnels</div>
                         <div class="wk-deliv-box">Landing Pages</div>
@@ -228,7 +434,7 @@
         <section class="wk-section wk-section--dark" style="text-align:center;">
             <div class="wk-container">
                 <div class="wk-eyebrow">Ready to Start?</div>
-                <h2 class="wk-h2" style="max-width:680px;margin:0 auto 18px;">Let&rsquo;s discuss your Lead Generation & Digital Marketing project.</h2>
+                <h2 class="wk-h2" style="max-width:680px;margin:0 auto 18px;">Let&rsquo;s discuss your Lead Generation &amp; Digital Marketing project.</h2>
                 <p class="wk-lead" style="margin:0 auto 32px;">Speak directly with our engineering &amp; creative team in Hyderabad for a clear timeline and custom quote.</p>
                 <a href="contact" class="wk-btn-primary">Contact &#8599;</a>
         </div>
