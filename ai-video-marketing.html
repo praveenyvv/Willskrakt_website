@@ -20,11 +20,90 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <style>
+        /* Full-Bleed AI Video Hero Banner */
+        .wk-ai-hero {
+            position: relative;
+            min-height: clamp(560px, calc(100vh - 76px), 820px);
+            display: flex;
+            align-items: flex-end;
+            padding: 64px 0 56px;
+            overflow: hidden;
+            background: #060914;
+            color: #FFFFFF;
+        }
+        .wk-ai-hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .wk-ai-hero-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 9, 20, 0.22) 0%,
+                rgba(6, 9, 20, 0.42) 48%,
+                rgba(6, 9, 20, 0.88) 100%
+            );
+            pointer-events: none;
+        }
+        .wk-ai-hero-inner {
+            position: relative;
+            z-index: 3;
+            max-width: 760px;
+        }
+        .wk-ai-hero .wk-eyebrow {
+            color: #C7D2FE;
+        }
+        .wk-ai-hero-title {
+            font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+            margin: 10px 0 14px;
+        }
+        .wk-ai-hero-sub {
+            font-size: clamp(1rem, 1.25vw, 1.15rem);
+            line-height: 1.6;
+            color: rgba(241, 245, 255, 0.86);
+            max-width: 580px;
+            margin-bottom: 26px;
+        }
+        .wk-ai-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .wk-ai-hero-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .wk-ai-hero-ghost:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
         .wk-svc-pills-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 28px;
+            margin-bottom: 48px;
         }
         .wk-svc-pill {
             font-size: 13.5px;
@@ -118,12 +197,80 @@
             font-size: 15px;
             font-weight: 700;
         }
+        .wk-ai-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin: 56px 0 64px;
+        }
+        .wk-ai-gallery-card {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            overflow: hidden;
+            box-shadow: var(--wk-shadow-sm);
+        }
+        .wk-ai-gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .wk-ai-gallery-body {
+            padding: 20px;
+        }
+        .wk-ai-gallery-body h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .wk-ai-gallery-body p {
+            font-size: 14px;
+            color: var(--wk-muted);
+            line-height: 1.55;
+        }
+        .wk-workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .wk-workflow-step {
+            background: var(--wk-surface);
+            border: 1px solid var(--wk-border);
+            border-radius: var(--wk-radius-md);
+            padding: 26px 22px;
+        }
+        .wk-workflow-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--wk-grad);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .wk-workflow-step h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .wk-workflow-step p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--wk-muted);
+        }
         @media (max-width: 960px) {
             .wk-svc-split { grid-template-columns: 1fr; }
-            .wk-deliv-grid { grid-template-columns: 1fr 1fr; }
+            .wk-deliv-grid, .wk-workflow-grid { grid-template-columns: 1fr 1fr; }
+            .wk-ai-gallery { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
-            .wk-deliv-grid { grid-template-columns: 1fr; }
+            .wk-deliv-grid, .wk-workflow-grid { grid-template-columns: 1fr; }
         }
     </style>
     <script src="assets/js/wk-logo-motion.js" defer></script>
@@ -170,12 +317,27 @@
     </header>
 
     <main>
-        <section class="wk-page-hero">
+        <!-- HERO VIDEO BANNER -->
+        <section class="wk-ai-hero">
+            <video class="wk-ai-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="assets/video/ai-video-showcase.mp4" type="video/mp4">
+            </video>
+            <div class="wk-ai-hero-scrim" aria-hidden="true"></div>
             <div class="wk-container">
-                <div class="wk-eyebrow">AI Video Marketing &bull; NEW SERVICE</div>
-                <h1 class="wk-page-title">Studio-quality AI promotional videos built to convert.</h1>
-                <p class="wk-lead">From product launches and real estate walkthroughs to brand films &mdash; scripted, designed, and delivered in days at up to 80% lower cost.</p>
+                <div class="wk-ai-hero-inner">
+                    <div class="wk-eyebrow">AI Video Marketing &bull; What We Do</div>
+                    <h1 class="wk-ai-hero-title">Studio-quality AI videos built to convert.</h1>
+                    <p class="wk-ai-hero-sub">From product launches and real estate walkthroughs to brand films &mdash; scripted, styled, and delivered in days at up to 80% lower cost.</p>
+                    <div class="wk-ai-hero-actions">
+                        <a href="contact" class="wk-btn-primary">Start an AI Video &#8599;</a>
+                        <a href="#aiWorkflow" class="wk-ai-hero-ghost">&darr; How We Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section class="wk-section">
+            <div class="wk-container">
                 <div class="wk-svc-pills-bar">
                     <a href="ai-video-marketing" class="wk-svc-pill active">AI Video Marketing <span class="wk-badge-new">NEW</span></a>
                     <a href="web-development" class="wk-svc-pill">Web Development</a>
@@ -185,20 +347,10 @@
                     <a href="lead-generation" class="wk-svc-pill">Lead Generation & Digital Marketing</a>
                     <a href="quality-assurance" class="wk-svc-pill">Quality Assurance</a>
                 </div>
-            </div>
-        </section>
-
-        <section class="wk-section">
-            <div class="wk-container">
-                <div class="wk-svc-visual" style="padding:0;border:1px solid var(--wk-border);overflow:hidden;min-height:auto;background:#070A14;box-shadow:var(--wk-shadow-md);">
-                    <video autoplay muted loop playsinline controls preload="auto" style="width:100%;aspect-ratio:16/9;display:block;object-fit:cover;">
-                        <source src="assets/video/ai-video-showcase.mp4" type="video/mp4">
-                    </video>
-                </div>
 
                 <div class="wk-svc-split">
                     <div>
-                        <div class="wk-eyebrow">Overview</div>
+                        <div class="wk-eyebrow">What We Do</div>
                         <h2 class="wk-h2" style="font-size:clamp(1.6rem,2.6vw,2.3rem);">AI Video Marketing tailored to your business goals.</h2>
                         <p class="wk-lead" style="margin-bottom:16px;">At Willskrakt, our AI Video Marketing service harnesses cutting-edge artificial intelligence to create compelling promotional videos that captivate audiences and drive real business results across Instagram Reels, YouTube Ads, Facebook, and website banners.</p>
                         <p class="wk-lead">Every video is scripted, visually styled, voiced, and formatted by our team &mdash; giving startups and industrial brands studio-grade storytelling without traditional production delays.</p>
@@ -211,6 +363,59 @@
                         <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Fast turnaround with studio-quality visual output</span></div>
                         <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Scriptwriting, voiceover, and visual direction handled end-to-end</span></div>
                         <div class="wk-feat-row"><span class="wk-feat-check">&#10003;</span><span>Customised styles aligned with your brand identity</span></div>
+                    </div>
+                </div>
+
+                <!-- VISUAL SHOWCASE PICTURES -->
+                <div class="wk-ai-gallery">
+                    <div class="wk-ai-gallery-card">
+                        <img src="assets/img/ai-presenter.jpg" alt="AI Virtual Presenters &amp; Reels" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>AI Virtual Presenters</h3>
+                            <p>Natural, multilingual presenter-led explainers and social reels ready in days without camera crews.</p>
+                        </div>
+                    </div>
+                    <div class="wk-ai-gallery-card">
+                        <img src="assets/img/blog-ai-video-cost.jpg" alt="Studio-Grade AI Brand Films" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>Studio-Grade Brand Films</h3>
+                            <p>Cinematic product launches and hero banners crafted at up to 80% lower cost than traditional shoots.</p>
+                        </div>
+                    </div>
+                    <div class="wk-ai-gallery-card">
+                        <img src="assets/img/service-1.jpg" alt="Ad Creatives &amp; Walkthroughs" loading="lazy">
+                        <div class="wk-ai-gallery-body">
+                            <h3>Performance Ad Creatives</h3>
+                            <p>Hook-driven 9:16, 1:1, and 16:9 video variations engineered for Instagram, YouTube, and Meta Ads.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOW WE TAKE UP & HOW WE CLOSE -->
+                <div id="aiWorkflow" style="margin-top:24px;">
+                    <div class="wk-eyebrow">How We Take Up &amp; Close</div>
+                    <h2 class="wk-h2" style="font-size:clamp(1.6rem,2.5vw,2.2rem);">From brief to final master in four clear steps.</h2>
+                    <div class="wk-workflow-grid">
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">01</span>
+                            <h3>How We Take Up</h3>
+                            <p>We align on your product, audience, target platform, and lock a crisp script &amp; visual storyboard.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">02</span>
+                            <h3>AI Visual Production</h3>
+                            <p>We craft photorealistic scenes, AI presenters, and branded motion graphics tailored to your identity.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">03</span>
+                            <h3>Voice, Sound &amp; Polish</h3>
+                            <p>Studio-grade voiceovers, music, captions, and pacing tuned to maximize 3-second hook retention.</p>
+                        </div>
+                        <div class="wk-workflow-step">
+                            <span class="wk-workflow-num">04</span>
+                            <h3>How We Close</h3>
+                            <p>We deliver final HD exports in 9:16, 16:9, and 1:1 with revision polish ready for immediate launch.</p>
+                        </div>
                     </div>
                 </div>
 
