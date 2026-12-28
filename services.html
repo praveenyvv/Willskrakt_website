@@ -82,40 +82,71 @@
 
         .wk-spatial-card {
             position: absolute;
-            width: 310px;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(10, 13, 24, 0.09);
-            border-radius: 20px;
+            width: 340px;
+            min-height: 245px;
+            background: #070B18;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 22px;
             padding: 24px;
-            box-shadow: 0 24px 54px rgba(10, 13, 24, 0.08);
+            box-shadow: 0 26px 60px rgba(6, 10, 24, 0.24);
             text-decoration: none;
-            color: var(--wk-ink);
+            color: #FFFFFF;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 14px;
+            overflow: hidden;
             will-change: transform, opacity, filter;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
+        .wk-card-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wk-spatial-card:hover .wk-card-video {
+            transform: scale(1.06);
+        }
+
+        .wk-card-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 10, 24, 0.24) 0%,
+                rgba(6, 10, 24, 0.48) 46%,
+                rgba(6, 10, 24, 0.92) 100%
+            );
+        }
+
+        .wk-spatial-card > *:not(.wk-card-video):not(.wk-card-scrim) {
+            position: relative;
+            z-index: 2;
+        }
+
         .wk-spatial-card--featured {
-            background: linear-gradient(160deg, rgba(43, 77, 255, 0.96) 0%, rgba(115, 27, 183, 0.96) 100%);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 28px 60px rgba(43, 77, 255, 0.24);
+            border-color: rgba(139, 92, 246, 0.55);
+            box-shadow: 0 28px 66px rgba(43, 77, 255, 0.28);
         }
 
         .wk-spatial-card:hover {
-            border-color: rgba(43, 77, 255, 0.45);
-            box-shadow: 0 30px 68px rgba(43, 77, 255, 0.16);
+            border-color: rgba(99, 128, 255, 0.72);
+            box-shadow: 0 32px 74px rgba(43, 77, 255, 0.28);
             z-index: 20 !important;
         }
 
         .wk-spatial-card--featured:hover {
-            border-color: rgba(255, 255, 255, 0.55);
-            box-shadow: 0 32px 72px rgba(43, 77, 255, 0.34);
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 34px 76px rgba(115, 27, 183, 0.38);
         }
 
         .wk-spatial-head {
@@ -129,34 +160,69 @@
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.14em;
-            color: var(--wk-primary);
-        }
-
-        .wk-spatial-card--featured .wk-spatial-num {
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(199, 210, 254, 0.92);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         }
 
         .wk-spatial-title {
-            font-size: 20px;
+            font-size: 23px;
             font-weight: 800;
             letter-spacing: -0.025em;
-            line-height: 1.2;
+            line-height: 1.15;
+            color: #FFFFFF;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
         }
 
-        .wk-spatial-desc {
+        .wk-spatial-card .wk-service-link {
+            color: #FFFFFF;
             font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--wk-muted);
+            font-weight: 700;
+            opacity: 0.92;
         }
 
-        .wk-spatial-card--featured .wk-spatial-desc {
-            color: rgba(255, 255, 255, 0.86);
+        /* Smooth Zoom-In Transition Portal on Card Click */
+        .wk-zoom-portal {
+            position: fixed;
+            z-index: 9999;
+            overflow: hidden;
+            background: #060914;
+            pointer-events: none;
+            display: none;
+            box-shadow: 0 36px 90px rgba(6, 10, 24, 0.55);
+            transition:
+                left 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 0.48s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .wk-spatial-card--featured .wk-service-tag {
-            background: rgba(255, 255, 255, 0.16);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.24);
+        .wk-zoom-portal video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .wk-zoom-portal-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6,9,20,0.22) 0%, rgba(6,9,20,0.42) 48%, rgba(6,9,20,0.88) 100%);
+        }
+        .wk-zoom-portal-title {
+            position: absolute;
+            left: clamp(24px, 6vw, 88px);
+            bottom: clamp(48px, 10vh, 96px);
+            color: #FFFFFF;
+            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.35s ease 0.14s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+        }
+        .wk-zoom-portal.is-expanded .wk-zoom-portal-title {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .wk-spatial-card--featured .wk-service-link {
@@ -298,120 +364,120 @@
 
                 <div class="wk-spatial-world" id="wkSpatialWorld">
                     <!-- 1. AI Video Marketing -->
-                    <a href="ai-video-marketing" class="wk-spatial-card wk-spatial-card--featured wk-service-card" data-cat="ai" data-x="-270" data-y="-75" data-z="80">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">01 &bull; AI CREATIVE</span>
-                                <span class="wk-badge-new" style="background:rgba(255,255,255,0.22);">NEW</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">AI Video Marketing</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Studio-quality AI promo videos for products, real estate &amp; brands at up to 80% lower cost.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">Reels</span>
-                                <span class="wk-service-tag">Ad Films</span>
-                            </div>
+                    <a href="ai-video-marketing" class="wk-spatial-card wk-spatial-card--featured wk-service-card" data-video="assets/video/ai-video-showcase.mp4" data-cat="ai" data-x="-270" data-y="-75" data-z="80">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/ai-video-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">01 &bull; AI CREATIVE</span>
+                            <span class="wk-badge-new" style="background:rgba(255,255,255,0.22);">NEW</span>
                         </div>
-                        <span class="wk-service-link">Explore AI Video &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">AI Video Marketing</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 2. Web Development -->
-                    <a href="web-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="275" data-y="-95" data-z="-140">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">02 &bull; ENGINEERING</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">Web Development</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">High-performance React, Next.js websites &amp; scalable custom web applications.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">Next.js</span>
-                                <span class="wk-service-tag">Custom APIs</span>
-                            </div>
+                    <a href="web-development" class="wk-spatial-card wk-service-card" data-video="assets/video/web-development-showcase.mp4" data-cat="eng" data-x="275" data-y="-95" data-z="-140">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/web-development-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">02 &bull; ENGINEERING</span>
                         </div>
-                        <span class="wk-service-link">Explore Web &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">Web Development</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 3. Mobile App Development -->
-                    <a href="mobile-app-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="-305" data-y="135" data-z="-360">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">03 &bull; MOBILE</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">Mobile App Development</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Intuitive iOS &amp; Android apps engineered with Flutter and React Native.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">iOS &amp; Android</span>
-                                <span class="wk-service-tag">Flutter</span>
-                            </div>
+                    <a href="mobile-app-development" class="wk-spatial-card wk-service-card" data-video="assets/video/mobile-app-showcase.mp4" data-cat="eng" data-x="-305" data-y="135" data-z="-360">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/mobile-app-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">03 &bull; MOBILE</span>
                         </div>
-                        <span class="wk-service-link">Explore Mobile &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">Mobile App Development</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 4. UI/UX Designing -->
-                    <a href="ui-ux-designing" class="wk-spatial-card wk-service-card" data-cat="ai" data-x="255" data-y="125" data-z="-580">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">04 &bull; DESIGN</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">UI/UX Designing</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Eye-soothing interfaces, Figma design systems &amp; high-converting user journeys.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">Figma</span>
-                                <span class="wk-service-tag">Design Systems</span>
-                            </div>
+                    <a href="ui-ux-designing" class="wk-spatial-card wk-service-card" data-video="assets/video/ui-ux-showcase.mp4" data-cat="ai" data-x="255" data-y="125" data-z="-580">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/ui-ux-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">04 &bull; DESIGN</span>
                         </div>
-                        <span class="wk-service-link">Explore UI/UX &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">UI/UX Designing</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 5. E-Commerce Development -->
-                    <a href="e-commerce-development" class="wk-spatial-card wk-service-card" data-cat="eng" data-x="-210" data-y="-125" data-z="-800">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">05 &bull; COMMERCE</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">E-Commerce Development</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Conversion-focused online stores with seamless checkout &amp; inventory management.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">Shopify</span>
-                                <span class="wk-service-tag">Payments</span>
-                            </div>
+                    <a href="e-commerce-development" class="wk-spatial-card wk-service-card" data-video="assets/video/ecommerce-showcase.mp4" data-cat="eng" data-x="-210" data-y="-125" data-z="-800">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/ecommerce-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">05 &bull; COMMERCE</span>
                         </div>
-                        <span class="wk-service-link">Explore Store &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">E-Commerce Development</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 6. Lead Generation -->
-                    <a href="lead-generation" class="wk-spatial-card wk-service-card" data-cat="growth" data-x="280" data-y="-40" data-z="-1020">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">06 &bull; GROWTH</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">Lead Generation</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Targeted SEO, paid media &amp; conversion funnels engineered for qualified inquiries.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">SEO</span>
-                                <span class="wk-service-tag">Paid Ads</span>
-                            </div>
+                    <a href="lead-generation" class="wk-spatial-card wk-service-card" data-video="assets/video/lead-generation-showcase.mp4" data-cat="growth" data-x="280" data-y="-40" data-z="-1020">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/lead-generation-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">06 &bull; GROWTH</span>
                         </div>
-                        <span class="wk-service-link">Explore Growth &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">Lead Generation</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
 
                     <!-- 7. Quality Assurance -->
-                    <a href="quality-assurance" class="wk-spatial-card wk-service-card" data-cat="growth" data-x="-40" data-y="135" data-z="-1240">
-                        <div>
-                            <div class="wk-spatial-head">
-                                <span class="wk-spatial-num">07 &bull; RELIABILITY</span>
-                            </div>
-                            <h2 class="wk-spatial-title" style="margin-top:10px;">Quality Assurance</h2>
-                            <p class="wk-spatial-desc" style="margin-top:8px;">Manual &amp; automated testing so every release ships fast, secure, and bug-free.</p>
-                            <div class="wk-service-tags" style="margin-top:12px;">
-                                <span class="wk-service-tag">Functional QA</span>
-                                <span class="wk-service-tag">Cross-Device</span>
-                            </div>
+                    <a href="quality-assurance" class="wk-spatial-card wk-service-card" data-video="assets/video/quality-assurance-showcase.mp4" data-cat="growth" data-x="-40" data-y="135" data-z="-1240">
+                        <video class="wk-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/video/quality-assurance-showcase.mp4" type="video/mp4">
+                        </video>
+                        <div class="wk-card-scrim" aria-hidden="true"></div>
+                        <div class="wk-spatial-head">
+                            <span class="wk-spatial-num">07 &bull; RELIABILITY</span>
                         </div>
-                        <span class="wk-service-link">Explore QA &#8599;</span>
+                        <div>
+                            <h2 class="wk-spatial-title">Quality Assurance</h2>
+                            <span class="wk-service-link" style="margin-top:8px;display:inline-block;">Explore Service &#8599;</span>
+                        </div>
                     </a>
                 </div>
             </div>
         </section>
+
+        <!-- Zoom Portal for smooth card-to-page transition -->
+        <div class="wk-zoom-portal" id="wkZoomPortal" aria-hidden="true">
+            <video id="wkZoomVideo" autoplay muted loop playsinline></video>
+            <div class="wk-zoom-portal-scrim"></div>
+            <div class="wk-zoom-portal-title" id="wkZoomTitle"></div>
+        </div>
 
         <!-- CLEAN FAQ -->
         <section class="wk-section wk-section--white">
@@ -522,10 +588,83 @@
                 targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
             }, { passive: true });
 
+            function openCardWithZoom(c) {
+                const href = c.getAttribute('href');
+                const portal = document.getElementById('wkZoomPortal');
+                const pVideo = document.getElementById('wkZoomVideo');
+                const pTitle = document.getElementById('wkZoomTitle');
+                if (!href) return;
+                if (!portal || !pVideo) {
+                    window.location.href = href;
+                    return;
+                }
+
+                const rect = c.getBoundingClientRect();
+                const vidSrc = c.dataset.video || '';
+                const cardVid = c.querySelector('.wk-card-video');
+                const titleTxt = c.querySelector('.wk-spatial-title')?.textContent || '';
+
+                pVideo.src = vidSrc;
+                if (cardVid && !isNaN(cardVid.currentTime)) {
+                    try { pVideo.currentTime = cardVid.currentTime; } catch {}
+                }
+                pVideo.play().catch(() => {});
+                if (pTitle) pTitle.textContent = titleTxt;
+
+                portal.style.transition = 'none';
+                portal.style.left = rect.left + 'px';
+                portal.style.top = rect.top + 'px';
+                portal.style.width = rect.width + 'px';
+                portal.style.height = rect.height + 'px';
+                portal.style.borderRadius = '22px';
+                portal.style.display = 'block';
+                portal.classList.remove('is-expanded');
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        portal.style.transition = '';
+                        portal.style.left = '0px';
+                        portal.style.top = '0px';
+                        portal.style.width = '100vw';
+                        portal.style.height = '100vh';
+                        portal.style.borderRadius = '0px';
+                        portal.classList.add('is-expanded');
+                    });
+                });
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 490);
+            }
+
             cards.forEach(c => {
                 c.addEventListener('mouseenter', () => { hoveredCard = c; });
                 c.addEventListener('mouseleave', () => { if (hoveredCard === c) hoveredCard = null; });
+                c.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openCardWithZoom(c);
+                });
             });
+
+            // Fallback 3D hit-test for negative-Z cards inside preserve-3d
+            const sticky = wrap.querySelector('.wk-explore-sticky');
+            if (sticky) {
+                sticky.addEventListener('click', (e) => {
+                    if (e.target.closest('.wk-spatial-card')) return;
+                    const hit = cards
+                        .filter(c => parseFloat(c.style.opacity || '1') > 0.25)
+                        .sort((a, b) => (parseFloat(b.style.zIndex || '0') - parseFloat(a.style.zIndex || '0')))
+                        .find(c => {
+                            const r = c.getBoundingClientRect();
+                            return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+                        });
+                    if (hit) {
+                        e.preventDefault();
+                        openCardWithZoom(hit);
+                    }
+                });
+            }
 
             const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
