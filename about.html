@@ -651,16 +651,48 @@
             clip-path: polygon(43% 0%, 57% 0%, 96% 100%, 4% 100%);
         }
 
-        .wk-cone--sites {
-            left: 60%;
-            width: min(860px, 92vw);
+        .wk-cone--sites-left {
+            top: -12%;
+            left: 34%;
+            width: min(520px, 54vw);
+            height: 126%;
+            transform-origin: 50% 0%;
+            transform: translateX(-50%) rotate(-22deg);
             clip-path: polygon(44% 0%, 56% 0%, 98% 100%, 2% 100%);
+            filter: blur(5px);
         }
 
-        .wk-cone--process {
-            left: 50%;
-            width: min(980px, 96vw);
-            clip-path: polygon(42% 0%, 58% 0%, 98% 100%, 2% 100%);
+        .wk-cone--sites-right {
+            top: -12%;
+            left: 86%;
+            width: min(520px, 54vw);
+            height: 126%;
+            transform-origin: 50% 0%;
+            transform: translateX(-50%) rotate(22deg);
+            clip-path: polygon(44% 0%, 56% 0%, 98% 100%, 2% 100%);
+            filter: blur(5px);
+        }
+
+        .wk-cone--process-left {
+            top: -12%;
+            left: 16%;
+            width: min(540px, 56vw);
+            height: 126%;
+            transform-origin: 50% 0%;
+            transform: translateX(-50%) rotate(-24deg);
+            clip-path: polygon(44% 0%, 56% 0%, 98% 100%, 2% 100%);
+            filter: blur(5px);
+        }
+
+        .wk-cone--process-right {
+            top: -12%;
+            left: 84%;
+            width: min(540px, 56vw);
+            height: 126%;
+            transform-origin: 50% 0%;
+            transform: translateX(-50%) rotate(24deg);
+            clip-path: polygon(44% 0%, 56% 0%, 98% 100%, 2% 100%);
+            filter: blur(5px);
         }
 
         @keyframes wkConeFlicker {
@@ -677,7 +709,9 @@
         .wk-spot-stage.is-lit .wk-cone {
             animation: wkConeFlicker 1.15s ease-out forwards;
         }
-        .wk-spot-stage.is-lit .wk-cone--founder-right {
+        .wk-spot-stage.is-lit .wk-cone--founder-right,
+        .wk-spot-stage.is-lit .wk-cone--sites-right,
+        .wk-spot-stage.is-lit .wk-cone--process-right {
             animation: wkConeFlicker 1.15s ease-out 0.22s forwards;
         }
 
@@ -902,9 +936,10 @@
             </div>
         </section>
 
-        <!-- SITES WE BUILT (Stage Conical Spotlight on Scroll) -->
+        <!-- SITES WE BUILT (Dual Angled Conical Spotlights on Scroll) -->
         <section class="wk-hwt-section wk-spot-stage" id="sitesWeBuilt">
-            <div class="wk-cone wk-cone--sites" aria-hidden="true"></div>
+            <div class="wk-cone wk-cone--sites-left" aria-hidden="true"></div>
+            <div class="wk-cone wk-cone--sites-right" aria-hidden="true"></div>
             <div class="wk-container">
                 <div class="wk-hwt-grid">
                     <div class="wk-hwt-side">
@@ -941,9 +976,10 @@
             </div>
         </section>
 
-        <!-- HOW WE WORK -->
+        <!-- HOW WE WORK (Dual Angled Conical Spotlights on Scroll) -->
         <section class="wk-section wk-spot-stage wk-process-section" id="aboutProcess">
-            <div class="wk-cone wk-cone--process" aria-hidden="true"></div>
+            <div class="wk-cone wk-cone--process-left" aria-hidden="true"></div>
+            <div class="wk-cone wk-cone--process-right" aria-hidden="true"></div>
             <div class="wk-container">
                 <div class="wk-eyebrow">Our Process</div>
                 <h2 class="wk-h2" style="margin-bottom:40px;">How our engineering &amp; creative studio ships reliable products.</h2>
