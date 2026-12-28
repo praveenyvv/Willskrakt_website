@@ -21,23 +21,106 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <style>
-        /* Adyen-Inspired 3D Spatial Z-Depth Services Explorer on Architectural Brick Wall */
+        /* Adyen-Inspired 3D Spatial Z-Depth Services Explorer on Dark HD Logo-Toned Brick Wall */
+        body.wk-services-dark {
+            background-color: #04060D;
+            color: #F1F5FF;
+            --wk-text: #F4F7FF;
+            --wk-muted: rgba(199, 210, 240, 0.76);
+            --wk-border: rgba(99, 128, 255, 0.2);
+            --wk-surface: rgba(12, 18, 38, 0.86);
+            --wk-bg: #04060D;
+        }
+        body.wk-services-dark .wk-header {
+            background: rgba(5, 8, 18, 0.72);
+            border-bottom: 1px solid rgba(99, 128, 255, 0.14);
+        }
+        body.wk-services-dark .wk-nav-link { color: rgba(241, 245, 255, 0.82); }
+        body.wk-services-dark .wk-nav-link:hover,
+        body.wk-services-dark .wk-nav-link.active { color: #FFFFFF; }
+        body.wk-services-dark .wk-logo { filter: brightness(0) invert(1); }
+        body.wk-services-dark .wk-mobile-toggle { color: #FFFFFF; }
+        body.wk-services-dark .wk-dropdown {
+            background: rgba(10, 15, 32, 0.96);
+            border-color: rgba(99, 128, 255, 0.22);
+        }
+        body.wk-services-dark .wk-dropdown a { color: #E2E8F0; }
+
         main {
-            background-color: #EFF3FA;
+            position: relative;
+            background-color: #04060D;
             background-image:
-                radial-gradient(ellipse 72% 58% at 50% 38%, rgba(255, 255, 255, 0.45) 0%, rgba(245, 248, 253, 0.2) 55%, rgba(192, 206, 232, 0.42) 100%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='108' viewBox='0 0 240 108'%3E%3Cdefs%3E%3Cfilter id='plaster'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='240' height='108' fill='%23CBD6EB'/%3E%3Cg%3E%3Crect x='2' y='2' width='116' height='32' rx='2' fill='%23FFFFFF'/%3E%3Crect x='122' y='2' width='116' height='32' rx='2' fill='%23F4F7FC'/%3E%3Crect x='-58' y='38' width='116' height='32' rx='2' fill='%23F6F8FD'/%3E%3Crect x='62' y='38' width='116' height='32' rx='2' fill='%23FFFFFF'/%3E%3Crect x='182' y='38' width='116' height='32' rx='2' fill='%23F1F5FC'/%3E%3Crect x='2' y='74' width='116' height='32' rx='2' fill='%23F2F6FC'/%3E%3Crect x='122' y='74' width='116' height='32' rx='2' fill='%23FAFBFD'/%3E%3C/g%3E%3Cg stroke='%23102A56' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cline x1='2' y1='2.5' x2='118' y2='2.5'/%3E%3Cline x1='122' y1='2.5' x2='238' y2='2.5'/%3E%3Cline x1='62' y1='38.5' x2='178' y2='38.5'/%3E%3Cline x1='2' y1='74.5' x2='118' y2='74.5'/%3E%3Cline x1='122' y1='74.5' x2='238' y2='74.5'/%3E%3C/g%3E%3Cg stroke='%23FFFFFF' stroke-opacity='0.95' stroke-width='1.2'%3E%3Cline x1='2' y1='33.5' x2='118' y2='33.5'/%3E%3Cline x1='122' y1='33.5' x2='238' y2='33.5'/%3E%3Cline x1='62' y1='69.5' x2='178' y2='69.5'/%3E%3Cline x1='2' y1='105.5' x2='118' y2='105.5'/%3E%3Cline x1='122' y1='105.5' x2='238' y2='105.5'/%3E%3C/g%3E%3Crect width='240' height='108' filter='url(%23plaster)' opacity='0.06'/%3E%3C/svg%3E");
-            background-size: 100% 100%, 240px 108px;
-            background-repeat: no-repeat, repeat;
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='116' viewBox='0 0 260 116'%3E%3Cdefs%3E%3Cfilter id='stone'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='260' height='116' fill='%2303050B'/%3E%3Cg%3E%3Crect x='2' y='2' width='126' height='34' rx='2' fill='%230D1631'/%3E%3Crect x='132' y='2' width='126' height='34' rx='2' fill='%23101B3C'/%3E%3Crect x='-63' y='40' width='126' height='34' rx='2' fill='%230E1836'/%3E%3Crect x='67' y='40' width='126' height='34' rx='2' fill='%23121E43'/%3E%3Crect x='197' y='40' width='126' height='34' rx='2' fill='%230C142C'/%3E%3Crect x='2' y='78' width='126' height='34' rx='2' fill='%23111C3E'/%3E%3Crect x='132' y='78' width='126' height='34' rx='2' fill='%230B132A'/%3E%3C/g%3E%3Cg stroke='%233B5BFF' stroke-opacity='0.22' stroke-width='1'%3E%3Cline x1='3' y1='3' x2='127' y2='3'/%3E%3Cline x1='133' y1='3' x2='257' y2='3'/%3E%3Cline x1='68' y1='41' x2='192' y2='41'/%3E%3Cline x1='3' y1='79' x2='127' y2='79'/%3E%3Cline x1='133' y1='79' x2='257' y2='79'/%3E%3C/g%3E%3Cg stroke='%238B3DFF' stroke-opacity='0.12' stroke-width='1'%3E%3Cline x1='3' y1='35' x2='127' y2='35'/%3E%3Cline x1='133' y1='35' x2='257' y2='35'/%3E%3Cline x1='68' y1='73' x2='192' y2='73'/%3E%3Cline x1='3' y1='111' x2='127' y2='111'/%3E%3Cline x1='133' y1='111' x2='257' y2='111'/%3E%3C/g%3E%3Crect width='260' height='116' filter='url(%23stone)' opacity='0.06'/%3E%3C/svg%3E");
+            background-size: 260px 116px;
+            background-repeat: repeat;
         }
         main .wk-section--white {
+            position: relative;
             background: transparent;
+            overflow: hidden;
         }
         .wk-explore-wrap {
             position: relative;
             height: 330vh;
             margin-top: -76px;
             background: transparent;
+        }
+        .wk-explore-sticky::before,
+        .wk-spot-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(3, 5, 12, 0.72);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .wk-spot-stage > .wk-container {
+            position: relative;
+            z-index: 3;
+        }
+        .wk-cone {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(760px, 88vw);
+            height: 118%;
+            clip-path: polygon(45% 0%, 55% 0%, 96% 100%, 4% 100%);
+            background:
+                radial-gradient(ellipse 52% 48% at 50% 56%, rgba(165, 190, 255, 0.34) 0%, rgba(43, 77, 255, 0.22) 38%, rgba(115, 27, 183, 0.14) 64%, rgba(4, 6, 13, 0) 86%),
+                linear-gradient(180deg, rgba(224, 232, 255, 0.42) 0%, rgba(76, 110, 255, 0.16) 45%, rgba(115, 27, 183, 0.04) 100%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            filter: blur(2px);
+        }
+        .wk-cone--faq {
+            width: min(980px, 96vw);
+            clip-path: polygon(42% 0%, 58% 0%, 98% 100%, 2% 100%);
+        }
+        @keyframes wkConeFlicker {
+            0%   { opacity: 0; }
+            12%  { opacity: 0.04; }
+            20%  { opacity: 0.88; }
+            28%  { opacity: 0.15; }
+            40%  { opacity: 0.96; }
+            52%  { opacity: 0.36; }
+            66%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .is-lit > .wk-cone,
+        .wk-explore-sticky.is-lit .wk-cone {
+            animation: wkConeFlicker 1.15s ease-out forwards;
+        }
+        .wk-spot-stage:not(.wk-explore-wrap) .wk-container {
+            opacity: 0.16;
+            filter: brightness(0.45);
+            transition: opacity 0.9s ease, filter 0.9s ease;
+        }
+        .wk-spot-stage.is-lit .wk-container {
+            opacity: 1;
+            filter: brightness(1);
         }
 
         .wk-explore-sticky {
@@ -58,7 +141,7 @@
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
-            z-index: 6;
+            z-index: 25;
             pointer-events: none;
             width: min(720px, 90vw);
         }
@@ -68,7 +151,8 @@
             font-weight: 800;
             letter-spacing: -0.035em;
             line-height: 1.08;
-            color: var(--wk-ink);
+            color: #FFFFFF;
+            text-shadow: 0 4px 28px rgba(43, 77, 255, 0.55), 0 2px 10px rgba(0, 0, 0, 0.7);
             margin-bottom: 8px;
         }
 
@@ -77,11 +161,13 @@
             font-weight: 600;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--wk-muted);
+            color: #C7D2FE;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
         }
 
         .wk-spatial-world {
             position: relative;
+            z-index: 4;
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
@@ -281,12 +367,12 @@
             max-width: 880px;
         }
         .wk-faq-item {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--wk-border);
+            background: rgba(10, 15, 34, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 128, 255, 0.24);
             border-radius: var(--wk-radius-md);
             overflow: hidden;
-            box-shadow: var(--wk-shadow-sm);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
         }
         .wk-faq-q {
             width: 100%;
@@ -325,7 +411,7 @@
     </style>
     <script src="assets/js/wk-logo-motion.js" defer></script>
 </head>
-<body class="wk-modern">
+<body class="wk-modern wk-services-dark">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- HEADER -->
@@ -369,7 +455,8 @@
     <main>
         <!-- 3D SPATIAL Z-DEPTH SERVICES EXPLORER -->
         <section class="wk-explore-wrap" id="wkExploreWrap">
-            <div class="wk-explore-sticky">
+            <div class="wk-explore-sticky" id="wkServicesHero">
+                <div class="wk-cone" aria-hidden="true"></div>
                 <div class="wk-explore-hud" id="wkExploreHud">
                     <h1>Explore Capabilities</h1>
                     <p>Scroll to zoom &bull; Move cursor to tilt &bull; Click any card</p>
@@ -492,8 +579,9 @@
             <div class="wk-zoom-portal-title" id="wkZoomTitle"></div>
         </div>
 
-        <!-- CLEAN FAQ -->
-        <section class="wk-section wk-section--white">
+        <!-- CLEAN FAQ (Conical Spotlight on Scroll) -->
+        <section class="wk-section wk-section--white wk-spot-stage" id="servicesFaqStage">
+            <div class="wk-cone wk-cone--faq" aria-hidden="true"></div>
             <div class="wk-container">
                 <div class="wk-eyebrow">Common Questions</div>
                 <h2 class="wk-h2" style="margin-bottom:36px;">Everything you need to know before starting.</h2>
@@ -731,6 +819,23 @@
                 });
             }
             tick();
+        })();
+        // Conical Flickering Spotlight Triggers (Services Hero + FAQ Stage)
+        (function () {
+            const hero = document.getElementById('wkServicesHero');
+            if (hero) setTimeout(() => hero.classList.add('is-lit'), 140);
+            const faq = document.getElementById('servicesFaqStage');
+            if (faq) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-lit');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });
+                observer.observe(faq);
+            }
         })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
