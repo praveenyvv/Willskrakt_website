@@ -193,10 +193,166 @@
             .hd-hero-scroll { justify-content: center; }
             .hd-hero-email { text-align: center; }
         }
+
+        /* ============================================================
+           DARK HD LOGO-TONED BRICK WALL + CONICAL SPOTLIGHTS (CAREERS)
+           ============================================================ */
+        body.wk-careers-dark {
+            background-color: #04060D;
+            color: #F1F5FF;
+            --wk-text: #F4F7FF;
+            --wk-muted: rgba(199, 210, 240, 0.74);
+            --wk-border: rgba(99, 128, 255, 0.18);
+            --wk-surface: rgba(12, 18, 38, 0.85);
+            --wk-bg: #04060D;
+        }
+        body.wk-careers-dark .wk-header {
+            background: rgba(5, 8, 18, 0.72);
+            border-bottom: 1px solid rgba(99, 128, 255, 0.14);
+        }
+        body.wk-careers-dark .wk-nav-link { color: rgba(241, 245, 255, 0.82); }
+        body.wk-careers-dark .wk-nav-link:hover,
+        body.wk-careers-dark .wk-nav-link.active { color: #FFFFFF; }
+        body.wk-careers-dark .wk-logo { filter: brightness(0) invert(1); }
+        body.wk-careers-dark .wk-mobile-toggle { color: #FFFFFF; }
+        body.wk-careers-dark .wk-dropdown {
+            background: rgba(10, 15, 32, 0.96);
+            border-color: rgba(99, 128, 255, 0.22);
+        }
+        body.wk-careers-dark .wk-dropdown a { color: #E2E8F0; }
+
+        body.wk-careers-dark main {
+            position: relative;
+            background-color: #04060D;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='116' viewBox='0 0 260 116'%3E%3Cdefs%3E%3Cfilter id='stone'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='260' height='116' fill='%2303050B'/%3E%3Cg%3E%3Crect x='2' y='2' width='126' height='34' rx='2' fill='%230D1631'/%3E%3Crect x='132' y='2' width='126' height='34' rx='2' fill='%23101B3C'/%3E%3Crect x='-63' y='40' width='126' height='34' rx='2' fill='%230E1836'/%3E%3Crect x='67' y='40' width='126' height='34' rx='2' fill='%23121E43'/%3E%3Crect x='197' y='40' width='126' height='34' rx='2' fill='%230C142C'/%3E%3Crect x='2' y='78' width='126' height='34' rx='2' fill='%23111C3E'/%3E%3Crect x='132' y='78' width='126' height='34' rx='2' fill='%230B132A'/%3E%3C/g%3E%3Cg stroke='%233B5BFF' stroke-opacity='0.22' stroke-width='1'%3E%3Cline x1='3' y1='3' x2='127' y2='3'/%3E%3Cline x1='133' y1='3' x2='257' y2='3'/%3E%3Cline x1='68' y1='41' x2='192' y2='41'/%3E%3Cline x1='3' y1='79' x2='127' y2='79'/%3E%3Cline x1='133' y1='79' x2='257' y2='79'/%3E%3C/g%3E%3Cg stroke='%238B3DFF' stroke-opacity='0.12' stroke-width='1'%3E%3Cline x1='3' y1='35' x2='127' y2='35'/%3E%3Cline x1='133' y1='35' x2='257' y2='35'/%3E%3Cline x1='68' y1='73' x2='192' y2='73'/%3E%3Cline x1='3' y1='111' x2='127' y2='111'/%3E%3Cline x1='133' y1='111' x2='257' y2='111'/%3E%3C/g%3E%3Crect width='260' height='116' filter='url(%23stone)' opacity='0.06'/%3E%3C/svg%3E");
+            background-size: 260px 116px;
+            background-repeat: repeat;
+        }
+        body.wk-careers-dark .hd-hero,
+        body.wk-careers-dark .wk-section,
+        body.wk-careers-dark .wk-section--white {
+            position: relative;
+            background: transparent;
+            overflow: hidden;
+        }
+        body.wk-careers-dark .wk-spot-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(3, 5, 12, 0.72);
+            pointer-events: none;
+            z-index: 1;
+        }
+        body.wk-careers-dark .wk-spot-stage > .wk-container {
+            position: relative;
+            z-index: 3;
+        }
+
+        .wk-cone {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, 86vw);
+            height: 118%;
+            clip-path: polygon(45% 0%, 55% 0%, 96% 100%, 4% 100%);
+            background:
+                radial-gradient(ellipse 52% 48% at 50% 56%, rgba(165, 190, 255, 0.34) 0%, rgba(43, 77, 255, 0.22) 38%, rgba(115, 27, 183, 0.14) 64%, rgba(4, 6, 13, 0) 86%),
+                linear-gradient(180deg, rgba(224, 232, 255, 0.42) 0%, rgba(76, 110, 255, 0.16) 45%, rgba(115, 27, 183, 0.04) 100%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            filter: blur(2px);
+        }
+        .wk-cone--hero { width: min(640px, 82vw); }
+        .wk-cone--role-left {
+            left: 26%;
+            width: min(520px, 50vw);
+            clip-path: polygon(43% 0%, 57% 0%, 96% 100%, 4% 100%);
+        }
+        .wk-cone--role-right {
+            left: 74%;
+            width: min(520px, 50vw);
+            clip-path: polygon(43% 0%, 57% 0%, 96% 100%, 4% 100%);
+        }
+        .wk-cone--hiring {
+            left: 50%;
+            width: min(980px, 96vw);
+            clip-path: polygon(42% 0%, 58% 0%, 98% 100%, 2% 100%);
+        }
+
+        @keyframes wkConeFlicker {
+            0%   { opacity: 0; }
+            12%  { opacity: 0.04; }
+            20%  { opacity: 0.88; }
+            28%  { opacity: 0.15; }
+            40%  { opacity: 0.96; }
+            52%  { opacity: 0.36; }
+            66%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .wk-spot-stage.is-lit .wk-cone {
+            animation: wkConeFlicker 1.15s ease-out forwards;
+        }
+        .wk-spot-stage.is-lit .wk-cone--role-right {
+            animation: wkConeFlicker 1.15s ease-out 0.22s forwards;
+        }
+
+        body.wk-careers-dark .hd-hero-word {
+            color: #FFFFFF;
+            opacity: 0.06;
+            text-shadow: 0 0 42px rgba(43, 77, 255, 0.45);
+            transition: opacity 0.45s ease;
+        }
+        body.wk-careers-dark .hd-hero.is-lit .hd-hero-word {
+            animation: wkConeFlicker 1.15s ease-out forwards;
+        }
+        body.wk-careers-dark .hd-hero-side,
+        body.wk-careers-dark .hd-hero-bottom {
+            opacity: 0.18;
+            transition: opacity 0.9s ease 0.5s;
+        }
+        body.wk-careers-dark .hd-hero.is-lit .hd-hero-side,
+        body.wk-careers-dark .hd-hero.is-lit .hd-hero-bottom {
+            opacity: 0.72;
+        }
+
+        body.wk-careers-dark .wk-spot-stage:not(.hd-hero) .wk-container {
+            opacity: 0.14;
+            filter: brightness(0.45);
+            transition: opacity 0.9s ease, filter 0.9s ease;
+        }
+        body.wk-careers-dark .wk-spot-stage.is-lit:not(.hd-hero) .wk-container {
+            opacity: 1;
+            filter: brightness(1);
+        }
+        body.wk-careers-dark .wk-job-card,
+        body.wk-careers-dark .wk-hiring-card {
+            background: rgba(10, 15, 34, 0.86);
+            border: 1px solid rgba(99, 128, 255, 0.26);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            color: #FFFFFF;
+        }
+        body.wk-careers-dark .wk-job-title,
+        body.wk-careers-dark .wk-h2 {
+            color: #FFFFFF;
+        }
+        body.wk-careers-dark .wk-stack-pill {
+            background: rgba(18, 26, 56, 0.9);
+            border-color: rgba(99, 128, 255, 0.28);
+            color: #E2E8F0;
+        }
+        body.wk-careers-dark .wk-vacancy-pill {
+            background: rgba(43, 77, 255, 0.2);
+            color: #C7D2FE;
+            border: 1px solid rgba(99, 128, 255, 0.35);
+        }
     </style>
     <script src="assets/js/wk-logo-motion.js" defer></script>
 </head>
-<body class="wk-modern">
+<body class="wk-modern wk-careers-dark">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2RSCH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- HEADER -->
@@ -238,8 +394,9 @@
     </header>
 
     <main>
-        <!-- MINIMAL EDITORIAL HERO -->
-        <section class="hd-hero">
+        <!-- MINIMAL EDITORIAL HERO (Flickering Conical Spotlight on Dark HD Brick Wall) -->
+        <section class="hd-hero wk-spot-stage" id="careersHero">
+            <div class="wk-cone wk-cone--hero" aria-hidden="true"></div>
             <div class="wk-container" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;width:100%;">
                 <div class="hd-hero-center">
                     <span class="hd-hero-side">Join Us</span>
@@ -258,8 +415,10 @@
             </div>
         </section>
 
-        <!-- OPEN POSITIONS (2 ROLES) -->
-        <section class="wk-section" id="openRoles">
+        <!-- OPEN POSITIONS (2 ROLES — Dual Conical Spotlights on Scroll) -->
+        <section class="wk-section wk-spot-stage" id="openRoles">
+            <div class="wk-cone wk-cone--role-left" aria-hidden="true"></div>
+            <div class="wk-cone wk-cone--role-right" aria-hidden="true"></div>
             <div class="wk-container">
                 <div class="wk-section-head">
                     <div>
@@ -329,8 +488,9 @@
             </div>
         </section>
 
-        <!-- HSBC-INSPIRED HIRING PROCESS -->
-        <section class="wk-section wk-section--white">
+        <!-- HSBC-INSPIRED HIRING PROCESS (Conical Spotlight on Scroll) -->
+        <section class="wk-section wk-section--white wk-spot-stage" id="hiringProcess">
+            <div class="wk-cone wk-cone--hiring" aria-hidden="true"></div>
             <div class="wk-container">
                 <div class="wk-eyebrow">Transparent Hiring Process</div>
                 <h2 class="wk-h2" style="margin-bottom:14px;">What to expect when you apply.</h2>
@@ -516,6 +676,24 @@
                 applyStatus.innerHTML = `Application prepared! <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Send via WhatsApp now</a> or email your CV to <strong>info@willskrakt.com</strong>.`;
             });
         }
+        // Conical Flickering Spotlight Triggers (Careers Hero + Scroll Sections)
+        (function () {
+            const hero = document.getElementById('careersHero');
+            if (hero) {
+                setTimeout(() => hero.classList.add('is-lit'), 140);
+            }
+            const stages = document.querySelectorAll('.wk-spot-stage:not(#careersHero)');
+            if (!stages.length) return;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-lit');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            stages.forEach((el) => observer.observe(el));
+        })();
     </script>
     <a href="https://wa.me/918985850073?text=Hi%20Willskrakt%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wk-whatsapp-float" aria-label="Chat on WhatsApp">
         <span class="wk-whatsapp-dot"></span>
