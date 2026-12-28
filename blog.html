@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <!-- Google Tag Manager -->
@@ -21,6 +21,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/willskrakt-modern.css?v=2">
     <style>
+        /* Split Editorial Hero + Interactive 3D Curved LED Ribbon */
+        .wk-blog-hero {
+            padding: 36px 0 36px;
+            overflow: hidden;
+        }
+        .wk-blog-hero-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: center;
+            gap: clamp(24px, 4vw, 56px);
+        }
+        .wk-blog-hero-copy {
+            position: relative;
+            z-index: 2;
+        }
+        .wk-blog-ribbon-wrap {
+            position: relative;
+            width: 100%;
+            height: clamp(320px, 42vw, 450px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        #wkBlogRibbonCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         /* Ramotion-inspired Editorial Blog Layout */
         .wk-blog-filters {
             display: flex;
@@ -200,6 +231,8 @@
         }
 
         @media (max-width: 960px) {
+            .wk-blog-hero-grid { grid-template-columns: 1fr; }
+            .wk-blog-ribbon-wrap { height: 320px; }
             .wk-blog-featured { grid-template-columns: 1fr; }
             .wk-editorial-grid { grid-template-columns: 1fr 1fr; }
         }
@@ -252,13 +285,20 @@
 
     <main>
         <!-- PAGE HERO -->
-        <section class="wk-page-hero" id="blogListHero">
+        <section class="wk-page-hero wk-blog-hero" id="blogListHero">
             <div class="wk-container">
-                <div class="wk-eyebrow">Willskrakt Blog</div>
-                <h1 class="wk-page-title">Insights on AI video, design &amp; digital growth.</h1>
-                <p class="wk-lead">Practical guides written for founders, marketers, and growing businesses.</p>
-                <div class="wk-blog-filters" id="blogFilters">
-                    <button type="button" class="wk-filter-pill active" data-cat="All">All</button>
+                <div class="wk-blog-hero-grid">
+                    <div class="wk-blog-hero-copy">
+                        <div class="wk-eyebrow">Willskrakt Blog</div>
+                        <h1 class="wk-page-title">Insights on AI video, design &amp; digital growth.</h1>
+                        <p class="wk-lead">Practical guides written for founders, marketers, and growing businesses.</p>
+                        <div class="wk-blog-filters" id="blogFilters">
+                            <button type="button" class="wk-filter-pill active" data-cat="All">All</button>
+                        </div>
+                    </div>
+                    <div class="wk-blog-ribbon-wrap" id="wkBlogRibbonWrap">
+                        <canvas id="wkBlogRibbonCanvas" aria-label="Interactive 3D LED display showcasing Willskrakt Blog"></canvas>
+                    </div>
                 </div>
             </div>
         </section>
@@ -283,7 +323,7 @@
             <div class="wk-footer-top">
                 <div>
                     <a href="index" style="font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#fff;">WILLSKRAKT</a>
-                    <p class="wk-footer-desc">A 10-member IT solutions and AI creative studio in Hyderabad building scalable web &amp; mobile applications, industrial-grade designs, and AI video marketing.</p>
+                    <p class="wk-footer-desc">An AI-first IT solutions and creative digital studio in Hyderabad building scalable web &amp; mobile applications, industrial-grade designs, and AI video marketing.</p>
                 </div>
                 <div>
                     <div class="wk-footer-h">Services</div>
@@ -338,6 +378,8 @@
         const FALLBACK_POSTS = [
             {
                 slug: "ai-video-cost",
+                featured: true,
+                publishedAt: "Dec 28, 2026",
                 category: "AI Video Marketing",
                 readTime: "4 min read",
                 author: "Willskrakt Team",
@@ -350,6 +392,7 @@
             },
             {
                 slug: "modern-website",
+                publishedAt: "Dec 24, 2026",
                 category: "Web Development & UI/UX",
                 readTime: "4 min read",
                 author: "Willskrakt Team",
@@ -359,8 +402,153 @@
                 content: "<p>Visitors form an impression of your company in <strong>under 10 seconds</strong>. Clean typography, fast mobile speed, and conversion-focused UI/UX turn visitors into qualified inquiries.</p>",
                 ctaLabel: "See Web Development",
                 ctaLink: "web-development"
+            },
+            {
+                slug: "ai-virtual-presenters-ads",
+                publishedAt: "Dec 21, 2026",
+                category: "AI Video Marketing",
+                readTime: "5 min read",
+                author: "Willskrakt Studio",
+                title: "How AI Virtual Presenters Cut Ad Production Turnaround by 80%",
+                excerpt: "From multilingual product explainers to founder-style reels, see how AI presenters help brands launch fresh campaigns every week.",
+                coverImage: "assets/img/ai-presenter.jpg",
+                content: "<p>Consistent video creative is the biggest bottleneck for performance marketers. AI virtual presenters let teams iterate hooks, scripts, and regional languages in days rather than weeks.</p>",
+                ctaLabel: "Explore AI Video",
+                ctaLink: "ai-video-marketing"
+            },
+            {
+                slug: "react-nextjs-speed-seo",
+                publishedAt: "Dec 18, 2026",
+                category: "Web Development & UI/UX",
+                readTime: "6 min read",
+                author: "Engineering Team",
+                title: "Core Web Vitals in 2026: Why Sub-Second Loads Win High-Intent Leads",
+                excerpt: "Every 500ms delay in page interactivity costs conversions. Learn the exact architecture choices we use to keep client sites fast.",
+                coverImage: "assets/img/svc-web.jpg",
+                content: "<p>Search rankings and ad quality scores both reward fast, stable interfaces. Optimizing asset delivery, layout stability, and interactive scripts pays for itself immediately.</p>",
+                ctaLabel: "Explore Web Engineering",
+                ctaLink: "web-development"
+            },
+            {
+                slug: "mobile-app-mvp-roadmap",
+                publishedAt: "Dec 14, 2026",
+                category: "Mobile Apps",
+                readTime: "5 min read",
+                author: "Willskrakt Mobile",
+                title: "Shipping a Production Mobile App MVP in 6 Weeks Without Technical Debt",
+                excerpt: "How to scope core user journeys, choose cross-platform vs native tooling, and launch cleanly on iOS and Android.",
+                coverImage: "assets/img/svc-mobile.jpg",
+                content: "<p>Great MVPs focus relentlessly on one core workflow done reliably. Clean state management and automated QA prevent painful rewrites after your first thousand users.</p>",
+                ctaLabel: "See Mobile Development",
+                ctaLink: "mobile-app-development"
+            },
+            {
+                slug: "ui-ux-design-systems-scale",
+                publishedAt: "Dec 11, 2026",
+                category: "Web Development & UI/UX",
+                readTime: "4 min read",
+                author: "Design Team",
+                title: "Why Every Growing Product Needs a Tokenized UI/UX Design System",
+                excerpt: "Stop redesigning buttons and modals every sprint. A shared component language speeds up engineering and builds instant brand trust.",
+                coverImage: "assets/img/svc-uiux.jpg",
+                content: "<p>Design systems bridge Figma and production code. Consistent spacing, typography scales, and accessible states make every new feature feel cohesive from day one.</p>",
+                ctaLabel: "Explore UI/UX Design",
+                ctaLink: "ui-ux-designing"
+            },
+            {
+                slug: "high-converting-ecommerce-checkout",
+                publishedAt: "Dec 08, 2026",
+                category: "E-Commerce & Growth",
+                readTime: "5 min read",
+                author: "Willskrakt Commerce",
+                title: "7 Checkout Friction Points Quietly Killing Your D2C Store Revenue",
+                excerpt: "From hidden shipping fees to slow mobile forms, fixing these seven UX details routinely lifts checkout completion by 18% or more.",
+                coverImage: "assets/img/svc-ecom.jpg",
+                content: "<p>Traffic is expensive; losing shoppers at the final payment step is avoidable. Streamlined address autofill, trust badges, and instant UPI/card flows recover lost carts fast.</p>",
+                ctaLabel: "Explore E-Commerce",
+                ctaLink: "e-commerce-development"
+            },
+            {
+                slug: "local-seo-hyderabad-b2b",
+                publishedAt: "Dec 04, 2026",
+                category: "E-Commerce & Growth",
+                readTime: "5 min read",
+                author: "Growth Team",
+                title: "Local SEO & Google Business Playbook for Service Businesses in India",
+                excerpt: "How structured service pages, verified reviews, and fast landing pages capture high-intent local searches without overspending on ads.",
+                coverImage: "assets/img/svc-growth.jpg",
+                content: "<p>Ranking in the local pack and organic results compounds every month. Pairing clean technical SEO with dedicated city and service pages builds steady inbound pipeline.</p>",
+                ctaLabel: "Explore Lead Generation",
+                ctaLink: "lead-generation"
+            },
+            {
+                slug: "ai-brand-storytelling-reels",
+                publishedAt: "Nov 30, 2026",
+                category: "AI Video Marketing",
+                readTime: "4 min read",
+                author: "Willskrakt Studio",
+                title: "Scripting 30-Second AI Brand Films That Actually Hold Attention",
+                excerpt: "The 3-second visual hook, pacing cadence, and audio polish that separate scroll-stopping AI videos from generic templates.",
+                coverImage: "assets/img/blog-b-1.jpg",
+                content: "<p>Tools alone never make a great ad &mdash; pacing and storytelling do. Lead with a concrete customer pain point, show the transformation visually, and close with one clear CTA.</p>",
+                ctaLabel: "Explore AI Video",
+                ctaLink: "ai-video-marketing"
+            },
+            {
+                slug: "qa-automation-before-launch",
+                publishedAt: "Nov 26, 2026",
+                category: "Mobile Apps",
+                readTime: "4 min read",
+                author: "QA Engineering",
+                title: "The Pre-Launch QA Checklist We Run Before Any Client Site Goes Live",
+                excerpt: "Cross-browser rendering, payment webhooks, mobile touch targets, and SEO meta checks that protect your launch day.",
+                coverImage: "assets/img/blog-b-2.jpg",
+                content: "<p>A single broken form or layout shift on mobile can ruin an ad campaign. Automated smoke tests and real-device checks catch regressions before customers ever see them.</p>",
+                ctaLabel: "Explore QA Services",
+                ctaLink: "quality-assurance"
+            },
+            {
+                slug: "landing-page-anatomy-2026",
+                publishedAt: "Nov 22, 2026",
+                category: "E-Commerce & Growth",
+                readTime: "6 min read",
+                author: "Growth Team",
+                title: "Anatomy of a High-Converting B2B Service Landing Page",
+                excerpt: "Headline clarity, social proof placement, and frictionless WhatsApp/form CTAs that turn paid clicks into booked discovery calls.",
+                coverImage: "assets/img/blog-b-3.jpg",
+                content: "<p>High-converting landing pages answer three questions above the fold: what you do, who it is for, and what happens next when they click your primary button.</p>",
+                ctaLabel: "Start a Project",
+                ctaLink: "contact"
+            },
+            {
+                slug: "interactive-web-motion-ux",
+                publishedAt: "Nov 18, 2026",
+                category: "Web Development & UI/UX",
+                readTime: "5 min read",
+                author: "Design Team",
+                title: "Designing 60fps Interactive Web Motion Without Hurting Performance",
+                excerpt: "How GPU-composited transforms, lightweight canvas effects, and purposeful micro-interactions elevate brand perception.",
+                coverImage: "assets/img/blog-b-4.jpg",
+                content: "<p>Motion should guide attention and reward curiosity without blocking scrolling or draining battery. Keeping animations lightweight and responsive makes any brand feel memorable.</p>",
+                ctaLabel: "See UI/UX Design",
+                ctaLink: "ui-ux-designing"
             }
         ];
+
+        // Pin any post to the top featured spotlight by setting featured: true on it (or changing FEATURED_SLUG)
+        const FEATURED_SLUG = 'ai-video-cost';
+
+        function formatPostDate(post) {
+            if (post.publishedAt) return post.publishedAt;
+            if (post._creationTime) {
+                return new Date(post._creationTime).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: '2-digit',
+                    year: 'numeric'
+                });
+            }
+            return 'Dec 2026';
+        }
 
         let allPosts = [];
         let activeCat = 'All';
@@ -384,13 +572,19 @@
                 return;
             }
 
-            const [lead, ...rest] = filtered;
+            const pinnedIdx = filtered.findIndex(p => p.featured || p.slug === FEATURED_SLUG);
+            const leadIdx = pinnedIdx >= 0 ? pinnedIdx : 0;
+            const lead = filtered[leadIdx];
+            const rest = filtered.filter((_, idx) => idx !== leadIdx);
             featuredWrap.innerHTML = `
                 <article class="wk-blog-featured" onclick="openPost('${lead.slug}')">
                     <img src="${lead.coverImage}" alt="${lead.title}" class="wk-blog-featured-img">
                     <div class="wk-blog-featured-body">
                         <div class="wk-blog-meta">
+                            ${(lead.featured || lead.slug === FEATURED_SLUG) ? '<span class="wk-badge-new">FEATURED</span>' : ''}
                             <span>${lead.category}</span>
+                            <span>&bull;</span>
+                            <span>${formatPostDate(lead)}</span>
                             <span>&bull;</span>
                             <span>${lead.readTime}</span>
                         </div>
@@ -409,6 +603,8 @@
                         <div>
                             <div class="wk-blog-meta">
                                 <span>${p.category}</span>
+                                <span>&bull;</span>
+                                <span>${formatPostDate(p)}</span>
                                 <span>&bull;</span>
                                 <span>${p.readTime}</span>
                             </div>
@@ -431,6 +627,8 @@
                 <button type="button" class="wk-back-btn" onclick="closePost()">&larr; Back to all articles</button>
                 <div class="wk-blog-meta">
                     <span>${post.category}</span>
+                    <span>&bull;</span>
+                    <span>${formatPostDate(post)}</span>
                     <span>&bull;</span>
                     <span>${post.readTime}</span>
                     <span>&bull;</span>
@@ -458,11 +656,13 @@
         };
 
         (async function init() {
+            let apiPosts = [];
             try {
                 const res = await fetch('/api/blogs');
-                if (res.ok) allPosts = await res.json();
+                if (res.ok) apiPosts = await res.json();
             } catch {}
-            if (!allPosts.length) allPosts = FALLBACK_POSTS;
+            const seenSlugs = new Set(apiPosts.map(p => p.slug));
+            allPosts = [...apiPosts, ...FALLBACK_POSTS.filter(p => !seenSlugs.has(p.slug))];
 
             const cats = ['All', ...new Set(allPosts.map(p => p.category))];
             filtersWrap.innerHTML = cats.map(c => `
@@ -484,6 +684,282 @@
             } else {
                 renderDirectory();
             }
+        })();
+    </script>
+    <script>
+        // Interactive 3D Curved LED Display Ribbon (Blog Hero)
+        (function () {
+            const wrap = document.getElementById('wkBlogRibbonWrap');
+            const canvas = document.getElementById('wkBlogRibbonCanvas');
+            if (!wrap || !canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let activeSrcIdx = 0;
+            // Offscreen high-res graphic -> downsampled to LED matrix for crisp "BLOG" + editorial pictorial
+            const COLS = 88;
+            const ROWS = 48;
+            const art = document.createElement('canvas');
+            art.width = 440;
+            art.height = 240;
+            const actx = art.getContext('2d');
+
+            const sampler = document.createElement('canvas');
+            sampler.width = COLS;
+            sampler.height = ROWS;
+            const sctx = sampler.getContext('2d', { willReadFrequently: true });
+            let pixelData = null;
+
+            function drawEditorialGraphic(mode) {
+                const W0 = 440, H0 = 240;
+                const bg = actx.createLinearGradient(0, 0, W0, H0);
+                if (mode === 0) {
+                    bg.addColorStop(0, '#102A56');
+                    bg.addColorStop(0.52, '#2B4DFF');
+                    bg.addColorStop(1, '#731BB7');
+                } else {
+                    bg.addColorStop(0, '#102A56');
+                    bg.addColorStop(0.5, '#731BB7');
+                    bg.addColorStop(1, '#2B4DFF');
+                }
+                actx.fillStyle = bg;
+                actx.fillRect(0, 0, W0, H0);
+
+                // Soft ambient sheen in logo blue
+                const glow = actx.createRadialGradient(220, 120, 20, 220, 120, 210);
+                glow.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+                glow.addColorStop(1, 'rgba(16, 42, 86, 0)');
+                actx.fillStyle = glow;
+                actx.fillRect(0, 0, W0, H0);
+
+                // Subtle white editorial lines
+                actx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                actx.lineWidth = 3;
+                for (let i = 0; i < 3; i++) {
+                    const y = 36 + i * 16;
+                    actx.beginPath();
+                    actx.moveTo(36, y);
+                    actx.lineTo(138 - i * 18, y);
+                    actx.stroke();
+                }
+
+                // Clean white editorial card icon on top-right
+                actx.save();
+                actx.translate(366, 52);
+                actx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                actx.lineWidth = 4;
+                actx.strokeRect(-24, -20, 48, 40);
+                actx.beginPath();
+                actx.moveTo(-12, -6); actx.lineTo(12, -6);
+                actx.moveTo(-12, 6); actx.lineTo(6, 6);
+                actx.stroke();
+                actx.restore();
+
+                // Pure crisp white "BLOG" / "INSIGHTS" lettering
+                actx.fillStyle = '#FFFFFF';
+                actx.font = mode === 0
+                    ? '800 108px "Plus Jakarta Sans", sans-serif'
+                    : '800 76px "Plus Jakarta Sans", sans-serif';
+                actx.textAlign = 'center';
+                actx.textBaseline = 'middle';
+                actx.fillText(mode === 0 ? 'BLOG' : 'INSIGHTS', W0 * 0.5, H0 * 0.57);
+
+                // Clean white underline bar
+                actx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                actx.fillRect(118, 194, 204, 7);
+
+                sctx.clearRect(0, 0, COLS, ROWS);
+                sctx.drawImage(art, 0, 0, COLS, ROWS);
+                pixelData = sctx.getImageData(0, 0, COLS, ROWS).data;
+            }
+            drawEditorialGraphic(0);
+
+            let W = 0, H = 0, dpr = 1;
+            function resize() {
+                const rect = wrap.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = rect.width || 620;
+                H = rect.height || 420;
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Responsive cursor + scroll state
+            let targetMX = 0, targetMY = 0;
+            let mx = 0, my = 0;
+            let pointerNormX = 0.5, pointerNormY = 0.5;
+            let hoverStrength = 0, targetHover = 0;
+            let wipeProgress = 1;
+
+            window.addEventListener('pointermove', (e) => {
+                targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
+                const r = wrap.getBoundingClientRect();
+                pointerNormX = (e.clientX - r.left) / Math.max(1, r.width);
+                pointerNormY = (e.clientY - r.top) / Math.max(1, r.height);
+                targetHover = (pointerNormX >= 0 && pointerNormX <= 1 && pointerNormY >= 0 && pointerNormY <= 1) ? 1 : 0;
+            }, { passive: true });
+
+            wrap.addEventListener('pointerleave', () => {
+                targetHover = 0;
+            });
+
+            wrap.addEventListener('click', () => {
+                activeSrcIdx = (activeSrcIdx + 1) % 2;
+                wipeProgress = 0;
+                drawEditorialGraphic(activeSrcIdx);
+            });
+
+            let time = 0;
+            function render() {
+                requestAnimationFrame(render);
+                time += 0.022;
+                mx += (targetMX - mx) * 0.11;
+                my += (targetMY - my) * 0.11;
+                hoverStrength += (targetHover - hoverStrength) * 0.1;
+                if (wipeProgress < 1) wipeProgress = Math.min(1, wipeProgress + 0.045);
+
+                const scrollT = Math.min(1, window.scrollY / 420);
+                ctx.clearRect(0, 0, W, H);
+
+                const padX = W * 0.05;
+                const ribbonW = W - padX * 2;
+                const baseTop = H * 0.08 + scrollT * 18;
+                const baseH = H * 0.80;
+
+                // Compute curved 3D ribbon profile for each column
+                const colTop = new Float32Array(COLS + 1);
+                const colBot = new Float32Array(COLS + 1);
+                const colDepth = new Float32Array(COLS + 1);
+
+                for (let c = 0; c <= COLS; c++) {
+                    const u = c / COLS;
+                    // S-curve + cursor magnetic bend + local ripple around pointer
+                    const distToCursor = Math.abs(u - pointerNormX);
+                    const cursorRipple = hoverStrength * Math.exp(-distToCursor * distToCursor * 22) * (pointerNormY - 0.5) * 44;
+                    const wave = Math.sin(u * Math.PI * 1.65 + time * 0.9 + mx * 1.55) * (24 + Math.abs(mx) * 16);
+                    const scrollBend = Math.cos(u * Math.PI) * scrollT * 26;
+                    const perspectiveScale = 1 + Math.sin(u * Math.PI * 1.65 + time * 0.9 + mx * 1.55) * 0.09 + my * (u - 0.5) * 0.08;
+
+                    const centerY = baseTop + baseH * 0.5 + wave + cursorRipple + scrollBend + my * 14 * (u - 0.5);
+                    const halfH = (baseH * 0.5) * perspectiveScale;
+                    colTop[c] = centerY - halfH;
+                    colBot[c] = centerY + halfH;
+                    colDepth[c] = 0.88 + 0.12 * Math.cos(u * Math.PI * 1.65 + time * 0.9 + mx * 1.55);
+                }
+
+                // Soft ambient shadow behind ribbon
+                ctx.save();
+                ctx.fillStyle = 'rgba(16, 42, 86, 0.14)';
+                ctx.filter = 'blur(22px)';
+                ctx.beginPath();
+                for (let c = 0; c <= COLS; c++) {
+                    const x = padX + (c / COLS) * ribbonW + 10;
+                    const y = colTop[c] + 18;
+                    if (c === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                for (let c = COLS; c >= 0; c--) {
+                    const x = padX + (c / COLS) * ribbonW + 10;
+                    const y = colBot[c] + 22;
+                    ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Dark sleek LED cabinet backing
+                ctx.beginPath();
+                for (let c = 0; c <= COLS; c++) {
+                    const x = padX + (c / COLS) * ribbonW;
+                    if (c === 0) ctx.moveTo(x, colTop[c]);
+                    else ctx.lineTo(x, colTop[c]);
+                }
+                for (let c = COLS; c >= 0; c--) {
+                    const x = padX + (c / COLS) * ribbonW;
+                    ctx.lineTo(x, colBot[c]);
+                }
+                ctx.closePath();
+                const backGrad = ctx.createLinearGradient(padX, 0, padX + ribbonW, H);
+                backGrad.addColorStop(0, '#0D2147');
+                backGrad.addColorStop(0.5, '#19316B');
+                backGrad.addColorStop(1, '#2D1458');
+                ctx.fillStyle = backGrad;
+                ctx.fill();
+
+                // Metallic top & bottom bezel rims (like the curved LED billboard)
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = '#1E293B';
+                ctx.beginPath();
+                for (let c = 0; c <= COLS; c++) {
+                    const x = padX + (c / COLS) * ribbonW;
+                    if (c === 0) ctx.moveTo(x, colTop[c]);
+                    else ctx.lineTo(x, colTop[c]);
+                }
+                ctx.stroke();
+
+                ctx.lineWidth = 1.4;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+                ctx.beginPath();
+                for (let c = 0; c <= COLS; c++) {
+                    const x = padX + (c / COLS) * ribbonW;
+                    if (c === 0) ctx.moveTo(x, colTop[c] - 1);
+                    else ctx.lineTo(x, colTop[c] - 1);
+                }
+                ctx.stroke();
+
+                // Render LED matrix dots sampled from the blog image + Willskrakt blue/violet illumination
+                const cellW = ribbonW / COLS;
+                for (let c = 0; c < COLS; c++) {
+                    const u = (c + 0.5) / COLS;
+                    if (u > wipeProgress) continue;
+
+                    const x = padX + u * ribbonW;
+                    const topY = (colTop[c] + colTop[c + 1]) * 0.5 + 6;
+                    const botY = (colBot[c] + colBot[c + 1]) * 0.5 - 6;
+                    const spanY = Math.max(20, botY - topY);
+                    const cellH = spanY / ROWS;
+                    const dotR = Math.min(cellW, cellH) * 0.37;
+                    const depthShade = colDepth[c];
+
+                    for (let r = 0; r < ROWS; r++) {
+                        const v = (r + 0.5) / ROWS;
+                        const y = topY + v * spanY;
+
+                        let R = 43, G = 77, B = 255;
+                        if (pixelData) {
+                            const pIdx = (r * COLS + c) * 4;
+                            const rawR = pixelData[pIdx];
+                            const rawG = pixelData[pIdx + 1];
+                            const rawB = pixelData[pIdx + 2];
+                            const isWhite = rawR > 215 && rawG > 215 && rawB > 215;
+                            const shade = isWhite ? (0.95 + 0.05 * depthShade) : depthShade;
+                            R = Math.min(255, Math.round(rawR * shade));
+                            G = Math.min(255, Math.round(rawG * shade));
+                            B = Math.min(255, Math.round(rawB * shade));
+                        }
+
+                        // Subtle cursor spotlight boost on nearby LEDs
+                        const dx = u - pointerNormX;
+                        const dy = v - pointerNormY;
+                        const d2 = dx * dx + dy * dy;
+                        const spot = hoverStrength * Math.exp(-d2 * 26);
+                        if (spot > 0.02) {
+                            R = Math.min(255, Math.round(R + spot * 52));
+                            G = Math.min(255, Math.round(G + spot * 58));
+                            B = Math.min(255, Math.round(B + spot * 70));
+                        }
+
+                        ctx.fillStyle = `rgb(${R}, ${G}, ${B})`;
+                        ctx.beginPath();
+                        ctx.arc(x, y, dotR * (1 + spot * 0.24), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+            requestAnimationFrame(render);
         })();
     </script>
 </body>
