@@ -834,7 +834,8 @@ a {
 
 .wk-footer-links a {
     font-size: 14.5px;
-    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    color: #7AA2FF;
     transition: color 0.2s ease;
 }
 

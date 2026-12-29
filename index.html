@@ -802,8 +802,12 @@
         /* Scene 4 & Lower Sections sit cleanly above the canvas */
         .wk-after-story {
             position: relative;
-            z-index: 3;
+            z-index: 6;
+            margin-top: -110px;
             background: var(--wk-bg);
+        }
+        .wk-after-story > .wk-section--white:first-child {
+            padding-top: 36px;
         }
 
         /* Progress Pill */
@@ -1551,7 +1555,7 @@
                 }
 
                 const s3In = smoothstep(0.11, 0.17, p);
-                const s3Out = smoothstep(0.94, 0.985, p);
+                const s3Out = smoothstep(0.97, 1.0, p);
                 const s3Alpha = s3In * (1 - s3Out);
                 scene3.style.opacity = s3Alpha.toFixed(3);
                 scene3.style.transform = `translateY(${((1 - s3In) * 24 - s3Out * 20).toFixed(1)}px)`;

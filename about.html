@@ -751,13 +751,7 @@
         }
 
         body.wk-about-dark .wk-hwt-section .wk-hwt-grid {
-            opacity: 0.12;
-            filter: brightness(0.4);
-            transition: opacity 0.9s ease, filter 0.9s ease;
-        }
-        body.wk-about-dark .wk-hwt-section.is-lit .wk-hwt-grid {
             opacity: 1;
-            filter: brightness(1);
         }
         body.wk-about-dark .wk-hwt-heading,
         body.wk-about-dark .wk-hwt-client {
@@ -780,15 +774,6 @@
             background: #FFFFFF;
         }
 
-        body.wk-about-dark .wk-process-section .wk-container {
-            opacity: 0.14;
-            filter: brightness(0.45);
-            transition: opacity 0.9s ease, filter 0.9s ease;
-        }
-        body.wk-about-dark .wk-process-section.is-lit .wk-container {
-            opacity: 1;
-            filter: brightness(1);
-        }
         body.wk-about-dark .wk-process-card {
             background: rgba(10, 15, 34, 0.84);
             border: 1px solid rgba(99, 128, 255, 0.24);
@@ -902,9 +887,8 @@
             </div>
         </section>
 
-        <!-- SITES WE BUILT (Stage Conical Spotlight on Scroll) -->
-        <section class="wk-hwt-section wk-spot-stage" id="sitesWeBuilt">
-            <div class="wk-cone wk-cone--sites" aria-hidden="true"></div>
+        <!-- SITES WE BUILT -->
+        <section class="wk-hwt-section" id="sitesWeBuilt">
             <div class="wk-container">
                 <div class="wk-hwt-grid">
                     <div class="wk-hwt-side">
@@ -942,8 +926,7 @@
         </section>
 
         <!-- HOW WE WORK -->
-        <section class="wk-section wk-spot-stage wk-process-section" id="aboutProcess">
-            <div class="wk-cone wk-cone--process" aria-hidden="true"></div>
+        <section class="wk-section wk-process-section" id="aboutProcess">
             <div class="wk-container">
                 <div class="wk-eyebrow">Our Process</div>
                 <h2 class="wk-h2" style="margin-bottom:40px;">How our engineering &amp; creative studio ships reliable products.</h2>
