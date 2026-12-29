@@ -247,13 +247,13 @@
             color: #fff;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .wk-explore-wrap {
                 height: 360vh;
                 margin-top: -76px;
             }
             .wk-explore-hud {
-                top: 82px;
+                top: 84px;
                 width: calc(100% - 32px);
             }
             .wk-explore-hud p {
@@ -261,21 +261,21 @@
                 letter-spacing: 0.08em;
             }
             .wk-spatial-card {
-                width: min(172px, 44vw);
-                min-height: 205px;
-                padding: 14px;
-                border-radius: 20px;
-                gap: 8px;
+                width: min(300px, 82vw);
+                min-height: 230px;
+                padding: 20px;
+                border-radius: 22px;
+                gap: 10px;
             }
             .wk-spatial-num {
-                font-size: 10px;
+                font-size: 11px;
             }
             .wk-spatial-title {
-                font-size: 15.5px;
+                font-size: 19px;
                 line-height: 1.15;
             }
             .wk-spatial-cta {
-                font-size: 11.5px;
+                font-size: 13px;
             }
         }
 
@@ -708,10 +708,10 @@
 
             function tick() {
                 requestAnimationFrame(tick);
-                const isMob = window.innerWidth <= 900;
-                const spreadX = isMob ? 0.23 : 1;
-                const spreadY = isMob ? 0.88 : 1;
-                const yOffset = isMob ? 36 : 0;
+                const isMob = window.innerWidth <= 960;
+                const spreadX = isMob ? 0 : 1;
+                const spreadY = isMob ? 0 : 1;
+                const yOffset = isMob ? 24 : 0;
 
                 const inExploreView = window.scrollY < (wrap.offsetTop + wrap.offsetHeight);
 
@@ -727,8 +727,10 @@
                     hud.style.opacity = clamp(1 - p * 3.5, 0.15, 1).toFixed(3);
                 }
 
-                // Subtle 3D world tilt toward cursor
-                world.style.transform = `rotateY(${(curMX * (isMob ? 3.5 : 6.5)).toFixed(2)}deg) rotateX(${(-curMY * (isMob ? 2.8 : 4.5)).toFixed(2)}deg)`;
+                // Stable centered perspective on mobile; subtle world tilt on desktop
+                world.style.transform = isMob
+                    ? 'none'
+                    : `rotateY(${(curMX * 6.5).toFixed(2)}deg) rotateX(${(-curMY * 4.5).toFixed(2)}deg)`;
 
                 cards.forEach((card, idx) => {
                     const bx = parseFloat(card.dataset.x || '0') * spreadX;
@@ -736,12 +738,12 @@
                     const bz = parseFloat(card.dataset.z || '0');
                     const z = bz + curCamZ;
 
-                    // Pan slightly opposite cursor/swipe for parallax + local tilt
-                    const px = bx - curMX * (isMob ? 125 : 78);
-                    const py = by - curMY * (isMob ? 85 : 48);
+                    // Keep cards locked dead-center on mobile; cursor parallax on desktop
+                    const px = isMob ? 0 : (bx - curMX * 78);
+                    const py = isMob ? yOffset : (by - curMY * 48);
                     const isHover = hoveredCard === card;
-                    const tiltY = isHover ? curMX * 14 : curMX * 6;
-                    const tiltX = isHover ? -curMY * 12 : -curMY * 4;
+                    const tiltY = isMob ? 0 : (isHover ? curMX * 14 : curMX * 6);
+                    const tiltX = isMob ? 0 : (isHover ? -curMY * 12 : -curMY * 4);
 
                     let alpha = 1;
                     if (z < -260) {
