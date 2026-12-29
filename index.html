@@ -839,6 +839,63 @@
             background: var(--wk-primary);
         }
 
+        .wk-blog-img-stage {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0B1638 0%, #1C2E6E 52%, #3D1B7A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wk-featured-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.36;
+            animation: wkSlowBreath 14s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes wkSlowBreath {
+            0%   { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+        }
+        .wk-featured-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .wk-featured-glass {
+            position: relative;
+            z-index: 3;
+            width: 132px;
+            height: 92px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow:
+                0 18px 36px rgba(6, 12, 34, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: wkGlassFloat 5s ease-in-out infinite;
+        }
+        @keyframes wkGlassFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50%      { transform: translateY(-8px) rotate(1deg); }
+        }
+        .wk-featured-glass svg {
+            filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.75));
+        }
         @media (max-width: 900px) {
             .wk-story-dots {
                 display: none;
@@ -1250,7 +1307,22 @@
 
                 <div class="wk-blog-grid">
                     <article class="wk-blog-card">
-                        <img src="assets/img/blog-ai-video-cost.jpg" alt="AI Video Marketing Cost in India" class="wk-blog-img" loading="lazy">
+                        <div class="wk-blog-img-stage">
+                            <img src="assets/img/blog-ai-video-cost.jpg" alt="AI Video Marketing Cost in India" class="wk-featured-bg-img" loading="lazy">
+                            <canvas id="wkHomeBlogCanvas" class="wk-featured-canvas" aria-hidden="true"></canvas>
+                            <div class="wk-featured-glass" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 11.5L36.5 24L16 36.5V11.5Z" fill="url(#wkHomePlayGrad)" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <defs>
+                                        <linearGradient id="wkHomePlayGrad" x1="16" y1="11.5" x2="36.5" y2="36.5" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#93C5FD"/>
+                                            <stop offset="50%" stop-color="#C4B5FD"/>
+                                            <stop offset="100%" stop-color="#FFFFFF"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
                         <div class="wk-blog-body">
                             <div>
                                 <div class="wk-blog-meta">
@@ -1344,6 +1416,71 @@
             mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
         }
 
+        // Animated loop for featured Home Insights card
+        (function () {
+            let rafId = null;
+            window.initHomeFeaturedLoop = function () {
+                if (rafId) cancelAnimationFrame(rafId);
+                const canvas = document.getElementById('wkHomeBlogCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let W = 0, H = 0;
+                function resize() {
+                    const r = canvas.getBoundingClientRect();
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    W = r.width || 480;
+                    H = r.height || 240;
+                    canvas.width = Math.round(W * dpr);
+                    canvas.height = Math.round(H * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                resize();
+                window.addEventListener('resize', resize);
+                const motes = Array.from({ length: 22 }, () => ({
+                    x: Math.random(), y: Math.random(),
+                    r: 1.2 + Math.random() * 2.2,
+                    vx: 0.0005 + Math.random() * 0.0009,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.25 + Math.random() * 0.5
+                }));
+                let t = 0;
+                function frame() {
+                    rafId = requestAnimationFrame(frame);
+                    t += 0.018;
+                    ctx.clearRect(0, 0, W, H);
+                    for (let w = 0; w < 4; w++) {
+                        ctx.beginPath();
+                        const baseY = H * (0.36 + w * 0.08);
+                        const amp = 18 + w * 5;
+                        const freq = 0.012 + w * 0.0022;
+                        for (let x = 0; x <= W; x += 12) {
+                            const y = baseY + Math.sin(x * freq - t * (1.2 + w * 0.18) + w * 1.1) * amp + Math.cos(x * 0.006 + t * 0.7) * 8;
+                            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                        }
+                        const grad = ctx.createLinearGradient(0, 0, W, 0);
+                        grad.addColorStop(0, 'rgba(96, 165, 250, 0)');
+                        grad.addColorStop(0.35, w % 2 === 0 ? 'rgba(96, 165, 250, 0.38)' : 'rgba(192, 132, 252, 0.34)');
+                        grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.45)');
+                        grad.addColorStop(1, 'rgba(115, 27, 183, 0)');
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 2.0 - w * 0.25;
+                        ctx.stroke();
+                    }
+                    for (let i = 0; i < motes.length; i++) {
+                        const m = motes[i];
+                        m.x = (m.x + m.vx) % 1;
+                        const py = (m.y + Math.sin(t + m.phase) * 0.035) * H;
+                        ctx.fillStyle = `rgba(219, 234, 254, ${(m.alpha * (0.6 + 0.4 * Math.sin(t * 1.5 + m.phase))).toFixed(2)})`;
+                        ctx.beginPath();
+                        ctx.arc(m.x * W, py, m.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                frame();
+            };
+            window.initHomeFeaturedLoop();
+        })();
+
         // Load latest 2 published blogs dynamically from local CMS (/api/blogs)
         (async function () {
             try {
@@ -1352,9 +1489,25 @@
                 const posts = await res.json();
                 const grid = document.querySelector('.wk-blog-grid');
                 if (!grid || !Array.isArray(posts) || !posts.length) return;
-                grid.innerHTML = posts.slice(0, 2).map(p => `
+                grid.innerHTML = posts.slice(0, 2).map((p, idx) => `
                     <article class="wk-blog-card">
-                        <img src="${p.coverImage}" alt="${p.title}" class="wk-blog-img" loading="lazy">
+                        ${idx === 0 ? `
+                        <div class="wk-blog-img-stage">
+                            <img src="${p.coverImage}" alt="${p.title}" class="wk-featured-bg-img" loading="lazy">
+                            <canvas id="wkHomeBlogCanvas" class="wk-featured-canvas" aria-hidden="true"></canvas>
+                            <div class="wk-featured-glass" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 11.5L36.5 24L16 36.5V11.5Z" fill="url(#wkHomePlayGradDyn)" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <defs>
+                                        <linearGradient id="wkHomePlayGradDyn" x1="16" y1="11.5" x2="36.5" y2="36.5" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#93C5FD"/>
+                                            <stop offset="50%" stop-color="#C4B5FD"/>
+                                            <stop offset="100%" stop-color="#FFFFFF"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>` : `<img src="${p.coverImage}" alt="${p.title}" class="wk-blog-img" loading="lazy">`}
                         <div class="wk-blog-body">
                             <div>
                                 <div class="wk-blog-meta">
@@ -1369,6 +1522,7 @@
                         </div>
                     </article>
                 `).join('');
+                if (typeof window.initHomeFeaturedLoop === 'function') window.initHomeFeaturedLoop();
             } catch {}
         })();
 
