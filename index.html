@@ -841,40 +841,67 @@
 
         @media (max-width: 900px) {
             .wk-story-dots {
-                right: 12px;
+                display: none;
+            }
+            .wk-intro-brand-text {
+                font-size: clamp(2.15rem, 9.8vw, 3.1rem);
             }
             .wk-story-wrap {
                 height: 620vh;
             }
             .wk-scene {
-                padding: 76px 20px 28px;
+                padding: 76px 20px 20px;
             }
             .wk-scene-split,
             .wk-svc-story-grid {
                 grid-template-columns: 1fr;
                 gap: 16px;
-                align-content: end;
-                padding-bottom: 34px;
+                align-content: center;
+                padding-bottom: 24px;
             }
             .wk-scene-spacer {
                 min-height: 210px;
             }
+            .wk-svc-progress-track {
+                margin-bottom: 14px;
+            }
+            .wk-svc-spotlight-stage {
+                min-height: 185px;
+            }
+            .wk-svc-spotlight-card {
+                justify-content: flex-start;
+            }
+            .wk-svc-spotlight-title {
+                font-size: clamp(1.5rem, 6.2vw, 1.85rem);
+                line-height: 1.12;
+                gap: 8px 10px;
+                margin-bottom: 6px;
+            }
+            .wk-svc-spotlight-desc {
+                font-size: 14px;
+                line-height: 1.48;
+                margin-bottom: 14px;
+            }
             .wk-svc-visual-slot {
-                min-height: 270px;
+                order: -1;
+                min-height: auto;
+                gap: 10px;
             }
             .wk-visual-stage {
-                width: 280px;
-                height: 245px;
-                transform: scale(0.76);
+                width: min(330px, 84vw);
+                height: min(275px, 64vw);
+                transform: none;
+            }
+            .wk-visual-item[data-visual-idx="0"] img {
+                max-height: 100%;
             }
             .wk-svc-caption-card {
                 margin-top: 0;
-            }
-            .wk-svc-spotlight-stage {
-                min-height: 135px;
+                font-size: 11px;
+                padding: 8px 14px;
             }
             .wk-scroll-cue {
-                bottom: 84px;
+                bottom: 76px;
             }
         }
 
