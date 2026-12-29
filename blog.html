@@ -281,65 +281,6 @@
             background: transparent;
             overflow: hidden;
         }
-        body.wk-blog-dark .wk-spot-stage::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(3, 5, 12, 0.72);
-            pointer-events: none;
-            z-index: 1;
-        }
-        body.wk-blog-dark .wk-spot-stage > .wk-container {
-            position: relative;
-            z-index: 3;
-        }
-
-        .wk-cone {
-            position: absolute;
-            top: -10%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(860px, 92vw);
-            height: 118%;
-            clip-path: polygon(43% 0%, 57% 0%, 98% 100%, 2% 100%);
-            background:
-                radial-gradient(ellipse 52% 48% at 50% 56%, rgba(165, 190, 255, 0.34) 0%, rgba(43, 77, 255, 0.22) 38%, rgba(115, 27, 183, 0.14) 64%, rgba(4, 6, 13, 0) 86%),
-                linear-gradient(180deg, rgba(224, 232, 255, 0.42) 0%, rgba(76, 110, 255, 0.16) 45%, rgba(115, 27, 183, 0.04) 100%);
-            mix-blend-mode: screen;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            filter: blur(2px);
-        }
-        .wk-cone--blog-dir {
-            width: min(1060px, 96vw);
-            height: 760px;
-            top: -40px;
-        }
-
-        @keyframes wkConeFlicker {
-            0%   { opacity: 0; }
-            12%  { opacity: 0.04; }
-            20%  { opacity: 0.88; }
-            28%  { opacity: 0.15; }
-            40%  { opacity: 0.96; }
-            52%  { opacity: 0.36; }
-            66%  { opacity: 1; }
-            100% { opacity: 1; }
-        }
-        .wk-spot-stage.is-lit .wk-cone {
-            animation: wkConeFlicker 1.15s ease-out forwards;
-        }
-
-        body.wk-blog-dark .wk-spot-stage .wk-container {
-            opacity: 0.16;
-            filter: brightness(0.45);
-            transition: opacity 0.9s ease, filter 0.9s ease;
-        }
-        body.wk-blog-dark .wk-spot-stage.is-lit .wk-container {
-            opacity: 1;
-            filter: brightness(1);
-        }
 
         body.wk-blog-dark .wk-page-title,
         body.wk-blog-dark .wk-blog-featured-body h2,
@@ -428,9 +369,8 @@
     </header>
 
     <main>
-        <!-- PAGE HERO (Flickering Conical Spotlight on Dark HD Brick Wall) -->
-        <section class="wk-page-hero wk-blog-hero wk-spot-stage" id="blogListHero">
-            <div class="wk-cone" aria-hidden="true"></div>
+        <!-- PAGE HERO -->
+        <section class="wk-page-hero wk-blog-hero" id="blogListHero">
             <div class="wk-container">
                 <div class="wk-blog-hero-grid">
                     <div class="wk-blog-hero-copy">
@@ -448,9 +388,8 @@
             </div>
         </section>
 
-        <!-- BLOG DIRECTORY + ARTICLE READER (Conical Spotlight on Scroll) -->
-        <section class="wk-section wk-spot-stage" id="blogDirStage">
-            <div class="wk-cone wk-cone--blog-dir" aria-hidden="true"></div>
+        <!-- BLOG DIRECTORY + ARTICLE READER -->
+        <section class="wk-section" id="blogDirStage">
             <div class="wk-container">
                 <!-- Directory View -->
                 <div id="blogDirectoryView">
@@ -1106,24 +1045,6 @@
                 }
             }
             requestAnimationFrame(render);
-        })();
-
-        // Conical Flickering Spotlight Triggers (Blog Hero + Directory Stage)
-        (function () {
-            const hero = document.getElementById('blogListHero');
-            if (hero) setTimeout(() => hero.classList.add('is-lit'), 140);
-            const dir = document.getElementById('blogDirStage');
-            if (dir) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-lit');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.08 });
-                observer.observe(dir);
-            }
         })();
     </script>
 </body>
