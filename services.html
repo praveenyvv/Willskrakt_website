@@ -247,7 +247,7 @@
 
         @media (max-width: 900px) {
             .wk-explore-wrap {
-                height: 320vh;
+                height: 360vh;
                 margin-top: -76px;
             }
             .wk-explore-hud {
@@ -714,8 +714,8 @@
 
                 const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
                 const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
-                const targetCamZ = p * 1380;
-                curCamZ += (targetCamZ - curCamZ) * 0.12;
+                const targetCamZ = p * 1720;
+                curCamZ += (targetCamZ - curCamZ) * 0.14;
 
                 if (hud) {
                     hud.style.opacity = clamp(1 - p * 3.5, 0.15, 1).toFixed(3);
