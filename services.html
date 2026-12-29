@@ -247,35 +247,21 @@
 
         @media (max-width: 900px) {
             .wk-explore-wrap {
-                height: auto;
-                margin-top: 0;
-                padding: 96px 20px 64px;
-            }
-            .wk-explore-sticky {
-                position: relative;
-                height: auto;
-                perspective: none;
-                display: block;
+                height: 320vh;
+                margin-top: -76px;
             }
             .wk-explore-hud {
-                position: relative;
-                top: auto;
-                left: auto;
-                transform: none;
-                margin: 0 auto 24px;
+                top: 84px;
+                width: calc(100% - 32px);
             }
-            .wk-spatial-world {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 16px;
-                transform: none !important;
+            .wk-explore-hud p {
+                font-size: 11px;
+                letter-spacing: 0.09em;
             }
             .wk-spatial-card {
-                position: relative;
-                width: 100%;
-                transform: none !important;
-                opacity: 1 !important;
-                filter: none !important;
+                width: min(280px, 76vw);
+                min-height: 205px;
+                padding: 18px;
             }
         }
 
@@ -689,7 +675,9 @@
 
             function tick() {
                 requestAnimationFrame(tick);
-                if (window.innerWidth <= 900) return;
+                const isMob = window.innerWidth <= 900;
+                const spreadX = isMob ? 0 : 1;
+                const spreadY = isMob ? 0.16 : 1;
 
                 const inExploreView = window.scrollY < (wrap.offsetTop + wrap.offsetHeight);
 
@@ -706,17 +694,17 @@
                 }
 
                 // Subtle 3D world tilt toward cursor
-                world.style.transform = `rotateY(${(curMX * 6.5).toFixed(2)}deg) rotateX(${(-curMY * 4.5).toFixed(2)}deg)`;
+                world.style.transform = `rotateY(${(curMX * (isMob ? 2.5 : 6.5)).toFixed(2)}deg) rotateX(${(-curMY * (isMob ? 2 : 4.5)).toFixed(2)}deg)`;
 
                 cards.forEach((card, idx) => {
-                    const bx = parseFloat(card.dataset.x || '0');
-                    const by = parseFloat(card.dataset.y || '0');
+                    const bx = parseFloat(card.dataset.x || '0') * spreadX;
+                    const by = parseFloat(card.dataset.y || '0') * spreadY;
                     const bz = parseFloat(card.dataset.z || '0');
                     const z = bz + curCamZ;
 
                     // Pan slightly opposite cursor for parallax + local cursor tilt
-                    const px = bx - curMX * 78;
-                    const py = by - curMY * 48;
+                    const px = bx - curMX * (isMob ? 18 : 78);
+                    const py = by - curMY * (isMob ? 16 : 48);
                     const isHover = hoveredCard === card;
                     const tiltY = isHover ? curMX * 14 : curMX * 6;
                     const tiltX = isHover ? -curMY * 12 : -curMY * 4;

@@ -843,6 +843,10 @@
             .wk-story-dots {
                 display: none;
             }
+            .wk-scene-intro {
+                padding-top: 84px;
+                padding-bottom: 245px;
+            }
             .wk-intro-brand-text {
                 font-size: clamp(2.15rem, 9.8vw, 3.1rem);
             }
@@ -1737,7 +1741,7 @@
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 W = section.clientWidth;
                 H = section.clientHeight;
-                waterY = H - 104;
+                waterY = W <= 900 ? Math.round(H * 0.67) : H - 104;
                 canvas.width = W * dpr;
                 canvas.height = H * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

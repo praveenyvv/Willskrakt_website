@@ -442,8 +442,11 @@
         }
         @media (max-width: 960px) {
             .wk-fo-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
+            }
+            .wk-fo-card {
+                min-width: 0;
             }
             .wk-fo-center {
                 grid-column: 1 / -1;
@@ -702,12 +705,12 @@
             overflow: hidden;
         }
 
-        /* Dark ambient shadow veil over the brick wall so only conical beams expose it */
+        /* Soft ambient shadow veil so the logo-blue/purple beams illuminate the brick wall without feeling too dark */
         body.wk-about-dark .wk-spot-stage::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: rgba(3, 5, 12, 0.72);
+            background: rgba(6, 12, 34, 0.42);
             pointer-events: none;
             z-index: 1;
         }
@@ -717,7 +720,7 @@
             z-index: 3;
         }
 
-        /* Conical volumetric spotlight beam */
+        /* Conical volumetric spotlight beam in Willskrakt logo blue & purple */
         .wk-cone {
             position: absolute;
             top: -10%;
@@ -727,13 +730,13 @@
             height: 118%;
             clip-path: polygon(45% 0%, 55% 0%, 96% 100%, 4% 100%);
             background:
-                radial-gradient(ellipse 52% 48% at 50% 56%, rgba(165, 190, 255, 0.34) 0%, rgba(43, 77, 255, 0.22) 38%, rgba(115, 27, 183, 0.14) 64%, rgba(4, 6, 13, 0) 86%),
-                linear-gradient(180deg, rgba(224, 232, 255, 0.42) 0%, rgba(76, 110, 255, 0.16) 45%, rgba(115, 27, 183, 0.04) 100%);
+                radial-gradient(ellipse 56% 52% at 50% 56%, rgba(43, 77, 255, 0.42) 0%, rgba(115, 27, 183, 0.28) 44%, rgba(43, 77, 255, 0.12) 70%, rgba(4, 6, 13, 0) 88%),
+                linear-gradient(180deg, rgba(84, 118, 255, 0.34) 0%, rgba(115, 27, 183, 0.18) 52%, rgba(43, 77, 255, 0.04) 100%);
             mix-blend-mode: screen;
             pointer-events: none;
             z-index: 2;
             opacity: 0;
-            filter: blur(2px);
+            filter: blur(4px);
         }
 
         .wk-cone--hero {
@@ -750,6 +753,12 @@
             left: 75%;
             width: min(460px, 48vw);
             clip-path: polygon(43% 0%, 57% 0%, 96% 100%, 4% 100%);
+        }
+        @media (max-width: 960px) {
+            .wk-cone--founder-left,
+            .wk-cone--founder-right {
+                display: none;
+            }
         }
 
         .wk-cone--sites {
