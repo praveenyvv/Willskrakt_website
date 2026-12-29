@@ -1891,39 +1891,94 @@
                     ctx.beginPath(); ctx.arc(-80 + prog, 79 + ty, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
                 } else if (svcIdx === 1) {
-                    // 02: Web Development — Floating Browser + Live Typing Code + Metric Card
+                    // 02: Web Development — Sleek 3D Laptop with Live Scrolling Website Page + 99 Speed Badge
                     const fy = Math.sin(t * 1.3) * 6;
                     ctx.save();
-                    ctx.translate(-8, fy);
-                    drawGlassBox(-112, -84, 212, 152, 18, '#FFFFFF', 'rgba(43,77,255,0.16)');
-                    ctx.fillStyle = '#F1F5FF';
-                    ctx.beginPath(); ctx.roundRect(-112, -84, 212, 26, [18, 18, 0, 0]); ctx.fill();
-                    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, idx) => {
-                        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(-94 + idx * 13, -71, 4, 0, Math.PI * 2); ctx.fill();
-                    });
-                    // Dark Code Pane inside Browser
-                    ctx.fillStyle = '#0F172A';
-                    ctx.beginPath(); ctx.roundRect(-100, -48, 188, 104, 12); ctx.fill();
-                    const codeLens = [74, 118, 92, 134, 62];
-                    const codeCols = ['#60A5FA', '#C084FC', '#34D399', '#93C5FD', '#F472B6'];
-                    codeLens.forEach((len, idx) => {
-                        const animW = len * (0.65 + 0.35 * Math.sin(t * 2.2 - idx * 0.7) * 0.5 + 0.18);
-                        ctx.fillStyle = codeCols[idx];
-                        ctx.beginPath();
-                        ctx.roundRect(-84, -32 + idx * 18, Math.max(24, animW), 7, 3.5);
-                        ctx.fill();
-                    });
+                    ctx.translate(-4, fy);
+                    ctx.rotate(-0.04 + Math.sin(t * 0.8) * 0.02);
+
+                    // Laptop Lid / Screen Frame
+                    drawGlassBox(-110, -86, 220, 142, 14, '#0F172A', 'rgba(255,255,255,0.22)');
+                    // Screen Area
+                    ctx.fillStyle = '#F8FAFF';
+                    ctx.beginPath(); ctx.roundRect(-102, -78, 204, 126, 9); ctx.fill();
+                    // Tiny webcam dot
+                    ctx.fillStyle = '#334155';
+                    ctx.beginPath(); ctx.arc(0, -82, 2.2, 0, Math.PI * 2); ctx.fill();
+
+                    // Clip screen and render smoothly scrolling modern website
+                    ctx.save();
+                    ctx.beginPath(); ctx.roundRect(-102, -78, 204, 126, 9); ctx.clip();
+
+                    // Fixed miniature navbar inside website
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(-102, -78, 204, 18);
+                    ctx.fillStyle = '#2B4DFF';
+                    ctx.beginPath(); ctx.roundRect(-92, -73, 28, 8, 4); ctx.fill();
+                    ctx.fillStyle = '#94A3B8';
+                    for (let n = 0; n < 3; n++) {
+                        ctx.beginPath(); ctx.roundRect(14 + n * 24, -71, 16, 4, 2); ctx.fill();
+                    }
+
+                    // Scrolling webpage body (seamless 128px repeat)
+                    const scrollOff = (t * 24) % 128;
+                    for (let rep = 0; rep < 2; rep++) {
+                        const baseY = -56 + rep * 128 - scrollOff;
+                        // Hero banner block
+                        const hg = ctx.createLinearGradient(-92, baseY, 92, baseY + 46);
+                        hg.addColorStop(0, '#2B4DFF'); hg.addColorStop(1, '#731BB7');
+                        ctx.fillStyle = hg;
+                        ctx.beginPath(); ctx.roundRect(-92, baseY, 184, 48, 8); ctx.fill();
+                        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                        ctx.beginPath(); ctx.roundRect(-80, baseY + 12, 92, 7, 3.5); ctx.fill();
+                        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                        ctx.beginPath(); ctx.roundRect(-80, baseY + 24, 124, 5, 2.5); ctx.fill();
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.beginPath(); ctx.roundRect(-80, baseY + 34, 42, 8, 4); ctx.fill();
+
+                        // 3 feature cards row
+                        for (let c = 0; c < 3; c++) {
+                            const cxCard = -92 + c * 63;
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.strokeStyle = 'rgba(43,77,255,0.14)';
+                            ctx.lineWidth = 1;
+                            ctx.beginPath(); ctx.roundRect(cxCard, baseY + 56, 58, 38, 7); ctx.fill(); ctx.stroke();
+                            ctx.fillStyle = c === 1 ? '#731BB7' : '#2B4DFF';
+                            ctx.beginPath(); ctx.roundRect(cxCard + 8, baseY + 64, 14, 10, 3); ctx.fill();
+                            ctx.fillStyle = '#1E293B';
+                            ctx.beginPath(); ctx.roundRect(cxCard + 8, baseY + 79, 38, 4, 2); ctx.fill();
+                            ctx.fillStyle = '#94A3B8';
+                            ctx.beginPath(); ctx.roundRect(cxCard + 8, baseY + 86, 28, 3.5, 1.7); ctx.fill();
+                        }
+
+                        // Lower analytics strip
+                        ctx.fillStyle = '#EFF3FA';
+                        ctx.beginPath(); ctx.roundRect(-92, baseY + 100, 184, 22, 6); ctx.fill();
+                        ctx.fillStyle = '#2B4DFF';
+                        ctx.beginPath(); ctx.roundRect(-82, baseY + 108, 72, 6, 3); ctx.fill();
+                    }
                     ctx.restore();
 
-                    // Floating 99 Speed Card breaking out bottom-right
+                    // Laptop Aluminum Base Deck
+                    const baseGrad = ctx.createLinearGradient(-132, 56, 132, 70);
+                    baseGrad.addColorStop(0, '#CBD5E1');
+                    baseGrad.addColorStop(0.5, '#F8FAFC');
+                    baseGrad.addColorStop(1, '#94A3B8');
+                    drawGlassBox(-130, 56, 260, 12, [2, 2, 10, 10], baseGrad);
+                    // Trackpad notch
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.beginPath(); ctx.roundRect(-22, 56, 44, 4, [0, 0, 4, 4]); ctx.fill();
+                    ctx.restore();
+
+                    // Floating 99 Lighthouse Speed Card breaking out bottom-right
                     const cy2 = Math.cos(t * 1.5) * 6;
-                    drawGlassBox(38, 22 + cy2, 96, 62, 16, 'rgba(255,255,255,0.96)', 'rgba(16,185,129,0.35)');
+                    drawGlassBox(40, 26 + cy2, 92, 56, 15, 'rgba(255,255,255,0.96)', 'rgba(16,185,129,0.35)');
                     ctx.fillStyle = '#10B981';
-                    ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText('99', 54, 53 + cy2);
+                    ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('99', 54, 54 + cy2);
                     ctx.fillStyle = '#475569';
-                    ctx.font = '700 9px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText('LIGHTHOUSE', 54, 70 + cy2);
+                    ctx.font = '700 8.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('LIGHTHOUSE', 54, 69 + cy2);
 
                 } else if (svcIdx === 2) {
                     // 03: Mobile App Development — Tilted 3D Smartphone + Scrolling Feed + Floating Notification
