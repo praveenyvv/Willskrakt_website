@@ -441,19 +441,107 @@
             z-index: 4;
         }
         @media (max-width: 960px) {
-            .wk-fo-grid, .wk-hwt-grid {
-                grid-template-columns: 1fr;
+            .wk-fo-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .wk-fo-center {
+                grid-column: 1 / -1;
+                order: -1;
+                padding: 0 0 12px;
+            }
+            .wk-fo-card {
+                aspect-ratio: 3 / 4.2;
+                border-radius: 16px;
             }
             .wk-fo-card--right {
                 margin-top: 0;
             }
+            .wk-fo-avatar {
+                width: 54px;
+                height: 54px;
+                border-radius: 16px;
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+            .wk-fo-ph-tag {
+                font-size: 9.5px;
+                padding: 3px 8px;
+                margin-bottom: 42px;
+                text-align: center;
+            }
+            .wk-fo-caption {
+                left: 8px;
+                right: 8px;
+                bottom: 8px;
+                padding: 10px 10px;
+                border-radius: 10px;
+            }
+            .wk-fo-name {
+                font-size: 14px;
+            }
+            .wk-fo-role {
+                font-size: 9.5px;
+                letter-spacing: 0.04em;
+            }
+            .wk-hwt-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .wk-hwt-side {
+                display: contents;
+            }
+            .wk-hwt-heading {
+                order: 1;
+                margin-bottom: 6px;
+            }
             .wk-hwt-stage {
-                padding-right: 16px;
-                padding-bottom: 24px;
+                order: 2;
+                padding-right: 12px;
+                padding-bottom: 18px;
+                margin-bottom: 8px;
+            }
+            .wk-hwt-viewport {
+                height: 205px;
+            }
+            .wk-hwt-tab {
+                font-size: 11px;
+                padding: 7px 11px;
+            }
+            #wkHwtDesktop .wk-hwt-scroll-track {
+                zoom: 0.56;
+            }
+            #wkHwtMobile .wk-hwt-scroll-track {
+                zoom: 0.58;
             }
             .wk-hwt-phone {
-                width: 124px;
-                height: 245px;
+                width: 92px;
+                height: 182px;
+                border-radius: 18px;
+                padding: 5px;
+            }
+            .wk-hwt-phone-screen {
+                border-radius: 13px;
+            }
+            .wk-hwt-phone-notch {
+                width: 28px;
+                height: 6px;
+                top: 4px;
+            }
+            .wk-hwt-client {
+                order: 3;
+                margin-bottom: 0;
+            }
+            .wk-hwt-meta {
+                order: 4;
+                margin-bottom: 4px;
+            }
+            .wk-hwt-url {
+                order: 5;
+                margin-bottom: 12px;
+            }
+            .wk-hwt-cta-wrap {
+                order: 6;
             }
             .wk-about-grid, .wk-process-grid {
                 grid-template-columns: 1fr;
@@ -573,6 +661,19 @@
         }
         body.wk-about-dark .wk-mobile-toggle {
             color: #FFFFFF;
+        }
+        body.wk-about-dark .wk-mobile-drawer {
+            background: rgba(7, 10, 22, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(99, 128, 255, 0.22);
+        }
+        body.wk-about-dark .wk-mobile-drawer a {
+            color: #F1F5FF;
+            border-bottom-color: rgba(99, 128, 255, 0.16);
+        }
+        body.wk-about-dark .wk-mobile-drawer a:last-child {
+            border-bottom: none;
         }
         body.wk-about-dark .wk-dropdown {
             background: rgba(10, 15, 32, 0.96);
@@ -896,7 +997,7 @@
                         <div class="wk-hwt-client" id="wkHwtName">Stripe</div>
                         <div class="wk-hwt-meta" id="wkHwtMeta">Global Fintech &amp; Payments Platform</div>
                         <a href="https://stripe.com" target="_blank" rel="noopener" class="wk-hwt-url" id="wkHwtUrl">stripe.com</a>
-                        <div>
+                        <div class="wk-hwt-cta-wrap">
                             <a href="services" class="wk-hwt-cta">
                                 <span>See all our work</span>
                                 <span class="wk-hwt-cta-icon">&#8594;</span>
