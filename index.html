@@ -491,6 +491,69 @@
             max-height: 90%;
         }
 
+        /* Sleek 3D Glass Looping Video Stages for All 6 Services */
+        .wk-anim-stage {
+            width: 100%;
+            height: 100%;
+            border-radius: 26px;
+            background: linear-gradient(145deg, #0D1633 0%, #1B2959 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 26px 56px rgba(16, 42, 86, 0.18),
+                0 0 0 1px rgba(43, 77, 255, 0.14);
+            position: relative;
+            overflow: hidden;
+            animation: wkLoopFloat 5s ease-in-out infinite;
+        }
+        .wk-anim-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(1.16) contrast(1.05) saturate(1.1);
+            transform: scale(1.02);
+        }
+        .wk-anim-stage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(10, 18, 44, 0) 62%, rgba(10, 18, 44, 0.42) 100%);
+        }
+        .wk-stage-pill {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(15, 23, 48, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .wk-stage-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ADE80;
+            box-shadow: 0 0 8px #4ADE80;
+        }
+        @keyframes wkLoopFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
         .wk-scene2-orb {
             width: min(360px, 80vw);
             aspect-ratio: 1;
@@ -1240,23 +1303,76 @@
 
                         <div class="wk-svc-visual-slot">
                             <div class="wk-visual-stage" id="wkVisualStage">
+                                <!-- 01: AI Video Marketing Loop -->
                                 <div class="wk-visual-item is-visible" data-visual-idx="0">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/ai-presenter.jpg" src="assets/img/ai-presenter.jpg" alt="AI Virtual Presenter"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/ai-presenter.jpg">
+                                                <source src="assets/video/ai-video-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>AI Video Studio</div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- 02: Web Development Loop -->
                                 <div class="wk-visual-item" data-visual-idx="1">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-web.jpg" src="assets/img/svc-web.jpg" alt="Web Development Showcase"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/svc-web.jpg">
+                                                <source src="assets/video/web-development-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>Web Engineering</div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- 03: Mobile App Development Loop -->
                                 <div class="wk-visual-item" data-visual-idx="2">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-mobile.jpg" src="assets/img/svc-mobile.jpg" alt="Mobile App Development"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/svc-mobile.jpg">
+                                                <source src="assets/video/mobile-app-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>iOS &amp; Android</div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- 04: UI/UX Designing Loop -->
                                 <div class="wk-visual-item" data-visual-idx="3">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-uiux.jpg" src="assets/img/svc-uiux.jpg" alt="UI/UX Design System"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/svc-uiux.jpg">
+                                                <source src="assets/video/ui-ux-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>Design Systems</div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- 05: E-Commerce Development Loop -->
                                 <div class="wk-visual-item" data-visual-idx="4">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-ecom.jpg" src="assets/img/svc-ecom.jpg" alt="E-Commerce Storefront"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/svc-ecom.jpg">
+                                                <source src="assets/video/ecommerce-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>E-Commerce</div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- 06: Lead Generation & Growth Loop -->
                                 <div class="wk-visual-item" data-visual-idx="5">
-                                    <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-growth.jpg" src="assets/img/svc-growth.jpg" alt="Lead Generation and Growth"></div>
+                                    <div class="wk-visual-tilt">
+                                        <div class="wk-anim-stage">
+                                            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/svc-growth.jpg">
+                                                <source src="assets/video/lead-generation-showcase.mp4" type="video/mp4">
+                                            </video>
+                                            <div class="wk-stage-pill"><span class="wk-stage-dot"></span>Growth Engine</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Virtual Presenter</div>
