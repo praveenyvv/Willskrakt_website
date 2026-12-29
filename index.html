@@ -459,10 +459,9 @@
             align-items: center;
             justify-content: center;
             opacity: 0;
-            transform: scale(0.95) translateY(10px);
-            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(0.92) translateY(16px);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
-            --svc-spray: 0;
         }
 
         .wk-visual-item.is-visible {
@@ -478,39 +477,6 @@
             justify-content: center;
             will-change: transform;
             transform-style: preserve-3d;
-            clip-path: inset(-6% calc((1 - var(--svc-spray, 0)) * 108%) -6% -6%);
-        }
-
-        .wk-visual-item.is-sprayed .wk-visual-tilt {
-            clip-path: none;
-        }
-
-        .wk-svc-spray-canvas {
-            position: absolute;
-            inset: -24px;
-            width: calc(100% + 48px);
-            height: calc(100% + 48px);
-            pointer-events: none;
-            z-index: 6;
-        }
-
-        .wk-svc-spray-can {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 54px;
-            height: 82px;
-            pointer-events: none;
-            z-index: 7;
-            opacity: 0;
-            transform: translate3d(0, 0, 0) rotate(-18deg) scale(0.9);
-            transition: opacity 0.28s ease;
-            filter: drop-shadow(0 12px 18px rgba(16, 42, 86, 0.26));
-            will-change: transform, opacity;
-        }
-
-        .wk-svc-spray-can.is-spraying {
-            opacity: 1;
         }
 
         .wk-visual-item img {
@@ -1196,39 +1162,6 @@
                                 <div class="wk-visual-item" data-visual-idx="5">
                                     <div class="wk-visual-tilt"><img data-cutout-src="assets/img/svc-growth.jpg" src="assets/img/svc-growth.jpg" alt="Lead Generation and Growth"></div>
                                 </div>
-                                <canvas id="wkSvcSprayCanvas" class="wk-svc-spray-canvas" aria-hidden="true"></canvas>
-                                <div class="wk-svc-spray-can" id="wkSvcSprayCan" aria-hidden="true">
-                                    <svg viewBox="0 0 64 96" width="54" height="82" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M18 14 L2 4 L2 24 Z" fill="url(#wkSvcMistCone)" opacity="0.72"/>
-                                        <rect x="26" y="7" width="12" height="9" rx="2.5" fill="#F8FAFF" stroke="#102A56" stroke-width="1.2"/>
-                                        <circle cx="28" cy="11.5" r="1.8" fill="#2B4DFF"/>
-                                        <path d="M18 28 C18 19 24 15 32 15 C40 15 46 19 46 28 Z" fill="url(#wkSvcCanChrome)" stroke="#94A3B8" stroke-width="0.9"/>
-                                        <rect x="17" y="27" width="30" height="4" rx="1.5" fill="#CBD5E1"/>
-                                        <rect x="16" y="30" width="32" height="54" rx="5" fill="url(#wkSvcCanBody)"/>
-                                        <rect x="21" y="32" width="5.5" height="50" rx="2.5" fill="#FFFFFF" opacity="0.34"/>
-                                        <rect x="41" y="32" width="4" height="50" rx="2" fill="#091530" opacity="0.28"/>
-                                        <rect x="16" y="47" width="32" height="16" fill="#FFFFFF" opacity="0.16"/>
-                                        <path d="M23 53 L27 59 L32 51 L37 59 L41 53" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-                                        <rect x="17" y="82" width="30" height="4" rx="2" fill="#94A3B8"/>
-                                        <defs>
-                                            <linearGradient id="wkSvcCanBody" x1="16" y1="30" x2="48" y2="84" gradientUnits="userSpaceOnUse">
-                                                <stop offset="0%" stop-color="#102A56"/>
-                                                <stop offset="50%" stop-color="#2B4DFF"/>
-                                                <stop offset="100%" stop-color="#731BB7"/>
-                                            </linearGradient>
-                                            <linearGradient id="wkSvcCanChrome" x1="18" y1="21" x2="46" y2="21" gradientUnits="userSpaceOnUse">
-                                                <stop offset="0%" stop-color="#CBD5E1"/>
-                                                <stop offset="35%" stop-color="#FFFFFF"/>
-                                                <stop offset="75%" stop-color="#94A3B8"/>
-                                                <stop offset="100%" stop-color="#64748B"/>
-                                            </linearGradient>
-                                            <linearGradient id="wkSvcMistCone" x1="18" y1="14" x2="2" y2="14" gradientUnits="userSpaceOnUse">
-                                                <stop offset="0%" stop-color="#2B4DFF" stop-opacity="0.85"/>
-                                                <stop offset="100%" stop-color="#731BB7" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
-                                </div>
                             </div>
                             <div class="wk-svc-caption-card" id="wkSvcShapeLabel">01 &bull; AI Virtual Presenter</div>
                         </div>
@@ -1599,115 +1532,8 @@
                 }
             }
 
-            // 3D Graffiti Spray-Paint Engine for the 6 Service Visuals
-            const visualStage = document.getElementById('wkVisualStage');
-            const svcSprayCanvas = document.getElementById('wkSvcSprayCanvas');
-            const svcSprayCan = document.getElementById('wkSvcSprayCan');
-            const svcCtx = svcSprayCanvas ? svcSprayCanvas.getContext('2d') : null;
-            let svcMist = [];
-            let svcSprayAnim = null;
-
-            function syncSvcSprayCanvas() {
-                if (!visualStage || !svcSprayCanvas || !svcCtx) return;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const w = (visualStage.offsetWidth || 510) + 48;
-                const h = (visualStage.offsetHeight || 450) + 48;
-                svcSprayCanvas.width = Math.round(w * dpr);
-                svcSprayCanvas.height = Math.round(h * dpr);
-                svcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-            syncSvcSprayCanvas();
-            window.addEventListener('resize', syncSvcSprayCanvas);
-
-            function triggerSvcSpray(targetIdx) {
-                const targetItem = visualItems[targetIdx];
-                if (!targetItem || !visualStage) return;
-                visualItems.forEach((item, idx) => {
-                    if (idx !== targetIdx) {
-                        item.classList.remove('is-sprayed');
-                        item.style.setProperty('--svc-spray', '0');
-                    }
-                });
-                targetItem.classList.remove('is-sprayed');
-                targetItem.style.setProperty('--svc-spray', '0');
-                svcMist = [];
-                if (svcSprayCan) svcSprayCan.classList.add('is-spraying');
-                svcSprayAnim = {
-                    idx: targetIdx,
-                    start: performance.now(),
-                    duration: 950
-                };
-            }
-
-            function stepSvcSpray(now) {
-                if (!svcCtx || !svcSprayCanvas || !visualStage) return;
-                const w = (visualStage.offsetWidth || 510) + 48;
-                const h = (visualStage.offsetHeight || 450) + 48;
-                svcCtx.clearRect(0, 0, w, h);
-
-                if (svcSprayAnim) {
-                    const t = Math.min(1, (now - svcSprayAnim.start) / svcSprayAnim.duration);
-                    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-                    const item = visualItems[svcSprayAnim.idx];
-                    if (item) {
-                        item.style.setProperty('--svc-spray', eased.toFixed(4));
-                    }
-
-                    const sw = visualStage.offsetWidth || 510;
-                    const sh = visualStage.offsetHeight || 450;
-                    const nozzleX = sw * (0.06 + eased * 0.88);
-                    const nozzleY = sh * (0.48 + Math.sin(eased * Math.PI * 3.5) * 0.22);
-
-                    if (svcSprayCan) {
-                        const tilt = -18 + Math.sin(eased * Math.PI * 3.5) * 8;
-                        svcSprayCan.style.transform = `translate3d(${(nozzleX - 4).toFixed(1)}px, ${(nozzleY - 10).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
-                    }
-
-                    // Emit atomized blue/purple/white paint mist
-                    for (let i = 0; i < 6; i++) {
-                        const ang = (Math.random() - 0.5) * 1.6;
-                        const spd = 1.2 + Math.random() * 4.2;
-                        const palette = ['rgba(43, 77, 255,', 'rgba(115, 27, 183,', 'rgba(16, 42, 86,', 'rgba(255, 255, 255,'];
-                        svcMist.push({
-                            x: nozzleX + 24 + (Math.random() - 0.5) * 14,
-                            y: nozzleY + 24 + (Math.random() - 0.5) * 28,
-                            vx: Math.cos(ang) * spd - 0.8,
-                            vy: Math.sin(ang) * spd,
-                            r: 3 + Math.random() * 10,
-                            alpha: 0.24 + Math.random() * 0.22,
-                            col: palette[i % palette.length]
-                        });
-                    }
-
-                    if (t >= 1) {
-                        if (item) {
-                            item.style.setProperty('--svc-spray', '1');
-                            item.classList.add('is-sprayed');
-                        }
-                        if (svcSprayCan) svcSprayCan.classList.remove('is-spraying');
-                        svcSprayAnim = null;
-                    }
-                }
-
-                for (let i = svcMist.length - 1; i >= 0; i--) {
-                    const m = svcMist[i];
-                    m.x += m.vx;
-                    m.y += m.vy;
-                    m.r += 0.45;
-                    m.alpha *= 0.89;
-                    if (m.alpha < 0.015) {
-                        svcMist.splice(i, 1);
-                        continue;
-                    }
-                    svcCtx.fillStyle = `${m.col}${m.alpha.toFixed(3)})`;
-                    svcCtx.beginPath();
-                    svcCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-                    svcCtx.fill();
-                }
-            }
-
             let lastActiveSvc = -1;
-            function animate(now) {
+            function animate() {
                 requestAnimationFrame(animate);
                 mouseX += (targetMX - mouseX) * 0.1;
                 mouseY += (targetMY - mouseY) * 0.1;
@@ -1739,14 +1565,10 @@
                     if (svcCounter) svcCounter.textContent = `0${activeSvc + 1} / 06`;
                     if (svcProgressFill) svcProgressFill.style.width = `${((activeSvc + 1) / 6) * 100}%`;
                     if (svcLabel) svcLabel.textContent = SVC_LABELS[activeSvc] || SVC_LABELS[0];
-                    if (s3Alpha > 0.05) triggerSvcSpray(activeSvc);
-                } else if (s3Alpha > 0.18 && visualItems[activeSvc] && !visualItems[activeSvc].classList.contains('is-sprayed') && !svcSprayAnim) {
-                    triggerSvcSpray(activeSvc);
                 }
 
                 if (s3Alpha > 0.05) {
                     drawIsoBlocks(s3Alpha);
-                    stepSvcSpray(now || performance.now());
                     const activeItem = visualItems[activeSvc];
                     const tiltEl = activeItem ? activeItem.querySelector('.wk-visual-tilt') : null;
                     if (tiltEl) {
