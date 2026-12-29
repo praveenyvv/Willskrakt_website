@@ -1779,7 +1779,7 @@
             animate();
         })();
 
-        // 6-Mode Generative 3D Canvas Motion Engine for Services Spotlight
+        // 6-Mode Service-Specific 3D Canvas Motion Graphics (Services Spotlight)
         (function () {
             const canvas = document.getElementById('wkSvcMotionCanvas');
             if (!canvas) return;
@@ -1798,12 +1798,24 @@
             resize();
             window.addEventListener('resize', resize);
 
-            const pts = Array.from({ length: 64 }, (_, i) => ({
-                a: (i / 64) * Math.PI * 2,
-                r: 0.25 + (i % 7) * 0.11,
-                sp: 0.5 + (i % 5) * 0.22,
-                ph: i * 0.618 * Math.PI * 2
-            }));
+            function drawGlassBox(x, y, w, h, r, fill, stroke) {
+                ctx.save();
+                ctx.shadowColor = 'rgba(16, 42, 86, 0.14)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 10;
+                ctx.fillStyle = fill || 'rgba(255, 255, 255, 0.94)';
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, r);
+                ctx.fill();
+                ctx.restore();
+                if (stroke) {
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, w, h, r);
+                    ctx.stroke();
+                }
+            }
 
             window.drawSvcMotion = function (svcIdx, mx, my) {
                 if (!W || !H) resize();
@@ -1811,145 +1823,253 @@
                 ctx.clearRect(0, 0, W, H);
                 const cx = W * 0.5 + mx * 10;
                 const cy = H * 0.5 + my * 8;
-                const R = Math.min(W, H) * 0.36;
+                const S = Math.min(W, H) / 260;
 
-                const halo = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.45);
-                halo.addColorStop(0, 'rgba(43, 77, 255, 0.22)');
-                halo.addColorStop(0.55, 'rgba(115, 27, 183, 0.14)');
+                const halo = ctx.createRadialGradient(cx, cy, 10 * S, cx, cy, 130 * S);
+                halo.addColorStop(0, 'rgba(43, 77, 255, 0.18)');
+                halo.addColorStop(0.55, 'rgba(115, 27, 183, 0.10)');
                 halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
                 ctx.fillStyle = halo;
                 ctx.beginPath();
-                ctx.arc(cx, cy, R * 1.45, 0, Math.PI * 2);
+                ctx.arc(cx, cy, 130 * S, 0, Math.PI * 2);
                 ctx.fill();
 
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(S, S);
+
                 if (svcIdx === 0) {
-                    for (let i = 0; i < 36; i++) {
-                        const ang = (i / 36) * Math.PI * 2 + t * 0.4;
-                        const wave = 0.22 + 0.32 * Math.abs(Math.sin(t * 2.8 + i * 0.45));
-                        const x1 = cx + Math.cos(ang) * R * 0.58;
-                        const y1 = cy + Math.sin(ang) * R * 0.58;
-                        const x2 = cx + Math.cos(ang) * R * (0.68 + wave);
-                        const y2 = cy + Math.sin(ang) * R * (0.68 + wave);
-                        const g = ctx.createLinearGradient(x1, y1, x2, y2);
-                        g.addColorStop(0, '#2B4DFF');
-                        g.addColorStop(1, '#731BB7');
-                        ctx.strokeStyle = g;
-                        ctx.lineWidth = 3.2;
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(x1, y1);
-                        ctx.lineTo(x2, y2);
-                        ctx.stroke();
-                    }
-                    const core = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.16, 4, cx, cy, R * 0.54);
-                    core.addColorStop(0, '#FFFFFF');
-                    core.addColorStop(0.35, '#93C5FD');
-                    core.addColorStop(0.75, '#2B4DFF');
-                    core.addColorStop(1, '#731BB7');
-                    ctx.fillStyle = core;
+                    // 01: AI Video Marketing — Floating 3D Video Player + Live Timeline + Voice Spectrum
+                    const fy = Math.sin(t * 1.4) * 6;
+                    ctx.save();
+                    ctx.translate(0, fy);
+                    ctx.rotate(Math.sin(t * 0.9) * 0.03);
+                    drawGlassBox(-110, -76, 220, 128, 20, '#0F172A', 'rgba(255,255,255,0.22)');
+                    const vg = ctx.createLinearGradient(-102, -68, 102, 44);
+                    vg.addColorStop(0, '#1E2F6F');
+                    vg.addColorStop(1, '#581C87');
+                    ctx.fillStyle = vg;
                     ctx.beginPath();
-                    ctx.arc(cx, cy, R * 0.52, 0, Math.PI * 2);
+                    ctx.roundRect(-102, -68, 204, 112, 14);
                     ctx.fill();
+
+                    // Pulsing Play Button
+                    const pScale = 1 + Math.sin(t * 2.6) * 0.07;
+                    ctx.save();
+                    ctx.scale(pScale, pScale);
+                    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                    ctx.beginPath(); ctx.arc(0, -12, 26, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.beginPath();
+                    ctx.moveTo(-8, -22); ctx.lineTo(13, -12); ctx.lineTo(-8, -2); ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+
+                    // AI Voice Waveform Bars inside video
+                    for (let i = 0; i < 11; i++) {
+                        const bh = 8 + Math.abs(Math.sin(t * 4 + i * 0.6)) * 18;
+                        ctx.fillStyle = i % 2 === 0 ? '#60A5FA' : '#C084FC';
+                        ctx.beginPath();
+                        ctx.roundRect(-84 + i * 8, 28 - bh, 4.5, bh, 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+
+                    // Floating Timeline Track below
+                    const ty = Math.cos(t * 1.4) * 4;
+                    drawGlassBox(-118, 62 + ty, 236, 34, 17, 'rgba(255,255,255,0.96)', 'rgba(43,77,255,0.18)');
+                    const prog = ((t * 0.18) % 1) * 172;
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.beginPath(); ctx.roundRect(-92, 76 + ty, 184, 6, 3); ctx.fill();
+                    const tg = ctx.createLinearGradient(-92, 0, 92, 0);
+                    tg.addColorStop(0, '#2B4DFF'); tg.addColorStop(1, '#731BB7');
+                    ctx.fillStyle = tg;
+                    ctx.beginPath(); ctx.roundRect(-92, 76 + ty, 12 + prog, 6, 3); ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = '#2B4DFF';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.arc(-80 + prog, 79 + ty, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
                 } else if (svcIdx === 1) {
-                    for (let layer = 0; layer < 3; layer++) {
-                        const dy = (layer - 1) * (R * 0.38) + Math.sin(t * 1.4 + layer) * 6;
-                        const pw = R * 1.35;
-                        const ph = R * 0.52;
-                        ctx.save();
-                        ctx.translate(cx, cy + dy);
-                        ctx.rotate(-0.18 + Math.sin(t + layer) * 0.04);
-                        const lg = ctx.createLinearGradient(-pw / 2, 0, pw / 2, 0);
-                        lg.addColorStop(0, layer === 1 ? 'rgba(43, 77, 255, 0.88)' : 'rgba(255, 255, 255, 0.9)');
-                        lg.addColorStop(1, layer === 1 ? 'rgba(115, 27, 183, 0.88)' : 'rgba(219, 234, 254, 0.85)');
-                        ctx.fillStyle = lg;
-                        ctx.strokeStyle = 'rgba(43, 77, 255, 0.35)';
-                        ctx.lineWidth = 1.5;
+                    // 02: Web Development — Floating Browser + Live Typing Code + Metric Card
+                    const fy = Math.sin(t * 1.3) * 6;
+                    ctx.save();
+                    ctx.translate(-8, fy);
+                    drawGlassBox(-112, -84, 212, 152, 18, '#FFFFFF', 'rgba(43,77,255,0.16)');
+                    ctx.fillStyle = '#F1F5FF';
+                    ctx.beginPath(); ctx.roundRect(-112, -84, 212, 26, [18, 18, 0, 0]); ctx.fill();
+                    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, idx) => {
+                        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(-94 + idx * 13, -71, 4, 0, Math.PI * 2); ctx.fill();
+                    });
+                    // Dark Code Pane inside Browser
+                    ctx.fillStyle = '#0F172A';
+                    ctx.beginPath(); ctx.roundRect(-100, -48, 188, 104, 12); ctx.fill();
+                    const codeLens = [74, 118, 92, 134, 62];
+                    const codeCols = ['#60A5FA', '#C084FC', '#34D399', '#93C5FD', '#F472B6'];
+                    codeLens.forEach((len, idx) => {
+                        const animW = len * (0.65 + 0.35 * Math.sin(t * 2.2 - idx * 0.7) * 0.5 + 0.18);
+                        ctx.fillStyle = codeCols[idx];
                         ctx.beginPath();
-                        ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 16);
-                        ctx.fill();
-                        ctx.stroke();
-                        ctx.restore();
-                    }
-                    for (let i = 0; i < 8; i++) {
-                        const a = t * 1.2 + (i / 8) * Math.PI * 2;
-                        const px = cx + Math.cos(a) * R * 1.05;
-                        const py = cy + Math.sin(a) * R * 0.62;
-                        ctx.fillStyle = i % 2 === 0 ? '#2B4DFF' : '#731BB7';
-                        ctx.beginPath();
-                        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                } else if (svcIdx === 2) {
-                    for (let r = 0; r < 3; r++) {
-                        const prog = (t * 0.45 + r * 0.33) % 1;
-                        ctx.strokeStyle = `rgba(43, 77, 255, ${(1 - prog) * 0.55})`;
-                        ctx.lineWidth = 2.5;
-                        ctx.beginPath();
-                        ctx.arc(cx, cy, R * (0.35 + prog * 0.85), 0, Math.PI * 2);
-                        ctx.stroke();
-                    }
-                    for (let g = 0; g < 3; g++) {
-                        ctx.save();
-                        ctx.translate(cx, cy);
-                        ctx.rotate(t * (0.5 + g * 0.25) + g * 1.05);
-                        ctx.strokeStyle = g % 2 === 0 ? '#2B4DFF' : '#731BB7';
-                        ctx.lineWidth = 3;
-                        ctx.beginPath();
-                        ctx.ellipse(0, 0, R * 0.92, R * 0.38, 0, 0, Math.PI * 2);
-                        ctx.stroke();
-                        ctx.restore();
-                    }
-                    ctx.fillStyle = '#2B4DFF';
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, R * 0.24, 0, Math.PI * 2);
-                    ctx.fill();
-                } else if (svcIdx === 3) {
-                    for (let w = 0; w < 6; w++) {
-                        ctx.beginPath();
-                        for (let x = -R * 1.25; x <= R * 1.25; x += 6) {
-                            const y = Math.sin(x * 0.025 + t * 1.6 + w * 0.55) * (R * 0.34)
-                                    + Math.cos(x * 0.014 - t + w) * (R * 0.14);
-                            if (x === -R * 1.25) ctx.moveTo(cx + x, cy + y);
-                            else ctx.lineTo(cx + x, cy + y);
-                        }
-                        const rg = ctx.createLinearGradient(cx - R, cy, cx + R, cy);
-                        rg.addColorStop(0, 'rgba(43, 77, 255, 0)');
-                        rg.addColorStop(0.35, w % 2 === 0 ? '#2B4DFF' : '#731BB7');
-                        rg.addColorStop(0.7, '#60A5FA');
-                        rg.addColorStop(1, 'rgba(115, 27, 183, 0)');
-                        ctx.strokeStyle = rg;
-                        ctx.lineWidth = 3.2 - w * 0.3;
-                        ctx.stroke();
-                    }
-                } else if (svcIdx === 4) {
-                    for (let i = 0; i < 28; i++) {
-                        const p = (i / 28) * Math.PI * 4 + t * 1.8;
-                        const x = cx + ((i / 27) - 0.5) * R * 2.1;
-                        const y1 = cy + Math.sin(p) * R * 0.45;
-                        const y2 = cy + Math.sin(p + Math.PI) * R * 0.45;
-                        ctx.fillStyle = '#2B4DFF';
-                        ctx.beginPath(); ctx.arc(x, y1, 5.2, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = '#731BB7';
-                        ctx.beginPath(); ctx.arc(x, y2, 5.2, 0, Math.PI * 2); ctx.fill();
-                        ctx.strokeStyle = 'rgba(43, 77, 255, 0.22)';
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
-                    }
-                } else {
-                    pts.forEach((pt, idx) => {
-                        const prog = (t * 0.35 * pt.sp + pt.ph) % 1;
-                        const radius = (0.15 + prog * 0.95) * R;
-                        const angle = pt.a + t * 1.6 + prog * 3.5;
-                        const px = cx + Math.cos(angle) * radius;
-                        const py = cy + R * 0.72 - prog * (R * 1.5) + Math.sin(angle) * (radius * 0.22);
-                        ctx.fillStyle = idx % 3 === 0 ? '#10B981' : (idx % 2 === 0 ? '#2B4DFF' : '#731BB7');
-                        ctx.globalAlpha = Math.sin(prog * Math.PI);
-                        ctx.beginPath();
-                        ctx.arc(px, py, 2.5 + prog * 3.5, 0, Math.PI * 2);
+                        ctx.roundRect(-84, -32 + idx * 18, Math.max(24, animW), 7, 3.5);
                         ctx.fill();
                     });
-                    ctx.globalAlpha = 1;
+                    ctx.restore();
+
+                    // Floating 99 Speed Card breaking out bottom-right
+                    const cy2 = Math.cos(t * 1.5) * 6;
+                    drawGlassBox(38, 22 + cy2, 96, 62, 16, 'rgba(255,255,255,0.96)', 'rgba(16,185,129,0.35)');
+                    ctx.fillStyle = '#10B981';
+                    ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('99', 54, 53 + cy2);
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '700 9px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('LIGHTHOUSE', 54, 70 + cy2);
+
+                } else if (svcIdx === 2) {
+                    // 03: Mobile App Development — Tilted 3D Smartphone + Scrolling Feed + Floating Notification
+                    const fy = Math.sin(t * 1.4) * 6;
+                    ctx.save();
+                    ctx.translate(-12, fy);
+                    ctx.rotate(-0.08 + Math.sin(t * 0.8) * 0.03);
+                    drawGlassBox(-58, -104, 116, 208, 24, '#0F172A', 'rgba(255,255,255,0.22)');
+                    ctx.fillStyle = '#F8FAFF';
+                    ctx.beginPath(); ctx.roundRect(-51, -97, 102, 194, 19); ctx.fill();
+                    ctx.fillStyle = '#0F172A';
+                    ctx.beginPath(); ctx.roundRect(-20, -91, 40, 7, 3.5); ctx.fill();
+
+                    // Clip screen and scroll app cards infinitely
+                    ctx.save();
+                    ctx.beginPath(); ctx.roundRect(-47, -76, 94, 164, 12); ctx.clip();
+                    const off = (t * 28) % 62;
+                    for (let i = -1; i < 4; i++) {
+                        const yy = -70 + i * 62 - off;
+                        ctx.fillStyle = i % 2 === 0 ? '#2B4DFF' : '#FFFFFF';
+                        ctx.strokeStyle = 'rgba(43,77,255,0.14)';
+                        ctx.beginPath(); ctx.roundRect(-41, yy, 82, 50, 10); ctx.fill();
+                        if (i % 2 !== 0) ctx.stroke();
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.85)' : '#1E293B';
+                        ctx.beginPath(); ctx.roundRect(-31, yy + 12, 46, 6, 3); ctx.fill();
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : '#94A3B8';
+                        ctx.beginPath(); ctx.roundRect(-31, yy + 25, 62, 5, 2.5); ctx.fill();
+                    }
+                    ctx.restore();
+                    ctx.restore();
+
+                    // Floating Push Notification Pill breaking out right
+                    const ny = Math.cos(t * 1.6) * 7;
+                    drawGlassBox(24, -42 + ny, 106, 40, 14, 'rgba(255,255,255,0.96)', 'rgba(43,77,255,0.2)');
+                    ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(42, -22 + ny, 6, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#0F172A';
+                    ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('App Live', 55, -18 + ny);
+
+                } else if (svcIdx === 3) {
+                    // 04: UI/UX Designing — Floating Artboard + Drawing Bezier Vector Pen + Color Swatches
+                    const fy = Math.sin(t * 1.3) * 5;
+                    ctx.save();
+                    ctx.translate(0, fy);
+                    drawGlassBox(-114, -84, 228, 168, 22, '#FFFFFF', 'rgba(43,77,255,0.16)');
+                    // Grid dots
+                    ctx.fillStyle = 'rgba(43,77,255,0.12)';
+                    for (let gx = -90; gx <= 90; gx += 22) {
+                        for (let gy = -56; gy <= 56; gy += 22) {
+                            ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+                    // Animated Bezier curve
+                    const cShift = Math.sin(t * 1.6) * 26;
+                    const bg = ctx.createLinearGradient(-86, 0, 86, 0);
+                    bg.addColorStop(0, '#2B4DFF'); bg.addColorStop(1, '#731BB7');
+                    ctx.strokeStyle = bg;
+                    ctx.lineWidth = 4.5;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(-84, 34);
+                    ctx.bezierCurveTo(-24, -48 + cShift, 28, 62 - cShift, 84, -22);
+                    ctx.stroke();
+
+                    // Control Handle Nodes
+                    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#2B4DFF'; ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.arc(-84, 34, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.strokeStyle = '#731BB7';
+                    ctx.beginPath(); ctx.arc(84, -22, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+                    // Floating Color Swatches top-left
+                    ['#2B4DFF', '#731BB7', '#10B981'].forEach((col, i) => {
+                        ctx.fillStyle = col;
+                        ctx.beginPath(); ctx.arc(-78 + i * 26, -54, 10, 0, Math.PI * 2); ctx.fill();
+                    });
+                    ctx.restore();
+
+                } else if (svcIdx === 4) {
+                    // 05: E-Commerce — Floating Product Cards + 3D Shopping Bag + Order Confirmed
+                    const fy = Math.sin(t * 1.4) * 5;
+                    ctx.save();
+                    ctx.translate(0, fy);
+                    // Left Product Card
+                    drawGlassBox(-114, -78, 104, 128, 18, '#FFFFFF', 'rgba(43,77,255,0.16)');
+                    const pg1 = ctx.createLinearGradient(-102, -66, -22, 0);
+                    pg1.addColorStop(0, '#DBEAFE'); pg1.addColorStop(1, '#C7D2FE');
+                    ctx.fillStyle = pg1; ctx.beginPath(); ctx.roundRect(-102, -66, 80, 62, 12); ctx.fill();
+                    ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.roundRect(-102, 8, 56, 7, 3.5); ctx.fill();
+                    ctx.fillStyle = '#2B4DFF'; ctx.font = '800 13px "Plus Jakarta Sans", sans-serif'; ctx.fillText('$129', -102, 34);
+
+                    // Right Product Card
+                    const fy2 = Math.cos(t * 1.4) * 6;
+                    drawGlassBox(8, -68 + fy2, 104, 128, 18, '#FFFFFF', 'rgba(115,27,183,0.18)');
+                    const pg2 = ctx.createLinearGradient(20, -56 + fy2, 100, 10 + fy2);
+                    pg2.addColorStop(0, '#F3E8FF'); pg2.addColorStop(1, '#E0E7FF');
+                    ctx.fillStyle = pg2; ctx.beginPath(); ctx.roundRect(20, -56 + fy2, 80, 62, 12); ctx.fill();
+                    ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.roundRect(20, 18 + fy2, 56, 7, 3.5); ctx.fill();
+                    ctx.fillStyle = '#731BB7'; ctx.font = '800 13px "Plus Jakarta Sans", sans-serif'; ctx.fillText('$249', 20, 44 + fy2);
+
+                    // Floating Order Confirmed Pill
+                    const cy3 = Math.sin(t * 2) * 4;
+                    const cg = ctx.createLinearGradient(-84, 56, 84, 92);
+                    cg.addColorStop(0, '#2B4DFF'); cg.addColorStop(1, '#731BB7');
+                    drawGlassBox(-86, 56 + cy3, 172, 38, 19, cg);
+                    ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(-62, 75 + cy3, 9, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(-66, 75 + cy3); ctx.lineTo(-63, 78 + cy3); ctx.lineTo(-57, 71 + cy3); ctx.stroke();
+                    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('Order Confirmed', -44, 79 + cy3);
+                    ctx.restore();
+
+                } else {
+                    // 06: Lead Generation & Growth — Rising 3D Bars + Upward Arrow + Target Bullseye
+                    const fy = Math.sin(t * 1.3) * 5;
+                    ctx.save();
+                    ctx.translate(0, fy);
+                    drawGlassBox(-114, -82, 228, 164, 22, '#FFFFFF', 'rgba(43,77,255,0.14)');
+                    const heights = [42, 66, 88, 114];
+                    const cols = ['#DBEAFE', '#93C5FD', '#2B4DFF', '#731BB7'];
+                    heights.forEach((bh, i) => {
+                        const pulse = bh * (0.82 + 0.18 * Math.sin(t * 2.4 - i * 0.5));
+                        ctx.fillStyle = cols[i];
+                        ctx.beginPath();
+                        ctx.roundRect(-84 + i * 44, 58 - pulse, 28, pulse, 8);
+                        ctx.fill();
+                    });
+                    // Growth Trend Line + Arrow
+                    ctx.strokeStyle = '#10B981';
+                    ctx.lineWidth = 4;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(-88, 28);
+                    ctx.quadraticCurveTo(-18, -4, 78, -56);
+                    ctx.stroke();
+                    ctx.fillStyle = '#10B981';
+                    ctx.beginPath(); ctx.arc(78, -56, 7, 0, Math.PI * 2); ctx.fill();
+
+                    // Floating +240% Leads Badge
+                    drawGlassBox(-96, -64, 102, 30, 15, '#ECFDF5', '#10B981');
+                    ctx.fillStyle = '#065F46';
+                    ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('+240% LEADS', -82, -45);
+                    ctx.restore();
                 }
+
+                ctx.restore();
             };
         })();
 
