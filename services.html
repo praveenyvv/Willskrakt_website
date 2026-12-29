@@ -259,9 +259,18 @@
                 letter-spacing: 0.09em;
             }
             .wk-spatial-card {
-                width: min(280px, 76vw);
-                min-height: 205px;
-                padding: 18px;
+                width: min(210px, 56vw);
+                min-height: 155px;
+                padding: 14px;
+                border-radius: 18px;
+                gap: 8px;
+            }
+            .wk-spatial-title {
+                font-size: 16px;
+                line-height: 1.15;
+            }
+            .wk-spatial-cta {
+                font-size: 12px;
             }
         }
 
@@ -592,6 +601,25 @@
                 targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
             }, { passive: true });
 
+            // Mobile touch drag/swipe to pan left/right & up/down across the 3D floating space
+            let touchDragging = false, touchStartX = 0, touchStartY = 0, baseMX = 0, baseMY = 0;
+            wrap.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchDragging = true;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                baseMX = targetMX;
+                baseMY = targetMY;
+            }, { passive: true });
+            wrap.addEventListener('touchmove', (e) => {
+                if (!touchDragging || e.touches.length !== 1) return;
+                const dx = (e.touches[0].clientX - touchStartX) / Math.max(180, window.innerWidth * 0.55);
+                const dy = (e.touches[0].clientY - touchStartY) / Math.max(180, window.innerHeight * 0.45);
+                targetMX = Math.max(-1.4, Math.min(1.4, baseMX - dx));
+                targetMY = Math.max(-1.1, Math.min(1.1, baseMY - dy));
+            }, { passive: true });
+            wrap.addEventListener('touchend', () => { touchDragging = false; }, { passive: true });
+
             function openCardWithZoom(c) {
                 const href = c.getAttribute('href');
                 const portal = document.getElementById('wkZoomPortal');
@@ -676,8 +704,8 @@
             function tick() {
                 requestAnimationFrame(tick);
                 const isMob = window.innerWidth <= 900;
-                const spreadX = isMob ? 0 : 1;
-                const spreadY = isMob ? 0.16 : 1;
+                const spreadX = isMob ? 0.34 : 1;
+                const spreadY = isMob ? 0.44 : 1;
 
                 const inExploreView = window.scrollY < (wrap.offsetTop + wrap.offsetHeight);
 
@@ -694,7 +722,7 @@
                 }
 
                 // Subtle 3D world tilt toward cursor
-                world.style.transform = `rotateY(${(curMX * (isMob ? 2.5 : 6.5)).toFixed(2)}deg) rotateX(${(-curMY * (isMob ? 2 : 4.5)).toFixed(2)}deg)`;
+                world.style.transform = `rotateY(${(curMX * (isMob ? 3.5 : 6.5)).toFixed(2)}deg) rotateX(${(-curMY * (isMob ? 2.8 : 4.5)).toFixed(2)}deg)`;
 
                 cards.forEach((card, idx) => {
                     const bx = parseFloat(card.dataset.x || '0') * spreadX;
@@ -702,9 +730,9 @@
                     const bz = parseFloat(card.dataset.z || '0');
                     const z = bz + curCamZ;
 
-                    // Pan slightly opposite cursor for parallax + local cursor tilt
-                    const px = bx - curMX * (isMob ? 18 : 78);
-                    const py = by - curMY * (isMob ? 16 : 48);
+                    // Pan slightly opposite cursor/swipe for parallax + local tilt
+                    const px = bx - curMX * (isMob ? 125 : 78);
+                    const py = by - curMY * (isMob ? 85 : 48);
                     const isHover = hoveredCard === card;
                     const tiltY = isHover ? curMX * 14 : curMX * 6;
                     const tiltX = isHover ? -curMY * 12 : -curMY * 4;
