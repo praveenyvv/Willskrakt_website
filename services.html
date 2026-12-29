@@ -193,7 +193,7 @@
             justify-content: space-between;
             gap: 14px;
             overflow: hidden;
-            will-change: transform, opacity, filter;
+            will-change: transform, opacity;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
@@ -205,6 +205,8 @@
             object-fit: cover;
             z-index: 0;
             pointer-events: none;
+            transform: translateZ(0);
+            backface-visibility: hidden;
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -768,18 +770,21 @@
             }
 
             const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+            const cardVideos = cards.map(c => c.querySelector('.wk-card-video'));
 
             function tick() {
                 requestAnimationFrame(tick);
                 if (window.innerWidth <= 900) return;
 
-                curMX += (targetMX - curMX) * 0.08;
-                curMY += (targetMY - curMY) * 0.08;
+                const inExploreView = window.scrollY < (wrap.offsetTop + wrap.offsetHeight);
+
+                curMX += (targetMX - curMX) * 0.09;
+                curMY += (targetMY - curMY) * 0.09;
 
                 const maxScroll = Math.max(1, wrap.offsetHeight - window.innerHeight);
                 const p = clamp((window.scrollY - wrap.offsetTop) / maxScroll, 0, 1);
                 const targetCamZ = p * 1380;
-                curCamZ += (targetCamZ - curCamZ) * 0.1;
+                curCamZ += (targetCamZ - curCamZ) * 0.12;
 
                 if (hud) {
                     hud.style.opacity = clamp(1 - p * 3.5, 0.15, 1).toFixed(3);
@@ -802,20 +807,27 @@
                     const tiltX = isHover ? -curMY * 12 : -curMY * 4;
 
                     let alpha = 1;
-                    let blur = 0;
                     if (z < -260) {
                         alpha = clamp(1 - (-260 - z) / 1050, 0.18, 1);
-                        blur = clamp((-260 - z) / 190, 0, 4.5);
                     } else if (z > 240) {
                         alpha = clamp(1 - (z - 240) / 220, 0, 1);
-                        blur = clamp((z - 240) / 60, 0, 5);
                     }
 
                     card.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
                     card.style.opacity = alpha.toFixed(3);
-                    card.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
                     card.style.pointerEvents = alpha > 0.25 ? 'auto' : 'none';
                     card.style.zIndex = String(Math.round(1000 + z));
+
+                    // Only decode/play videos that are in the active front viewing window
+                    const vid = cardVideos[idx];
+                    if (vid) {
+                        const shouldPlay = inExploreView && z > -640 && z < 260 && alpha > 0.22;
+                        if (shouldPlay && vid.paused) {
+                            vid.play().catch(() => {});
+                        } else if (!shouldPlay && !vid.paused) {
+                            vid.pause();
+                        }
+                    }
                 });
             }
             tick();
