@@ -803,11 +803,11 @@
         .wk-after-story {
             position: relative;
             z-index: 6;
-            margin-top: -110px;
+            margin-top: -140px;
             background: var(--wk-bg);
         }
         .wk-after-story > .wk-section--white:first-child {
-            padding-top: 36px;
+            padding-top: 24px;
         }
 
         /* Progress Pill */
@@ -1582,10 +1582,9 @@
                 }
 
                 const s3In = smoothstep(0.11, 0.17, p);
-                const s3Out = smoothstep(0.97, 1.0, p);
-                const s3Alpha = s3In * (1 - s3Out);
+                const s3Alpha = s3In;
                 scene3.style.opacity = s3Alpha.toFixed(3);
-                scene3.style.transform = `translateY(${((1 - s3In) * 24 - s3Out * 20).toFixed(1)}px)`;
+                scene3.style.transform = `translateY(${((1 - s3In) * 24).toFixed(1)}px)`;
                 scene3.classList.toggle('is-active', s3Alpha > 0.15);
 
                 const activeSvc = Math.min(5, Math.max(0, Math.floor(clamp((p - 0.16) / 0.78, 0, 0.9999) * 6)));
