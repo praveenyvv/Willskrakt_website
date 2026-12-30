@@ -16,6 +16,18 @@ const DATA_DIR = path.join(ROOT, 'data');
 const ADMIN_USER = process.env.WK_ADMIN_USER || 'admin';
 const ADMIN_PASS = process.env.WK_ADMIN_PASS || 'willskrakt2026';
 const ACTIVE_TOKENS = new Set();
+const LEAD_RATE = new Map();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+
+function checkLeadRate(ip) {
+    const now = Date.now();
+    const recent = (LEAD_RATE.get(ip) || []).filter(t => now - t < RATE_WINDOW_MS);
+    if (recent.length >= RATE_MAX) return false;
+    recent.push(now);
+    LEAD_RATE.set(ip, recent);
+    return true;
+}
 
 const MIME = {
     '.html': 'text/html; charset=utf-8',
@@ -238,19 +250,44 @@ const server = http.createServer(async (req, res) => {
             return sendJson(res, 200, readData('leads').sort((a, b) => b._creationTime - a._creationTime));
         }
         if (urlPath === '/api/leads' && req.method === 'POST') {
+            const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+            if (!checkLeadRate(ip)) {
+                return sendJson(res, 429, { ok: false, error: 'Too many requests. Please wait a few minutes and try again.' });
+            }
             const l = await parseBody(req);
+            // Honeypot & bot-speed spam protection
+            if (l.website && String(l.website).trim() !== '') {
+                return sendJson(res, 400, { ok: false, error: 'Invalid submission.' });
+            }
+            if (l._ts && (Date.now() - Number(l._ts)) < 800) {
+                return sendJson(res, 400, { ok: false, error: 'Submission too fast. Please try again.' });
+            }
+            const name = String(l.name || '').trim().slice(0, 120);
+            const email = String(l.email || '').trim().slice(0, 160);
+            const phone = String(l.phone || '').trim().slice(0, 40);
+            const message = String(l.message || '').trim().slice(0, 1000);
+            const service = String(l.service || '').trim().slice(0, 120);
+            if (!name) return sendJson(res, 400, { ok: false, error: 'Please enter your name.' });
+            if (!message) return sendJson(res, 400, { ok: false, error: 'Please tell us one line about your business.' });
+            if (!phone && !email) return sendJson(res, 400, { ok: false, error: 'Please provide a phone number or email address.' });
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return sendJson(res, 400, { ok: false, error: 'Please enter a valid email address.' });
+            }
+            if (phone && phone.replace(/\D/g, '').length < 7) {
+                return sendJson(res, 400, { ok: false, error: 'Please enter a valid phone number.' });
+            }
             const list = readData('leads');
             const item = {
                 _id: 'lead_' + crypto.randomBytes(5).toString('hex'),
                 _creationTime: Date.now(),
-                name: l.name || '',
-                email: l.email || '',
-                phone: l.phone || '',
-                company: l.company || '',
-                service: l.service || '',
-                budget: l.budget || '',
-                timeline: l.timeline || '',
-                message: l.message || '',
+                name,
+                email,
+                phone,
+                company: String(l.company || '').trim().slice(0, 120),
+                service,
+                budget: String(l.budget || '').trim().slice(0, 80),
+                timeline: String(l.timeline || '').trim().slice(0, 80),
+                message,
                 status: 'New'
             };
             list.unshift(item);
