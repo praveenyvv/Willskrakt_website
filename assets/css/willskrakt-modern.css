@@ -4,23 +4,25 @@
    Groto (AI-first hero video banner), WongDoody & Feelpixel (services)
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap');
+
 :root {
-    --wk-bg: #F6F7FA;
-    --wk-surface: #FFFFFF;
-    --wk-dark: #0A0D18;
-    --wk-navy: #0A165E;
-    --wk-text: #11131A;
-    --wk-muted: #5E6472;
-    --wk-primary: #2B4DFF;
-    --wk-secondary: #731BB7;
-    --wk-grad: linear-gradient(110deg, #2B4DFF 0%, #731BB7 100%);
-    --wk-border: rgba(17, 19, 26, 0.08);
-    --wk-border-dark: rgba(255, 255, 255, 0.12);
+    --wk-bg: #06122b;
+    --wk-surface: #0b1b3d;
+    --wk-dark: #040c1f;
+    --wk-navy: #08336b;
+    --wk-text: #f3f5ff;
+    --wk-muted: #aeb8d8;
+    --wk-primary: #8b2f9e;
+    --wk-secondary: #ff5c9d;
+    --wk-grad: linear-gradient(90deg, #8b2f9e 0%, #ff5c9d 100%);
+    --wk-border: rgba(255, 255, 255, 0.14);
+    --wk-border-dark: rgba(255, 255, 255, 0.14);
     --wk-radius-sm: 12px;
     --wk-radius-md: 20px;
     --wk-radius-lg: 28px;
-    --wk-shadow-sm: 0 4px 20px rgba(10, 13, 24, 0.04);
-    --wk-shadow-md: 0 18px 44px rgba(10, 13, 24, 0.08);
+    --wk-shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --wk-shadow-md: 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 
 *, *::before, *::after {
@@ -36,10 +38,15 @@ html {
 body.wk-modern {
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--wk-bg);
+    background-image: radial-gradient(circle at 80% 10%, rgba(139, 47, 158, 0.28), transparent 50%), radial-gradient(circle at 0% 85%, rgba(8, 51, 107, 0.55), transparent 55%);
     color: var(--wk-text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+}
+
+h1, h2, h3, .wk-section-title, .wk-page-title {
+    font-family: "Syne", "Plus Jakarta Sans", sans-serif;
 }
 
 img {
@@ -58,31 +65,21 @@ a {
     padding: 0 clamp(20px, 4vw, 56px);
 }
 
-/* ── HEADER / NAVBAR (Frosted Glass Blur with Soft Feathered Bottom) ── */
+/* ── HEADER / NAVBAR (Crisp White Header matching Home) ── */
 .wk-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: transparent;
-    border-bottom: none;
+    background: #FFFFFF;
+    border-bottom: 1px solid rgba(8, 51, 107, 0.08);
 }
 
 .wk-header::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -22px 0;
-    z-index: -1;
-    background: rgba(246, 247, 250, 0.45);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-    pointer-events: none;
-    transition: background 0.3s ease;
+    display: none;
 }
 
 .wk-header.is-scrolled::before {
-    background: rgba(246, 247, 250, 0.52);
+    display: none;
 }
 
 .wk-header-inner {
@@ -176,7 +173,7 @@ a {
     font-size: 14.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--wk-text);
+    color: #08336b;
     padding: 4px 0;
     transition: color 0.25s ease;
     display: inline-flex;
@@ -192,7 +189,7 @@ a {
     bottom: -2px;
     height: 2px;
     border-radius: 99px;
-    background: linear-gradient(90deg, #2B4DFF 0%, #731BB7 100%);
+    background: var(--wk-grad);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
@@ -201,7 +198,7 @@ a {
 .wk-nav-link:hover,
 .wk-nav-link:focus-visible,
 .wk-nav-link.active {
-    color: var(--wk-text);
+    color: #08336b;
 }
 
 .wk-nav-link:hover::after,
@@ -245,13 +242,13 @@ a {
     padding: 10px 14px;
     border-radius: 10px;
     font-size: 14px;
-    font-weight: 500;
-    color: var(--wk-text);
+    font-weight: 600;
+    color: #08336b;
     transition: background 0.18s ease, color 0.18s ease;
 }
 
 .wk-dropdown a:hover {
-    background: var(--wk-bg);
+    background: #f3f5ff;
     color: var(--wk-primary);
 }
 
@@ -270,35 +267,35 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--wk-dark);
+    background: var(--wk-grad);
     color: #FFFFFF;
     font-size: 14px;
     font-weight: 600;
     padding: 11px 22px;
     border-radius: 999px;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .wk-nav-cta:hover {
-    background: var(--wk-primary);
+    opacity: 0.92;
     transform: translateY(-1px);
 }
 
 .wk-mobile-toggle {
     display: none;
     background: none;
-    border: 1px solid var(--wk-border);
+    border: 1px solid rgba(8, 51, 107, 0.2);
     border-radius: 10px;
     padding: 8px 12px;
     font-size: 18px;
     cursor: pointer;
-    color: var(--wk-text);
+    color: #08336b;
 }
 
 .wk-mobile-drawer {
     display: none;
     background: #FFFFFF;
-    border-top: 1px solid var(--wk-border);
+    border-top: 1px solid rgba(8, 51, 107, 0.1);
     padding: 20px clamp(20px, 4vw, 56px);
 }
 
@@ -311,7 +308,8 @@ a {
     padding: 10px 0;
     font-size: 15px;
     font-weight: 600;
-    border-bottom: 1px solid var(--wk-border);
+    color: #08336b;
+    border-bottom: 1px solid rgba(8, 51, 107, 0.08);
 }
 
 /* ── GROTO-INSPIRED VIDEO HERO BANNER ── */
@@ -872,21 +870,21 @@ a {
 /* ── FLOATING WHATSAPP QUICK CHAT ── */
 .wk-whatsapp-float {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: 20px;
+    right: 20px;
     z-index: 950;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #11131A;
+    background: var(--wk-grad);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 12px 18px;
-    border-radius: 999px;
-    font-size: 13.5px;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 40px;
+    font-size: 15px;
     font-weight: 600;
-    box-shadow: 0 12px 32px rgba(10, 13, 24, 0.22);
-    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 .wk-whatsapp-float:hover {
     transform: translateY(-2px);

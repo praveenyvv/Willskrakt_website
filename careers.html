@@ -427,16 +427,16 @@
 
     <!-- INLINE APPLY MODAL -->
     <div id="wkApplyModal" style="display:none;position:fixed;inset:0;z-index:1200;background:rgba(10,13,24,0.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
-        <div style="background:#fff;border-radius:24px;max-width:540px;width:100%;padding:32px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.25);">
-            <button type="button" id="wkCloseModal" aria-label="Close" style="position:absolute;top:18px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:#5E6472;">&times;</button>
+        <div style="background:var(--wk-surface);color:var(--wk-text);border:1px solid var(--wk-border);border-radius:24px;max-width:540px;width:100%;padding:32px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.45);">
+            <button type="button" id="wkCloseModal" aria-label="Close" style="position:absolute;top:18px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--wk-muted);">&times;</button>
             <div class="wk-eyebrow" style="margin-bottom:6px;">Job Application</div>
             <h3 id="wkModalTitle" style="font-size:22px;font-weight:700;margin-bottom:18px;">Apply for Role</h3>
             <form id="wkApplyForm" style="display:flex;flex-direction:column;gap:14px;">
                 <input type="hidden" id="wkRoleInput" name="role">
-                <input type="text" name="name" placeholder="Your Full Name" required style="padding:12px 14px;border-radius:10px;border:1px solid rgba(17,19,26,0.12);font-family:inherit;font-size:14.5px;">
-                <input type="email" name="email" placeholder="Your Email" required style="padding:12px 14px;border-radius:10px;border:1px solid rgba(17,19,26,0.12);font-family:inherit;font-size:14.5px;">
-                <input type="url" name="portfolio" placeholder="Portfolio / GitHub / LinkedIn URL" required style="padding:12px 14px;border-radius:10px;border:1px solid rgba(17,19,26,0.12);font-family:inherit;font-size:14.5px;">
-                <textarea name="note" rows="3" placeholder="Brief note about your experience..." style="padding:12px 14px;border-radius:10px;border:1px solid rgba(17,19,26,0.12);font-family:inherit;font-size:14.5px;"></textarea>
+                <input type="text" name="name" placeholder="Your Full Name" required style="padding:12px 14px;border-radius:10px;border:1px solid var(--wk-border);background:var(--wk-bg);color:var(--wk-text);font-family:inherit;font-size:14.5px;">
+                <input type="email" name="email" placeholder="Your Email" required style="padding:12px 14px;border-radius:10px;border:1px solid var(--wk-border);background:var(--wk-bg);color:var(--wk-text);font-family:inherit;font-size:14.5px;">
+                <input type="url" name="portfolio" placeholder="Portfolio / GitHub / LinkedIn URL" required style="padding:12px 14px;border-radius:10px;border:1px solid var(--wk-border);background:var(--wk-bg);color:var(--wk-text);font-family:inherit;font-size:14.5px;">
+                <textarea name="note" rows="3" placeholder="Brief note about your experience..." style="padding:12px 14px;border-radius:10px;border:1px solid var(--wk-border);background:var(--wk-bg);color:var(--wk-text);font-family:inherit;font-size:14.5px;"></textarea>
                 <button type="submit" class="wk-btn-primary" style="width:fit-content;">Submit Application &#8599;</button>
                 <div id="wkApplyStatus" style="display:none;padding:12px 14px;border-radius:10px;font-size:13.5px;background:#EEF2FF;color:#1E3A8A;"></div>
             </form>
