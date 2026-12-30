@@ -25,10 +25,18 @@ header{position:sticky;top:0;z-index:9;background:#fff}header .w{display:flex;ju
 .btn{display:inline-block;padding:13px 22px;border-radius:40px;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;font-weight:600}
 .hero{background:radial-gradient(circle at 80% 20%,#8b2f9e66,transparent 55%),radial-gradient(circle at 0 90%,#08336b,transparent 60%)}
 .hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}h1{font-size:clamp(2.4rem,6.5vw,4.4rem);margin-bottom:18px}p{color:var(--mut)}.hero p{margin-bottom:24px}
-.stage{perspective:1000px;height:420px;position:relative}.deck{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,6deg));transition:transform .2s}
-.card{position:absolute;width:48%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--vio),var(--pink));box-shadow:0 30px 60px #0008}
+.stage{perspective:1100px;height:440px;position:relative;user-select:none}.deck{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:45%;width:min(44%,205px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--vio),var(--pink));box-shadow:0 30px 60px #0008;transition:transform .65s cubic-bezier(.22,.61,.36,1),opacity .65s,filter .65s;cursor:pointer}
 video{width:100%;height:100%;object-fit:cover;display:block}
-.card:nth-child(1){left:0;top:50px;transform:translateZ(-80px)}.card:nth-child(2){left:26%;top:0;transform:translateZ(60px);z-index:2}.card:nth-child(3){right:0;top:70px;transform:translateZ(-40px)}
+.card[data-pos="front"]{transform:translate(-50%,-50%) translateZ(70px) scale(1.06);z-index:3;opacity:1;filter:brightness(1);box-shadow:0 32px 70px #000b,0 0 0 1px #ffffff26;cursor:default}
+.card[data-pos="left"]{transform:translate(-114%,-46%) translateZ(-90px) rotateY(22deg) scale(.8);z-index:1;opacity:.78;filter:brightness(.72)}
+.card[data-pos="right"]{transform:translate(14%,-46%) translateZ(-90px) rotateY(-22deg) scale(.8);z-index:1;opacity:.78;filter:brightness(.72)}
+.card[data-pos="left"]:hover,.card[data-pos="right"]:hover{opacity:.95;filter:brightness(.9)}
+.card span{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:20px;background:#06122bb8;backdrop-filter:blur(6px);font-size:.78rem;font-weight:600;color:#fff;pointer-events:none;opacity:0;transition:opacity .35s}
+.card[data-pos="front"] span{opacity:1}
+.nav3d{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);display:flex;gap:10px;z-index:4}
+.nav3d button{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff38;background:#06122bcc;color:#fff;font:600 1.1rem/1 sans-serif;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.nav3d button:hover{background:var(--pink);border-color:var(--pink);transform:scale(1.06)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.chips button{padding:11px 18px;border-radius:30px;border:1px solid #ffffff44;background:none;color:var(--ink);font:inherit;cursor:pointer}.chips button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600}
 .ideas,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.ideas div{padding:22px;border-radius:18px;background:linear-gradient(145deg,#08336b,#8b2f9e88)}
 .story .w{display:grid;grid-template-columns:1fr 1fr;gap:40px}.step{min-height:55vh;display:flex;flex-direction:column;justify-content:center}.step h3{font-size:1.8rem;margin-bottom:10px}
@@ -36,7 +44,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 .grid a{padding:18px;border:1px solid #ffffff2e;border-radius:14px}
 .end{text-align:center;background:linear-gradient(120deg,var(--navy),var(--vio))}.end p{margin-bottom:22px;color:#fff}footer{padding:28px 0 90px;text-align:center;color:var(--mut)}
 .wa{position:fixed;right:14px;bottom:14px;z-index:10}
-@media(max-width:760px){section{padding:52px 0}.hero .w,.ideas{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stage{height:330px}
+@media(max-width:760px){section{padding:52px 0}.hero .w,.ideas{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stage{height:370px;margin-top:12px}.card{width:min(42%,165px)}
 .story .w{display:block}.pin{top:66px;height:250px;width:100%;aspect-ratio:auto;z-index:2;margin:0}.step{min-height:45vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
@@ -45,7 +53,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 <header><div class="w"><a href="index"><img src="assets/img/logo.svg" alt="Willskrakt"></a><a href="contact">Contact us</a></div></header>
 <main>
 <section class="hero"><div class="w"><div><h1>AI videos that make people stop scrolling</h1><p>Ads, reels, explainers and product videos for your business, made without a camera crew.</p><a class="btn" href="#ideas">See ideas for your business</a></div>
-<div class="stage" aria-hidden="true"><div class="deck" id="deck"></div></div></div></section>
+<div class="stage"><div class="deck" id="deck"></div><div class="nav3d"><button type="button" id="prev3d" aria-label="Previous video">&#8249;</button><button type="button" id="next3d" aria-label="Next video">&#8250;</button></div></div></div></section>
 <section id="ideas"><div class="w"><h2>What can AI video do for you?</h2><div class="chips" id="chips"></div><div class="ideas" id="out" aria-live="polite"></div><a class="btn" id="ask">Ask for this on WhatsApp</a></div></section>
 <section class="story"><div class="w"><div class="pin" id="pin">Your idea</div><div>
 <div class="step" data-t="Your idea" data-c="#08336b"><h3>Tell us your idea</h3><p>Share what you sell, who you want to reach and any photos or logo you have.</p></div>
@@ -59,10 +67,19 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 <a class="btn wa" href="https://wa.me/918985850073">WhatsApp</a>
 <script>
 const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// Three showcase videos for the hero card deck
-['web-development-showcase','ai-video-showcase','mobile-app-showcase'].forEach(n=>{const d=document.createElement('div');d.className='card';const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.autoplay=!still;v.src='assets/video/'+n+'.mp4';v.onerror=()=>v.remove();d.append(v);$('deck').append(d)});
-addEventListener('pointermove',e=>{if(still||e.pointerType!='mouse')return;$('deck').style.setProperty('--ry',(e.clientX/innerWidth-.5)*30+'deg');$('deck').style.setProperty('--rx',(.5-e.clientY/innerHeight)*14+'deg')});
-addEventListener('scroll',()=>{if(!still&&scrollY<700)$('deck').style.setProperty('--ry',-18+scrollY/25+'deg')},{passive:true});
+// 3D revolving showcase carousel (click left/right card or arrows, auto-advances every 4.5s)
+const S=[['web-development-showcase','Web Development'],['ai-video-showcase','AI Video'],['mobile-app-showcase','Mobile Apps']];
+let cur=1,tmr;
+const cards=S.map(([n,lbl],i)=>{const d=document.createElement('div');d.className='card';const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.autoplay=!still;v.src='assets/video/'+n+'.mp4';v.onerror=()=>v.remove();const s=document.createElement('span');s.textContent=lbl;d.append(v,s);d.onclick=()=>{if(i!==cur){cur=i;layout();reset()}};$('deck').append(d);return d});
+function layout(){cards.forEach((c,i)=>{const r=(i-cur+3)%3;c.dataset.pos=r===0?'front':r===1?'right':'left'})}
+function go(step){cur=(cur+step+3)%3;layout();reset()}
+function reset(){clearInterval(tmr);if(!still)tmr=setInterval(()=>go(1),4500)}
+$('prev3d').onclick=()=>go(-1);$('next3d').onclick=()=>go(1);
+const stg=$('deck').parentElement;
+stg.onmouseenter=()=>clearInterval(tmr);stg.onmouseleave=reset;
+let tx=0;stg.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stg.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?1:-1)},{passive:true});
+layout();reset();
 const I={'Clinics':['Meet-the-clinic reel','Treatment explainer','Appointment offer ad'],'Real estate':['Property promo','Project walkthrough concept','Site visit invite'],'Shops and brands':['Product showcase','Festival offer','Launch teaser'],'Restaurants':['Dish spotlight reel','Weekend offer ad','New menu teaser'],'Education':['Course explainer','Admissions ad','Presenter announcement'],'Manufacturing':['Product demo','Company profile film','Training video']};
 function pick(k){[...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));$('out').innerHTML=I[k].map(x=>'<div><h3>'+x+'</h3></div>').join('');$('ask').href='https://wa.me/918985850073?text='+encodeURIComponent('Hi Willskrakt, I want AI video ideas for '+k)}
 Object.keys(I).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>pick(k);$('chips').append(b)});pick('Clinics');
