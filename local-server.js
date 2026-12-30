@@ -244,6 +244,57 @@ const server = http.createServer(async (req, res) => {
             return sendJson(res, 200, { ok: true });
         }
 
+        // ── CONCEPT PREVIEW (from #business interactive generator) ──
+        if (urlPath === '/api/preview' && req.method === 'POST') {
+            const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+            if (!checkLeadRate(ip + '_prev')) {
+                return sendJson(res, 429, { ok: false, error: 'Too many previews. Please wait a few minutes.' });
+            }
+            const b = await parseBody(req);
+            const idea = String(b.idea || '').trim().slice(0, 240);
+            const group = String(b.group || 'Consumer & Retail').trim().slice(0, 60);
+            const format = String(b.format || 'Ad / Reel').trim().slice(0, 40);
+            if (!idea) {
+                return sendJson(res, 400, { ok: false, error: 'Please enter a short line about your business.' });
+            }
+
+            const visuals = {
+                'Consumer & Retail': 'assets/img/chai-2.jpg',
+                'Local & Hospitality': 'assets/img/chai-4.jpg',
+                'Real Estate & Spaces': 'assets/img/chai-1.jpg',
+                'Tech & Digital': 'assets/img/chai-3.jpg',
+                'Education & Creators': 'assets/img/chai-3.jpg',
+                'Enterprise & Industrial': 'assets/img/chai-2.jpg'
+            };
+
+            const beats = format === 'Cartoon' || format === 'AI Character'
+                ? [
+                    `01 · Opening: A custom 3D character inspired by "${idea}" steps into frame.`,
+                    `02 · Story: Shows the everyday problem your ${group.toLowerCase()} audience faces in a relatable visual beat.`,
+                    `03 · Payoff: Your brand emblem and offer resolve the scene with a memorable sign-off.`
+                ]
+                : format === 'Brand Movie'
+                ? [
+                    `01 · Atmosphere: Cinematic wide shot setting the mood around "${idea}".`,
+                    `02 · Emotion: Human-centered narrative showing why your craft matters.`,
+                    `03 · Finale: Warm closing frame inviting viewers to take the next step.`
+                ]
+                : [
+                    `01 · Hook (0–3s): Bold macro visual tailored to "${idea}" that stops the scroll.`,
+                    `02 · Reveal (3–10s): Studio lighting, motion, and key benefit shown without clutter.`,
+                    `03 · Action (10–15s): Clean brand frame driving viewers straight to your site or WhatsApp.`
+                ];
+
+            return sendJson(res, 200, {
+                ok: true,
+                title: `${format} Concept for ${idea}`,
+                group,
+                format,
+                image: visuals[group] || 'assets/img/chai-2.jpg',
+                beats
+            });
+        }
+
         // ── LEADS (from /contact) ──
         if (urlPath === '/api/leads' && req.method === 'GET') {
             if (!isAuthed(req)) return sendJson(res, 401, { error: 'Unauthorized' });

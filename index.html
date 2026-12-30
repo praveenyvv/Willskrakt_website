@@ -394,39 +394,60 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
           <div class="reel-body"><h3>Commercial Ads &amp; Reels</h3><p>Product launches, promos &amp; social reels.</p></div>
         </article>
         <article class="reel-card">
-          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/Hero-video.mp4" aria-label="3D and brand storytelling showcase"></video></div>
-          <div class="reel-body"><h3>3D &amp; Brand Films</h3><p>Cinematic lighting, motion &amp; storytelling.</p></div>
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ui-ux-showcase.mp4" aria-label="Short animations and cartoons showcase"></video></div>
+          <div class="reel-body"><h3>Short Animations &amp; Cartoons</h3><p>Stylized 2D/3D stories for any brand.</p></div>
         </article>
         <article class="reel-card">
-          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ecommerce-showcase.mp4" aria-label="Product and e-commerce showcase"></video></div>
-          <div class="reel-body"><h3>Product Showcases</h3><p>Studio reveals &amp; e-commerce promos.</p></div>
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/mobile-app-showcase.mp4" aria-label="Consistent AI mascots showcase"></video></div>
+          <div class="reel-body"><h3>Consistent AI Mascots</h3><p>One recognizable character across reels.</p></div>
         </article>
         <article class="reel-card">
-          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/mobile-app-showcase.mp4" aria-label="App and software demo showcase"></video></div>
-          <div class="reel-body"><h3>App &amp; Tech Demos</h3><p>Interactive feature &amp; product walkthroughs.</p></div>
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/Hero-video.mp4" aria-label="Mini-movies and brand films showcase"></video></div>
+          <div class="reel-body"><h3>Mini-Movies &amp; Brand Films</h3><p>Cinema-grade pacing, voice &amp; score.</p></div>
         </article>
         <article class="reel-card">
-          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ui-ux-showcase.mp4" aria-label="Design and motion concepts showcase"></video></div>
-          <div class="reel-body"><h3>Animations &amp; Concepts</h3><p>Stylized visuals, mascots &amp; storyboards.</p></div>
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ecommerce-showcase.mp4" aria-label="Inside-the-product reveals showcase"></video></div>
+          <div class="reel-body"><h3>Product &amp; Cutaway Reveals</h3><p>Macro studio shots &amp; inside-the-box views.</p></div>
         </article>
         <article class="reel-card">
-          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/lead-generation-showcase.mp4" aria-label="Campaign creatives showcase"></video></div>
-          <div class="reel-body"><h3>Campaign Creatives</h3><p>Ad variations built for growth.</p></div>
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/web-development-showcase.mp4" aria-label="Virtual space walkthroughs showcase"></video></div>
+          <div class="reel-body"><h3>Virtual Space Walkthroughs</h3><p>Day-to-night &amp; interior transformations.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ACT 3: YOUR BUSINESS SPLIT STAGE -->
+  <!-- ACT 3: INTERACTIVE BUSINESS CONCEPT GENERATOR -->
   <section class="sec sec-alt" id="business">
     <div class="w">
-      <div class="eyebrow">Your business</div>
-      <h2>See your brand here.</h2>
-      <div class="chips" id="bizTabs" role="tablist" aria-label="Industries"></div>
-      <div class="split-stage" id="bizPanel" role="tabpanel" aria-live="polite">
-        <div id="bizCopy"></div>
-        <div class="stage-video-box">
-          <video id="bizVideo" muted autoplay loop playsinline preload="none" aria-label="Service showcase reel"></video>
+      <div class="eyebrow">Try it with your business</div>
+      <h2>Tell us what you do. See your concept.</h2>
+      <div class="chips" id="bizTabs" role="tablist" aria-label="Business categories"></div>
+      <div class="split-stage">
+        <div>
+          <form id="prevForm" style="display:grid;gap:14px">
+            <div class="field-group">
+              <label class="field-label" for="prevIdea">Your business in one line</label>
+              <input class="input" id="prevIdea" type="text" maxlength="200" placeholder="e.g. Organic skincare brand launching a summer serum">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="prevFmt">Video style</label>
+              <select class="input" id="prevFmt">
+                <option value="Ad / Reel">Ad / Reel</option>
+                <option value="Cartoon">Cartoon</option>
+                <option value="AI Character">AI Character</option>
+                <option value="Brand Movie">Brand Movie</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn" id="prevBtn">Preview Concept</button>
+            </div>
+          </form>
+          <div id="prevBeats" style="margin-top:18px;display:grid;gap:8px" aria-live="polite"></div>
+        </div>
+        <div class="stage-video-box" id="prevVisualWrap" style="position:relative">
+          <img id="prevImg" src="assets/img/chai-2.jpg" alt="Generated concept mood preview" style="width:100%;height:100%;object-fit:cover">
+          <span class="concept-tag" style="position:absolute;top:12px;left:12px;margin:0;backdrop-filter:blur(6px)">Concept preview · Not client work</span>
         </div>
       </div>
     </div>
@@ -867,50 +888,69 @@ window.addEventListener('DOMContentLoaded',()=>{
     requestAnimationFrame(animate);
   }
 
-  // Act 2: Your Business split stage with real showcase videos
+  // Act 3: Interactive Business Concept Preview -> POST /api/preview
   const BIZ={
-    'Clinics':{title:'Meet-the-Doctor & Treatment Explainer Concept',desc:'Turn clinic photos into a calm animated explainer showing how a procedure works.',vt:'Ad / Reel',vid:'assets/video/ai-video-showcase.mp4'},
-    'Real Estate':{title:'Day-to-Night Property Story Concept',desc:'Transform site renders into a cinematic dusk walkthrough with warm lighting.',vt:'Brand Movie',vid:'assets/video/Hero-video.mp4'},
-    'D2C':{title:'Product-to-Mascot Launch Concept',desc:'Animate a single product packshot into a memorable mascot reel series.',vt:'Cartoon',vid:'assets/video/ecommerce-showcase.mp4'},
-    'Restaurants':{title:'Signature Dish & Atmosphere Concept',desc:'Highlight steam and craft from still dish photos paired with a playful invite.',vt:'Ad / Reel',vid:'assets/video/ui-ux-showcase.mp4'},
-    'Education':{title:'Visual Course & Campus Story Concept',desc:'Break down complex topics with clean visual metaphors and an AI presenter.',vt:'AI Character',vid:'assets/video/mobile-app-showcase.mp4'},
-    'Manufacturing':{title:'Inside-the-Machine Explainer Concept',desc:'Show how your industrial product works inside using clean animated cutaways.',vt:'Brand Movie',vid:'assets/video/web-development-showcase.mp4'}
+    'Consumer & Retail':{sample:'Specialty chai & snacks D2C brand',fmt:'Ad / Reel'},
+    'Local & Hospitality':{sample:'Boutique rooftop cafe & bakery in Hyderabad',fmt:'Ad / Reel'},
+    'Real Estate & Spaces':{sample:'Luxury lakeside villa community',fmt:'Brand Movie'},
+    'Tech & Digital':{sample:'AI-powered personal finance mobile app',fmt:'AI Character'},
+    'Education & Creators':{sample:'Online design & coding bootcamp',fmt:'Cartoon'},
+    'Enterprise & Industrial':{sample:'Automated solar & EV battery manufacturer',fmt:'Brand Movie'}
   };
-  const tabsEl=$('bizTabs'),copyEl=$('bizCopy'),vidEl=$('bizVideo');
+  const tabsEl=$('bizTabs'),prevIdea=$('prevIdea'),prevFmt=$('prevFmt'),prevBeats=$('prevBeats'),prevImg=$('prevImg');
   const keys=Object.keys(BIZ);
-  let bizVisible=false;
+  let activeGroup=keys[0];
 
-  function pickBiz(k){
-    [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',String(b.textContent===k)));
-    const item=BIZ[k];
-    copyEl.innerHTML=`<span class="concept-tag">Concept preview · Not client work</span><h3>${item.title}</h3><p>${item.desc}</p><a class="btn" href="#lead" data-prefill="${item.vt}">Request this concept</a>`;
-    copyEl.querySelector('[data-prefill]').addEventListener('click',()=>{
-      const radio=document.querySelector(`input[name="videoType"][value="${item.vt}"]`);
-      if(radio)radio.checked=true;
-    });
-    if(bizVisible&&!reduced){
-      if(vidEl.getAttribute('src')!==item.vid){
-        vidEl.src=item.vid;
-        vidEl.play().catch(()=>{});
-      }
-    }else{
-      vidEl.dataset.pendingSrc=item.vid;
+  async function runPreview(idea,group,format){
+    prevBeats.innerHTML='<p>Generating concept preview...</p>';
+    try{
+      const res=await fetch('/api/preview',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({idea,group,format})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||!data.ok)throw new Error(data.error||'Could not generate preview.');
+      prevImg.src=data.image;
+      prevBeats.innerHTML=
+        `<h3 style="font-size:1.15rem;margin-bottom:4px">${data.title}</h3>`+
+        data.beats.map(b=>`<p style="font-size:.9rem;margin:0">${b}</p>`).join('')+
+        `<div style="margin-top:10px"><a class="btn" href="#lead" id="lockConceptBtn">Lock This In &amp; Send &rarr;</a></div>`;
+      $('lockConceptBtn').addEventListener('click',()=>{
+        $('bizLine').value=idea;
+        const radio=document.querySelector(`input[name="videoType"][value="${format}"]`);
+        if(radio)radio.checked=true;
+      });
+    }catch(err){
+      prevBeats.innerHTML=`<p class="err-msg">${err.message}</p>`;
     }
+  }
+
+  function pickGroup(k){
+    activeGroup=k;
+    [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',String(b.textContent===k)));
+    prevIdea.value=BIZ[k].sample;
+    prevFmt.value=BIZ[k].fmt;
+    runPreview(BIZ[k].sample,k,BIZ[k].fmt);
   }
   keys.forEach((k,i)=>{
     const b=document.createElement('button');
     b.type='button';b.role='tab';b.textContent=k;
     b.setAttribute('aria-selected',i===0?'true':'false');
-    b.addEventListener('click',()=>pickBiz(k));
+    b.addEventListener('click',()=>pickGroup(k));
     b.addEventListener('keydown',e=>{
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         const next=(i+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;
-        tabsEl.children[next].focus();pickBiz(keys[next]);
+        tabsEl.children[next].focus();pickGroup(keys[next]);
       }
     });
     tabsEl.appendChild(b);
   });
-  pickBiz(keys[0]);
+  $('prevForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    runPreview(prevIdea.value.trim()||BIZ[activeGroup].sample,activeGroup,prevFmt.value);
+  });
+  pickGroup(keys[0]);
 
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>{
@@ -920,16 +960,6 @@ window.addEventListener('DOMContentLoaded',()=>{
         });
       }
     },{threshold:.05}).observe($('showcase'));
-
-    new IntersectionObserver(es=>{
-      if(es[0].isIntersecting&&!bizVisible){
-        bizVisible=true;
-        if(!reduced&&vidEl.dataset.pendingSrc){
-          vidEl.src=vidEl.dataset.pendingSrc;
-          vidEl.play().catch(()=>{});
-        }
-      }
-    },{threshold:.1}).observe($('business'));
   }
 
   // Mobile sticky bottom CTA
