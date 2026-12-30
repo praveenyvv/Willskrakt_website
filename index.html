@@ -155,7 +155,33 @@ img,svg{display:block;max-width:100%}
   color:var(--pink);margin-bottom:12px;
 }
 
-/* ── ACT 2: YOUR BUSINESS SPLIT STAGE ── */
+/* ── ACT 2: REAL AI VIDEO SHOWCASE ("What we create") ── */
+.reel-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.reel-card{
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:var(--r-md);overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.reel-card:hover{transform:translateY(-3px);border-color:var(--pink)}
+.reel-media{
+  position:relative;aspect-ratio:16/10;background:#040c1f;overflow:hidden;
+}
+.reel-media video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-body{padding:16px 18px}
+.reel-body h3{font-size:1.08rem;margin-bottom:4px}
+.reel-body p{font-size:.88rem}
+.cap-pills{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;
+}
+.cap-pill{
+  padding:8px 16px;border-radius:999px;
+  background:rgba(139,47,158,.18);border:1px solid rgba(255,92,157,.35);
+  color:var(--ink);font-size:.85rem;font-weight:600;
+}
+
+/* ── ACT 3: YOUR BUSINESS SPLIT STAGE ── */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .chips button{
   min-height:44px;padding:10px 18px;border-radius:999px;
@@ -299,6 +325,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   .progress-track{gap:6px}
   .scene-dot{padding:0 10px;font-size:.76rem}
   .split-stage{grid-template-columns:1fr}
+  .reel-grid{grid-template-columns:1fr}
   .stage-video-box{order:-1}
   .cutlist{grid-template-columns:1fr 1fr}
   .svc-grid{grid-template-columns:1fr}
@@ -364,7 +391,47 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     </div>
   </section>
 
-  <!-- ACT 2: YOUR BUSINESS SPLIT STAGE -->
+  <!-- ACT 2: REAL AI VIDEO SHOWCASE -->
+  <section class="sec" id="showcase">
+    <div class="w">
+      <div class="eyebrow">Our vision in motion</div>
+      <h2>What we actually create.</h2>
+      <div class="reel-grid" id="reelGrid">
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ai-video-showcase.mp4" aria-label="Commercial ads and reels showcase"></video></div>
+          <div class="reel-body"><h3>Commercial Ads &amp; Reels</h3><p>Product launches, promos &amp; social reels.</p></div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/Hero-video.mp4" aria-label="3D and brand storytelling showcase"></video></div>
+          <div class="reel-body"><h3>3D &amp; Brand Films</h3><p>Cinematic lighting, motion &amp; storytelling.</p></div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ecommerce-showcase.mp4" aria-label="Product and e-commerce showcase"></video></div>
+          <div class="reel-body"><h3>Product Showcases</h3><p>Studio reveals &amp; e-commerce promos.</p></div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/mobile-app-showcase.mp4" aria-label="App and software demo showcase"></video></div>
+          <div class="reel-body"><h3>App &amp; Tech Demos</h3><p>Interactive feature &amp; product walkthroughs.</p></div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/ui-ux-showcase.mp4" aria-label="Design and motion concepts showcase"></video></div>
+          <div class="reel-body"><h3>Animations &amp; Concepts</h3><p>Stylized visuals, mascots &amp; storyboards.</p></div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/lead-generation-showcase.mp4" aria-label="Campaign creatives showcase"></video></div>
+          <div class="reel-body"><h3>Campaign Creatives</h3><p>Ad variations built for growth.</p></div>
+        </article>
+      </div>
+      <div class="cap-pills" aria-label="Additional AI video capabilities">
+        <span class="cap-pill">Short Animations &amp; Cartoons</span>
+        <span class="cap-pill">Consistent AI Characters</span>
+        <span class="cap-pill">Mini-Movies &amp; Brand Films</span>
+        <span class="cap-pill">Multilingual AI Voiceovers</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: YOUR BUSINESS SPLIT STAGE -->
   <section class="sec sec-alt" id="business">
     <div class="w">
       <div class="eyebrow">Your business</div>
@@ -860,6 +927,14 @@ window.addEventListener('DOMContentLoaded',()=>{
   pickBiz(keys[0]);
 
   if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{
+      if(es[0].isIntersecting){
+        document.querySelectorAll('#reelGrid video[data-src]').forEach(v=>{
+          if(!v.src){v.src=v.dataset.src;if(!reduced)v.play().catch(()=>{})}
+        });
+      }
+    },{threshold:.05}).observe($('showcase'));
+
     new IntersectionObserver(es=>{
       if(es[0].isIntersecting&&!bizVisible){
         bizVisible=true;
