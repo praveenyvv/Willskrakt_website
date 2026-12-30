@@ -173,9 +173,9 @@ img,svg{display:block;max-width:100%}
   display:flex;align-items:center;gap:8px;
 }
 .scene-dot{
-  min-height:44px;padding:8px 14px;border-radius:999px;
+  min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;
   border:1px solid rgba(255,255,255,.22);background:rgba(6,18,43,.58);
-  color:var(--mut);font:600 .82rem/1 var(--ff-body);cursor:pointer;
+  color:var(--mut);font:700 .8rem/1 var(--ff-body);cursor:pointer;
   backdrop-filter:blur(8px);
   transition:background .25s,color .25s,border-color .25s;
 }
@@ -410,24 +410,21 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 
       <div class="w story-hud">
         <div class="story-content">
-          <div class="eyebrow" id="sceneEyebrow">Chapter 01 · The Picture</div>
           <h1 id="sceneTitle">It all starts with a picture.</h1>
-          <p class="scene-desc" id="sceneDesc">One ordinary phone photo of a cup of chai. No studio, no crew, no lighting rig — just the spark.</p>
           <div class="story-actions" id="storyActions">
             <a class="btn" href="#lead">Get a concept</a>
-            <a class="btn btn-ghost" href="#lead">Skip to contact ↓</a>
           </div>
         </div>
 
         <div class="story-bottom-bar">
           <nav class="progress-track" aria-label="Story chapters">
-            <button type="button" class="scene-dot" data-scene="0" aria-current="step">01. Picture</button>
-            <button type="button" class="scene-dot" data-scene="1">02. Product Ad</button>
-            <button type="button" class="scene-dot" data-scene="2">03. Character</button>
-            <button type="button" class="scene-dot" data-scene="3">04. Mini Movie</button>
+            <button type="button" class="scene-dot" data-scene="0" aria-current="step" aria-label="Scene 1: Picture">01</button>
+            <button type="button" class="scene-dot" data-scene="1" aria-label="Scene 2: Product Ad">02</button>
+            <button type="button" class="scene-dot" data-scene="2" aria-label="Scene 3: Character">03</button>
+            <button type="button" class="scene-dot" data-scene="3" aria-label="Scene 4: Mini Movie">04</button>
           </nav>
           <div class="stage-controls">
-            <span class="scroll-cue" id="scrollCue">Scroll to evolve ↓</span>
+            <span class="scroll-cue" id="scrollCue">Scroll ↓</span>
             <button type="button" class="pause-btn" id="pauseBtn" aria-pressed="false">Pause</button>
           </div>
         </div>
@@ -439,8 +436,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   <section class="sec sec-alt" id="business">
     <div class="w">
       <div class="eyebrow">Your business</div>
-      <h2>See your brand in a story like this.</h2>
-      <p class="sec-sub">Pick your industry to preview one video concept we could produce for you.</p>
+      <h2>See your brand here.</h2>
       <div class="chips" id="bizTabs" role="tablist" aria-label="Industries"></div>
       <div class="concept-card" id="bizPanel" role="tabpanel" aria-live="polite"></div>
     </div>
@@ -450,27 +446,27 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   <section class="sec" id="process">
     <div class="w">
       <div class="eyebrow">How it works</div>
-      <h2>From rough idea to final cut.</h2>
+      <h2>Idea to final cut.</h2>
       <div class="steps-grid">
         <article class="step-card">
           <span class="step-num">1</span>
           <h3>Idea</h3>
-          <p>You share what you sell and any phone photo, sketch, or logo you already have.</p>
+          <p>Share what you sell and any photo you have.</p>
         </article>
         <article class="step-card">
           <span class="step-num">2</span>
           <h3>Storyboard</h3>
-          <p>We write the script and lock the visual frames before full production begins.</p>
+          <p>Approve the script and frames first.</p>
         </article>
         <article class="step-card">
           <span class="step-num">3</span>
           <h3>Production</h3>
-          <p>Our team generates and directs the scenes, characters, voiceover, and sound.</p>
+          <p>We direct scenes, voice, and motion.</p>
         </article>
         <article class="step-card">
           <span class="step-num">4</span>
           <h3>Final video</h3>
-          <p>You receive ready-to-post cuts formatted for reels, ads, and your website.</p>
+          <p>Ready for reels, ads, and your site.</p>
         </article>
       </div>
     </div>
@@ -481,14 +477,13 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     <div class="w">
       <div class="eyebrow">Where your viewers go next</div>
       <h2>We also build the destination.</h2>
-      <p class="sec-sub">Great video brings attention. Our full-stack studio builds the websites, apps, and funnels that turn viewers into customers.</p>
       <div class="svc-grid">
-        <a class="svc-link" href="web-development"><strong>Web development</strong><span>Fast, conversion-focused websites &amp; web apps &rarr;</span></a>
-        <a class="svc-link" href="mobile-app-development"><strong>Mobile apps</strong><span>iOS &amp; Android products built to scale &rarr;</span></a>
-        <a class="svc-link" href="ui-ux-designing"><strong>UI/UX design</strong><span>Interfaces crafted for clarity and trust &rarr;</span></a>
-        <a class="svc-link" href="e-commerce-development"><strong>E-commerce</strong><span>Online storefronts built for checkout speed &rarr;</span></a>
-        <a class="svc-link" href="lead-generation"><strong>Lead generation</strong><span>Campaigns and funnels that capture demand &rarr;</span></a>
-        <a class="svc-link" href="quality-assurance"><strong>Quality assurance</strong><span>Testing that keeps every release reliable &rarr;</span></a>
+        <a class="svc-link" href="web-development"><strong>Web development</strong><span>Fast websites &amp; web apps &rarr;</span></a>
+        <a class="svc-link" href="mobile-app-development"><strong>Mobile apps</strong><span>iOS &amp; Android apps &rarr;</span></a>
+        <a class="svc-link" href="ui-ux-designing"><strong>UI/UX design</strong><span>Clean, modern interfaces &rarr;</span></a>
+        <a class="svc-link" href="e-commerce-development"><strong>E-commerce</strong><span>High-speed online stores &rarr;</span></a>
+        <a class="svc-link" href="lead-generation"><strong>Lead generation</strong><span>Funnels that convert &rarr;</span></a>
+        <a class="svc-link" href="quality-assurance"><strong>Quality assurance</strong><span>Reliable testing &amp; QA &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -499,7 +494,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
       <div class="lead-wrap">
         <div class="eyebrow">Start your story</div>
         <h2>What's your cup?</h2>
-        <p>Tell us what you want to create and we will reply with a custom video concept for your brand.</p>
+        <p>Drop a line about your business for a custom video concept.</p>
 
         <form class="lead-form" id="leadForm" novalidate>
           <div class="hp-field" aria-hidden="true">
@@ -590,10 +585,10 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   const isMobile=()=>matchMedia('(max-width:768px)').matches;
 
   const scenes=[
-    {eyebrow:'Chapter 01 · The Picture',title:'It all starts with a picture.',desc:'One ordinary phone photo of a cup of chai. No studio, no crew, no lighting rig — just the spark.',cta:false},
-    {eyebrow:'Chapter 02 · Studio Light & Steam',title:'Then light, steam, and motion enter.',desc:'The exact same cup gains dramatic rim lighting, slow-motion steam, and commercial polish.',cta:true},
-    {eyebrow:'Chapter 03 · Character & Voice',title:'Next, we give it a personality.',desc:'Your product evolves into an expressive animated character or mascot people remember.',cta:true},
-    {eyebrow:'Chapter 04 · The Mini Movie',title:'Until it becomes a story they feel.',desc:'A rainy evening stall, warm lantern glow, and cinema-grade pacing — directed without a camera crew.',cta:true}
+    {title:'It all starts with a picture.',cta:false},
+    {title:'Add light and steam.',cta:true},
+    {title:'Give it a voice.',cta:true},
+    {title:'Now it’s a film.',cta:true}
   ];
 
   const layers=[...document.querySelectorAll('.scene-layer')];
@@ -623,9 +618,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   function setScene(idx){
     if(idx!==activeScene){
       activeScene=idx;
-      $('sceneEyebrow').textContent=scenes[idx].eyebrow;
       $('sceneTitle').textContent=scenes[idx].title;
-      $('sceneDesc').textContent=scenes[idx].desc;
       layers.forEach((l,i)=>l.classList.toggle('is-active',i===idx));
       dots.forEach((d,i)=>d.setAttribute('aria-current',i===idx?'step':'false'));
       loadVideo(idx);
