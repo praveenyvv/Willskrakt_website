@@ -686,7 +686,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 
     // Stage 4: 3D Hanging Glowing Lantern + Rain Streaks
     const lanternGroup=new THREE.Group();
-    lanternGroup.position.set(1.85,2.45,0.4);
+    lanternGroup.position.set(1.35,1.35,0.25);
     lanternGroup.scale.set(0.001,0.001,0.001);
     stageGroup.add(lanternGroup);
 
@@ -734,11 +734,13 @@ window.addEventListener('DOMContentLoaded',()=>{
       camera.aspect=w/h;
       camera.updateProjectionMatrix();
       if(isMobile()){
-        stageGroup.position.set(0,0.42,0);
-        stageGroup.scale.set(0.84,0.84,0.84);
+        stageGroup.position.set(0,0.88,0);
+        stageGroup.scale.set(0.68,0.68,0.68);
+        lanternGroup.position.set(1.08,1.32,0.25);
       }else{
         stageGroup.position.set(1.25,-0.05,0);
         stageGroup.scale.set(1,1,1);
+        lanternGroup.position.set(1.35,1.35,0.25);
       }
     }
     resizeGL();
@@ -753,9 +755,10 @@ window.addEventListener('DOMContentLoaded',()=>{
       const p=smoothP;
 
       // Camera dolly & cup 3D orbit
-      camera.position.z=lerp(6.4,5.2,clamp(p*1.2,0,1));
+      const zStart=isMobile()?7.0:6.4,zEnd=isMobile()?6.2:5.2;
+      camera.position.z=lerp(zStart,zEnd,clamp(p*1.2,0,1));
       camera.position.y=lerp(1.5,1.15,p);
-      camera.lookAt(isMobile()?0:0.75,isMobile()?0.1:-0.05,0);
+      camera.lookAt(isMobile()?0:0.75,isMobile()?0.12:-0.05,0);
 
       cupGroup.rotation.y=mx+p*Math.PI*0.35-0.25;
       cupGroup.rotation.x=my+Math.sin(t*1.2)*0.02;
