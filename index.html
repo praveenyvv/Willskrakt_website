@@ -12,7 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="robots" content="index, follow">
 <title>Willskrakt | AI Video Generation, Ads, Cartoons &amp; Digital Studio</title>
-<meta name="description" content="It all starts with a picture. Watch a single sketch evolve into a studio product ad, animated character, and brand film with Willskrakt.">
+<meta name="description" content="It all starts with a picture. Watch a single photo of chai evolve into a studio product ad, 3D mascot, and cinematic film with Willskrakt.">
 <link rel="canonical" href="https://willskrakt.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Willskrakt | It All Starts With a Picture">
@@ -30,14 +30,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --navy:#08336b;
   --vio:#8b2f9e;
   --pink:#ff5c9d;
-  --amber:#fbbf24;
   --ink:#f3f5ff;
   --mut:#b8c2e0;
   --bdr:rgba(255,255,255,.14);
   --grad:linear-gradient(90deg,var(--vio),var(--pink));
   --ff-head:'Syne',sans-serif;
   --ff-body:'Plus Jakarta Sans',system-ui,sans-serif;
-  --ts-h1:clamp(2.1rem,5.2vw,4.2rem);
+  --ts-h1:clamp(2.2rem,5.4vw,4.35rem);
   --ts-h2:clamp(1.7rem,4.2vw,2.85rem);
   --ts-h3:clamp(1.15rem,2vw,1.45rem);
   --ts-body:clamp(.96rem,1.2vw,1.06rem);
@@ -61,7 +60,7 @@ body{
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--ff-head);line-height:1.06;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--ff-head);line-height:1.05;letter-spacing:-.025em}
 h1{font-size:var(--ts-h1)}
 h2{font-size:var(--ts-h2);margin-bottom:var(--sp-md)}
 h3{font-size:var(--ts-h3)}
@@ -69,7 +68,7 @@ p{color:var(--mut)}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
-.w{width:min(1140px,100% - 32px);margin-inline:auto}
+.w{width:min(1160px,100% - 32px);margin-inline:auto}
 
 /* ── HEADER ── */
 .hdr{
@@ -96,82 +95,70 @@ img,svg{display:block;max-width:100%}
 .btn:hover{transform:translateY(-1px);opacity:.95}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
-/* ── PINNED 2D DOODLE SCROLL STORY ── */
+/* ── SCROLL-CRAFT DIMENSIONAL PINNED HERO (SCENES 1–4) ── */
 .story-track{
   position:relative;
-  height:360vh;
-  background:
-    radial-gradient(circle at 75% 24%,rgba(139,47,158,.28),transparent 48%),
-    radial-gradient(circle at 14% 82%,rgba(8,51,107,.65),transparent 55%);
+  height:380vh;
 }
 .story-sticky{
   position:sticky;top:var(--hdr-h);
   height:calc(100svh - var(--hdr-h));
-  display:flex;align-items:center;overflow:hidden;
+  overflow:hidden;
+  display:flex;align-items:flex-end;
+  padding-bottom:clamp(32px,6vh,68px);
 }
-.story-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);
-  align-items:center;width:100%;
+.stage-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:#040c1f;
 }
-.story-copy{position:relative;z-index:2}
-.story-copy h1{
+.scene-plate{
+  position:absolute;inset:0;opacity:0;will-change:opacity,transform;
+  transform:scale(1.04);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);
+}
+.scene-plate.is-active{opacity:1;transform:scale(1)}
+.scene-plate img{
+  width:100%;height:100%;object-fit:cover;object-position:68% 50%;
+}
+.stage-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+}
+.stage-scrim{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(4,10,24,.9) 0%,rgba(4,10,24,.56) 44%,rgba(4,10,24,.08) 78%),
+    linear-gradient(0deg,rgba(4,10,24,.82) 0%,rgba(4,10,24,.08) 46%,rgba(4,10,24,.22) 100%);
+}
+.story-hud{
+  position:relative;z-index:3;width:100%;
+}
+.story-content{
+  max-width:540px;
+}
+.story-content h1{
   margin-bottom:20px;color:#fff;
-  transition:opacity .3s ease,transform .3s ease;
+  text-shadow:0 8px 32px rgba(0,0,0,.45);
 }
 .story-actions{
   display:flex;flex-wrap:wrap;align-items:center;gap:12px;
   opacity:0;transform:translateY(10px);
-  transition:opacity .35s ease,transform .35s ease;
-  pointer-events:none;
-  margin-bottom:24px;
+  transition:opacity .4s ease,transform .4s ease;
+  pointer-events:none;margin-bottom:22px;
 }
 .story-actions.is-visible{opacity:1;transform:none;pointer-events:auto}
 .story-bottom-bar{
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
 }
 .progress-track{display:flex;align-items:center;gap:8px}
 .scene-dot{
   min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);background:rgba(6,18,43,.58);
+  border:1px solid rgba(255,255,255,.24);background:rgba(6,18,43,.62);
   color:var(--mut);font:700 .8rem/1 var(--ff-body);cursor:pointer;
+  backdrop-filter:blur(8px);
   transition:background .25s,color .25s,border-color .25s;
 }
 .scene-dot[aria-current="step"]{background:#fff;color:var(--navy);border-color:#fff}
-.scroll-cue{font-size:.86rem;font-weight:600;color:var(--mut)}
-
-/* ── EDITORIAL 2D DOODLE STAGE ── */
-.doodle-stage{
-  position:relative;width:min(100%,460px);aspect-ratio:1/1;
-  margin-inline:auto;display:grid;place-items:center;
-}
-.doodle-svg{
-  width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 20px 50px rgba(0,0,0,.45));
-}
-.d-layer{transition:opacity .45s ease,transform .55s cubic-bezier(.22,.61,.36,1)}
-.d-stroke{
-  fill:none;stroke-linecap:round;stroke-linejoin:round;
-  transition:stroke-dashoffset .75s cubic-bezier(.22,.61,.36,1),opacity .45s ease;
-}
-@keyframes steamFloat{
-  0%,100%{transform:translateY(0) scaleY(1);opacity:.78}
-  50%{transform:translateY(-8px) scaleY(1.06);opacity:1}
-}
-@keyframes rainDrop{
-  0%{transform:translate(0,0);opacity:0}
-  20%{opacity:.65}
-  100%{transform:translate(-14px,38px);opacity:0}
-}
-@keyframes blinkEye{
-  0%,92%,100%{transform:scaleY(1)}
-  96%{transform:scaleY(.12)}
-}
-.anim-steam{animation:steamFloat 3.2s ease-in-out infinite;transform-origin:center}
-.anim-steam-2{animation:steamFloat 3.8s ease-in-out .6s infinite;transform-origin:center}
-.anim-eye{animation:blinkEye 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.anim-rain{animation:rainDrop 1.4s linear infinite}
-.anim-rain-2{animation:rainDrop 1.6s linear .5s infinite}
-.anim-rain-3{animation:rainDrop 1.3s linear .9s infinite}
+.scroll-cue{font-size:.86rem;font-weight:600;color:rgba(243,245,255,.85)}
 
 /* ── SECTIONS ── */
 .sec{padding:var(--sp-xl) 0;position:relative}
@@ -182,7 +169,7 @@ img,svg{display:block;max-width:100%}
   color:var(--pink);margin-bottom:12px;
 }
 
-/* ── SCENE 5: YOUR BUSINESS CONCEPTS ── */
+/* ── ACT 2: YOUR BUSINESS SPLIT STAGE WITH REAL SHOWCASE VIDEO ── */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .chips button{
   min-height:44px;padding:10px 18px;border-radius:999px;
@@ -191,11 +178,11 @@ img,svg{display:block;max-width:100%}
   transition:background .2s,color .2s,border-color .2s;
 }
 .chips button[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
-.concept-card{
-  background:linear-gradient(145deg,var(--navy),rgba(139,47,158,.45));
-  border:1px solid var(--bdr);border-radius:var(--r-md);
-  padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow);
-  display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;
+.split-stage{
+  background:linear-gradient(145deg,var(--navy),rgba(139,47,158,.42));
+  border:1px solid var(--bdr);border-radius:var(--r-lg);
+  padding:clamp(22px,3.5vw,38px);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
 }
 .concept-tag{
   display:inline-block;padding:5px 12px;border-radius:999px;
@@ -203,27 +190,33 @@ img,svg{display:block;max-width:100%}
   color:#ffd1e4;font-size:.76rem;font-weight:700;letter-spacing:.06em;
   text-transform:uppercase;margin-bottom:12px;
 }
-.concept-card h3{font-size:clamp(1.35rem,2.4vw,1.85rem);margin-bottom:10px}
-.concept-meta{
-  background:rgba(6,18,43,.55);border:1px solid var(--bdr);
-  border-radius:var(--r-sm);padding:18px;
+.split-stage h3{font-size:clamp(1.35rem,2.4vw,1.9rem);margin-bottom:10px}
+.split-stage p{margin-bottom:18px}
+.stage-video-box{
+  position:relative;aspect-ratio:16/10;border-radius:var(--r-md);
+  overflow:hidden;border:1px solid var(--bdr);background:#040c1f;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
 }
-.concept-meta p{font-size:.9rem;margin-bottom:12px}
+.stage-video-box video{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
 
-/* ── SCENE 6: HOW IT WORKS ── */
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step-card{
-  background:var(--surface);border:1px solid var(--bdr);
-  border-radius:var(--r-md);padding:24px;
+/* ── ACT 3: RHYTHMIC PRODUCTION CUTLIST ── */
+.cutlist{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--bdr);border:1px solid var(--bdr);
+  border-radius:var(--r-md);overflow:hidden;
 }
-.step-num{
-  display:inline-grid;place-items:center;width:36px;height:36px;
-  border-radius:50%;background:var(--grad);color:#fff;
-  font:800 .95rem/1 var(--ff-head);margin-bottom:14px;
+.cut-item{
+  background:var(--surface);padding:28px 22px;
 }
-.step-card h3{margin-bottom:8px}
+.cut-num{
+  font:800 .85rem/1 var(--ff-head);color:var(--pink);
+  letter-spacing:.08em;margin-bottom:14px;display:block;
+}
+.cut-item h3{margin-bottom:8px}
 
-/* ── SCENE 7: OTHER SERVICES ── */
+/* ── ACT 4: DESTINATION LINKS ── */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .svc-link{
   display:flex;flex-direction:column;justify-content:space-between;gap:8px;
@@ -235,7 +228,7 @@ img,svg{display:block;max-width:100%}
 .svc-link strong{font-family:var(--ff-head);font-size:1.08rem}
 .svc-link span{font-size:.88rem;color:var(--mut)}
 
-/* ── SCENE 8: LEAD FORM ("What's your cup?") ── */
+/* ── ACT 5: LEAD CAPTURE ("What's your cup?") ── */
 .lead-wrap{
   background:linear-gradient(155deg,var(--surface),rgba(139,47,158,.24));
   border:1px solid var(--bdr);border-radius:var(--r-lg);
@@ -310,23 +303,27 @@ dialog.priv-dlg::backdrop{background:rgba(4,10,24,.75);backdrop-filter:blur(4px)
 dialog.priv-dlg h3{margin-bottom:10px}
 dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 
-/* ── MOBILE LAYOUT (≤ 768px) ── */
+/* ── MOBILE ART DIRECTION (≤ 768px — separate focal crop & bottom-up scrim) ── */
 @media(max-width:768px){
   :root{--hdr-h:58px}
   .skip-link{display:none}
-  .story-track{height:320vh}
+  .story-track{height:330vh}
   .story-sticky{
-    align-items:flex-start;padding-top:16px;
-    padding-bottom:calc(74px + env(safe-area-inset-bottom));
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
   }
-  .story-grid{grid-template-columns:1fr;gap:12px}
-  .doodle-stage{order:-1;width:min(72vw,280px)}
-  .story-copy h1{font-size:clamp(1.75rem,7.4vw,2.35rem);margin-bottom:12px}
-  .story-actions{margin-bottom:14px}
+  .scene-plate img{
+    object-position:74% 38%;
+  }
+  .stage-scrim{
+    background:linear-gradient(0deg,rgba(4,10,24,.95) 0%,rgba(4,10,24,.66) 44%,rgba(4,10,24,.12) 78%);
+  }
+  .story-content h1{font-size:clamp(1.85rem,7.8vw,2.5rem);margin-bottom:14px}
+  .story-actions{margin-bottom:16px}
   .progress-track{gap:6px}
   .scene-dot{padding:0 10px;font-size:.76rem}
-  .concept-card{grid-template-columns:1fr}
-  .steps-grid{grid-template-columns:1fr 1fr}
+  .split-stage{grid-template-columns:1fr}
+  .stage-video-box{order:-1}
+  .cutlist{grid-template-columns:1fr 1fr}
   .svc-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
   .sec{padding:56px 0}
@@ -334,7 +331,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   .mob-sticky-cta{display:block}
 }
 @media(max-width:420px){
-  .steps-grid{grid-template-columns:1fr}
+  .cutlist{grid-template-columns:1fr}
 }
 
 /* ── REDUCED MOTION ── */
@@ -342,7 +339,9 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
   .story-track{height:auto}
-  .story-sticky{position:static;height:auto;padding:48px 0}
+  .story-sticky{position:static;height:auto;padding:56px 0}
+  .scene-plate{opacity:0;transform:none}
+  .scene-plate[data-slide="0"]{opacity:1}
   .story-actions{opacity:1;transform:none;pointer-events:auto}
   .scroll-cue{display:none}
 }
@@ -363,135 +362,85 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 </header>
 
 <main>
-  <!-- PINNED 2D DOODLE SCROLL STORY -->
-  <section class="story-track" id="storyTrack" aria-label="It all starts with a sketch">
+  <!-- ACT 1: DIMENSIONAL SCROLL-CRAFT HERO -->
+  <section class="story-track" id="storyTrack" aria-label="It all starts with a picture">
     <div class="story-sticky">
-      <div class="w story-grid">
-        <div class="story-copy">
+      <div class="stage-bg">
+        <div class="scene-plate is-active" data-slide="0">
+          <img src="assets/img/chai-1.jpg" alt="Plain phone photo of a terracotta cup of hot masala chai on a wooden table" decoding="async">
+        </div>
+        <div class="scene-plate" data-slide="1">
+          <img src="assets/img/chai-2.jpg" alt="Terracotta chai cup in dramatic dark-navy and magenta studio lighting with rising steam" loading="lazy" decoding="async">
+        </div>
+        <div class="scene-plate" data-slide="2">
+          <img src="assets/img/chai-3.jpg" alt="3D animated terracotta chai cup mascot with expressive eyes and warm smile" loading="lazy" decoding="async">
+        </div>
+        <div class="scene-plate" data-slide="3">
+          <img src="assets/img/chai-4.jpg" alt="3D chai cup mascot at a lantern-lit roadside stall in gentle night rain" loading="lazy" decoding="async">
+        </div>
+        <canvas class="stage-canvas" id="stageCanvas" aria-hidden="true"></canvas>
+        <div class="stage-scrim"></div>
+      </div>
+
+      <div class="w story-hud">
+        <div class="story-content">
           <h1 id="sceneTitle">It all starts with a picture.</h1>
           <div class="story-actions" id="storyActions">
             <a class="btn" href="#lead">Get a concept</a>
           </div>
-          <div class="story-bottom-bar">
-            <nav class="progress-track" aria-label="Story chapters">
-              <button type="button" class="scene-dot" data-scene="0" aria-current="step" aria-label="Scene 1: Picture">01</button>
-              <button type="button" class="scene-dot" data-scene="1" aria-label="Scene 2: Light and Steam">02</button>
-              <button type="button" class="scene-dot" data-scene="2" aria-label="Scene 3: Character">03</button>
-              <button type="button" class="scene-dot" data-scene="3" aria-label="Scene 4: Film">04</button>
-            </nav>
-            <span class="scroll-cue" id="scrollCue">Scroll ↓</span>
-          </div>
         </div>
 
-        <!-- Locked-position 2D Editorial Doodle Stage (cup stays in exact same spot across all 4 scenes) -->
-        <div class="doodle-stage" aria-hidden="true">
-          <svg class="doodle-svg" viewBox="0 0 420 420" fill="none">
-            <defs>
-              <radialGradient id="studioGlow" cx="50%" cy="54%" r="44%">
-                <stop offset="0%" stop-color="#ff5c9d" stop-opacity=".38"/>
-                <stop offset="55%" stop-color="#8b2f9e" stop-opacity=".18"/>
-                <stop offset="100%" stop-color="#06122b" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity=".55"/>
-                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <!-- Layer 4 (0.75–1.0): Roadside stall awning, lantern & rain (drawn behind/around the fixed cup) -->
-            <g id="layerFilm" class="d-layer" style="opacity:0">
-              <circle cx="322" cy="112" r="64" fill="url(#lanternGlow)"/>
-              <path class="d-stroke" d="M44 92 Q210 64 376 92 L356 126 Q210 106 64 126 Z" stroke="#ff5c9d" stroke-width="2.5" stroke-dasharray="700" stroke-dashoffset="0"/>
-              <path class="d-stroke" d="M64 126 L64 338 M356 126 L356 338" stroke="rgba(243,245,255,.32)" stroke-width="2"/>
-              <!-- Hanging lantern -->
-              <path class="d-stroke" d="M322 104 L322 126" stroke="#fbbf24" stroke-width="2"/>
-              <rect x="309" y="126" width="26" height="34" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="rgba(251,191,36,.12)"/>
-              <!-- Gentle diagonal rain lines -->
-              <g stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round">
-                <line class="anim-rain" x1="88" y1="145" x2="76" y2="178"/>
-                <line class="anim-rain-2" x1="142" y1="138" x2="130" y2="171"/>
-                <line class="anim-rain-3" x1="278" y1="142" x2="266" y2="175"/>
-                <line class="anim-rain" x1="342" y1="185" x2="330" y2="218"/>
-                <line class="anim-rain-2" x1="96" y1="242" x2="84" y2="275"/>
-              </g>
-            </g>
-
-            <!-- Layer 2 (0.25–1.0): Studio rim glow & rising hand-drawn steam -->
-            <g id="layerStudio" class="d-layer" style="opacity:0">
-              <circle cx="210" cy="230" r="165" fill="url(#studioGlow)"/>
-              <path class="d-stroke anim-steam" d="M182 186 C168 158, 198 140, 184 112" stroke="#ff5c9d" stroke-width="3"/>
-              <path class="d-stroke anim-steam-2" d="M210 180 C196 148, 228 130, 214 98" stroke="#f3f5ff" stroke-width="3"/>
-              <path class="d-stroke anim-steam" d="M238 186 C226 160, 250 144, 238 118" stroke="#fbbf24" stroke-width="2.6"/>
-              <!-- Subtle doodle sparkle accents -->
-              <path class="d-stroke" d="M312 192 L316 202 L326 206 L316 210 L312 220 L308 210 L298 206 L308 202 Z" stroke="#ff5c9d" stroke-width="2"/>
-              <circle cx="102" cy="204" r="3.5" fill="#fbbf24"/>
-            </g>
-
-            <!-- Layer 1 (Always visible, anchored at exact same spot): Clean 2D Ink Doodle Chai Cup -->
-            <g id="layerCup" class="d-layer">
-              <!-- Ground / table sketch line -->
-              <path class="d-stroke" d="M114 338 Q210 344 306 338" stroke="rgba(243,245,255,.45)" stroke-width="2.5"/>
-              <!-- Cup body -->
-              <path class="d-stroke" d="M150 210 L166 322 Q168 336 210 336 Q252 336 254 322 L270 210" stroke="#f3f5ff" stroke-width="3.5" fill="rgba(12,31,71,.65)"/>
-              <!-- Cup rim & tea surface -->
-              <ellipse cx="210" cy="210" rx="60" ry="13" stroke="#f3f5ff" stroke-width="3.5" fill="rgba(251,191,36,.18)"/>
-              <path class="d-stroke" d="M164 212 Q210 221 256 212" stroke="#fbbf24" stroke-width="2.2"/>
-              <!-- Subtle hand-drawn shading lines on cup -->
-              <path class="d-stroke" d="M166 244 L170 272 M176 254 L179 278" stroke="rgba(243,245,255,.35)" stroke-width="2"/>
-            </g>
-
-            <!-- Layer 3 (0.50–1.0): Minimal expressive character features on the exact same cup -->
-            <g id="layerChar" class="d-layer" style="opacity:0">
-              <g class="anim-eye">
-                <circle cx="192" cy="264" r="6.5" fill="#f3f5ff"/>
-                <circle cx="228" cy="264" r="6.5" fill="#f3f5ff"/>
-                <circle cx="194" cy="263" r="2.2" fill="#06122b"/>
-                <circle cx="230" cy="263" r="2.2" fill="#06122b"/>
-              </g>
-              <path class="d-stroke" d="M185 251 Q192 246 199 250 M221 250 Q228 246 235 251" stroke="#f3f5ff" stroke-width="2.2"/>
-              <path class="d-stroke" d="M198 286 Q210 296 222 286" stroke="#ff5c9d" stroke-width="3"/>
-              <!-- Subtle voice / expression wave arcs -->
-              <path class="d-stroke" d="M276 246 Q286 256 276 266 M287 239 Q301 256 287 273" stroke="#ff5c9d" stroke-width="2.2"/>
-            </g>
-          </svg>
+        <div class="story-bottom-bar">
+          <nav class="progress-track" aria-label="Story chapters">
+            <button type="button" class="scene-dot" data-scene="0" aria-current="step" aria-label="Scene 1: Picture">01</button>
+            <button type="button" class="scene-dot" data-scene="1" aria-label="Scene 2: Studio Light">02</button>
+            <button type="button" class="scene-dot" data-scene="2" aria-label="Scene 3: 3D Character">03</button>
+            <button type="button" class="scene-dot" data-scene="3" aria-label="Scene 4: Mini Movie">04</button>
+          </nav>
+          <span class="scroll-cue" id="scrollCue">Scroll ↓</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCENE 5: YOUR BUSINESS -->
+  <!-- ACT 2: YOUR BUSINESS SPLIT STAGE -->
   <section class="sec sec-alt" id="business">
     <div class="w">
       <div class="eyebrow">Your business</div>
       <h2>See your brand here.</h2>
       <div class="chips" id="bizTabs" role="tablist" aria-label="Industries"></div>
-      <div class="concept-card" id="bizPanel" role="tabpanel" aria-live="polite"></div>
+      <div class="split-stage" id="bizPanel" role="tabpanel" aria-live="polite">
+        <div id="bizCopy"></div>
+        <div class="stage-video-box">
+          <video id="bizVideo" muted autoplay loop playsinline preload="none" aria-label="Service showcase reel"></video>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SCENE 6: HOW IT WORKS -->
+  <!-- ACT 3: RHYTHMIC PRODUCTION CUTLIST -->
   <section class="sec" id="process">
     <div class="w">
       <div class="eyebrow">How it works</div>
       <h2>Idea to final cut.</h2>
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-num">1</span>
+      <div class="cutlist">
+        <article class="cut-item">
+          <span class="cut-num">01</span>
           <h3>Idea</h3>
           <p>Share what you sell and any photo you have.</p>
         </article>
-        <article class="step-card">
-          <span class="step-num">2</span>
+        <article class="cut-item">
+          <span class="cut-num">02</span>
           <h3>Storyboard</h3>
           <p>Approve the script and frames first.</p>
         </article>
-        <article class="step-card">
-          <span class="step-num">3</span>
+        <article class="cut-item">
+          <span class="cut-num">03</span>
           <h3>Production</h3>
           <p>We direct scenes, voice, and motion.</p>
         </article>
-        <article class="step-card">
-          <span class="step-num">4</span>
+        <article class="cut-item">
+          <span class="cut-num">04</span>
           <h3>Final video</h3>
           <p>Ready for reels, ads, and your site.</p>
         </article>
@@ -499,7 +448,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     </div>
   </section>
 
-  <!-- SCENE 7: OTHER SERVICES -->
+  <!-- ACT 4: WHERE YOUR VIEWERS GO NEXT -->
   <section class="sec sec-alt" id="services">
     <div class="w">
       <div class="eyebrow">Where your viewers go next</div>
@@ -515,7 +464,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     </div>
   </section>
 
-  <!-- SCENE 8: LEAD CAPTURE ("What's your cup?") -->
+  <!-- ACT 5: LEAD CAPTURE ("What's your cup?") -->
   <section class="sec" id="lead">
     <div class="w">
       <div class="lead-wrap">
@@ -609,6 +558,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 (()=>{
   const $=id=>document.getElementById(id);
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const isMobile=()=>matchMedia('(max-width:768px)').matches;
 
   const scenes=[
     {title:'It all starts with a picture.',cta:false},
@@ -617,28 +567,18 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     {title:'Now it’s a film.',cta:true}
   ];
 
+  const plates=[...document.querySelectorAll('.scene-plate')];
   const dots=[...document.querySelectorAll('.scene-dot')];
-  const layerStudio=$('layerStudio'),layerChar=$('layerChar'),layerFilm=$('layerFilm');
 
   let activeScene=0,progress=0;
   function setScene(idx,p){
     if(idx!==activeScene){
       activeScene=idx;
       $('sceneTitle').textContent=scenes[idx].title;
+      plates.forEach((pl,i)=>pl.classList.toggle('is-active',i===idx));
       dots.forEach((d,i)=>d.setAttribute('aria-current',i===idx?'step':'false'));
     }
-    // Smoothly layer 2D doodle elements onto the exact same fixed cup
-    layerStudio.style.opacity=p>=0.18||idx>=1?1:0;
-    layerChar.style.opacity=p>=0.45||idx>=2?1:0;
-    layerFilm.style.opacity=p>=0.72||idx>=3?1:0;
     $('storyActions').classList.toggle('is-visible',scenes[idx].cta||p>0.16);
-  }
-
-  // Reduced motion shows the full completed doodle cleanly
-  if(reduced){
-    layerStudio.style.opacity=1;
-    layerChar.style.opacity=1;
-    layerFilm.style.opacity=1;
   }
 
   const track=$('storyTrack');
@@ -662,25 +602,84 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     scrollTo({top:track.offsetTop+(total*(i+0.12)/4),behavior:'smooth'});
   }));
 
-  // Scene 5: Your Business concept tabs (clearly labeled as concepts)
+  // Independent foreground atmospheric depth plane (steam wisps, sparks, gentle rain)
+  const cvs=$('stageCanvas'),ctx=cvs.getContext('2d');
+  let cw=0,ch=0;
+  function resizeCvs(){
+    const r=cvs.parentElement.getBoundingClientRect();
+    cw=cvs.width=Math.max(1,Math.floor(r.width));
+    ch=cvs.height=Math.max(1,Math.floor(r.height));
+  }
+  resizeCvs();
+  addEventListener('resize',resizeCvs,{passive:true});
+
+  const motes=Array.from({length:24},(_,i)=>({
+    x:0.45+Math.random()*0.5,
+    y:Math.random(),
+    r:2+Math.random()*4,
+    vy:-(0.0005+Math.random()*0.0012),
+    phase:i*0.8
+  }));
+
+  function drawFore(ts){
+    const t=ts*0.001;
+    ctx.clearRect(0,0,cw,ch);
+    const p=progress;
+    // Soft rising steam / studio motes in Scenes 2-3
+    if(p>0.18&&p<0.85){
+      motes.forEach(m=>{
+        m.y=(m.y+m.vy+1)%1;
+        const px=(m.x+Math.sin(t+m.phase)*0.015)*cw;
+        const py=m.y*ch;
+        const alpha=0.14+0.12*Math.sin(t*1.5+m.phase);
+        ctx.fillStyle=p>0.48?`rgba(255,92,157,${alpha})`:`rgba(255,255,255,${alpha})`;
+        ctx.beginPath();ctx.arc(px,py,m.r,0,Math.PI*2);ctx.fill();
+      });
+    }
+    // Gentle rain foreground streaks in Scene 4
+    if(p>=0.7){
+      const ra=Math.min(0.32,(p-0.7)*1.1);
+      ctx.strokeStyle=`rgba(186,230,253,${ra})`;
+      ctx.lineWidth=1.2;
+      for(let i=0;i<26;i++){
+        const rx=((i*109+t*260)%cw);
+        const ry=((i*149+t*560)%ch);
+        ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-7,ry+26);ctx.stroke();
+      }
+    }
+    if(!reduced)requestAnimationFrame(drawFore);
+  }
+  if(!reduced)requestAnimationFrame(drawFore);
+
+  // Act 2: Your Business split stage with real showcase videos
   const BIZ={
-    'Clinics':{title:'Meet-the-Doctor & Treatment Explainer Concept',desc:'Turn clinic photos into a calm 30-second animated explainer showing how a procedure works — helping patients feel comfortable before booking.',vt:'Ad / Reel'},
-    'Real Estate':{title:'Day-to-Night Property Story Concept',desc:'Transform architectural renders or site photos into a cinematic dusk walkthrough with warm lighting and subtle neighbourhood story beats.',vt:'Brand Movie'},
-    'D2C':{title:'Product-to-Mascot Launch Concept',desc:'Start with a single packshot of your product, animate it into a memorable mascot, and build a repeatable reel series around it.',vt:'Cartoon'},
-    'Restaurants':{title:'Signature Dish & Atmosphere Reel Concept',desc:'Highlight steam, texture, and kitchen craft from still dish photos — paired with a playful animated character invite for weekend diners.',vt:'Ad / Reel'},
-    'Education':{title:'Visual Course & Campus Story Concept',desc:'Break down complex topics with clean 2D/3D visual metaphors and an approachable AI presenter for admissions and course previews.',vt:'AI Character'},
-    'Manufacturing':{title:'Inside-the-Machine Explainer Concept',desc:'Show how your industrial product works from the inside using clean animated cutaways — no factory shutdown or camera rig needed.',vt:'Brand Movie'}
+    'Clinics':{title:'Meet-the-Doctor & Treatment Explainer Concept',desc:'Turn clinic photos into a calm animated explainer showing how a procedure works.',vt:'Ad / Reel',vid:'assets/video/ai-video-showcase.mp4'},
+    'Real Estate':{title:'Day-to-Night Property Story Concept',desc:'Transform site renders into a cinematic dusk walkthrough with warm lighting.',vt:'Brand Movie',vid:'assets/video/Hero-video.mp4'},
+    'D2C':{title:'Product-to-Mascot Launch Concept',desc:'Animate a single product packshot into a memorable mascot reel series.',vt:'Cartoon',vid:'assets/video/ecommerce-showcase.mp4'},
+    'Restaurants':{title:'Signature Dish & Atmosphere Concept',desc:'Highlight steam and craft from still dish photos paired with a playful invite.',vt:'Ad / Reel',vid:'assets/video/ui-ux-showcase.mp4'},
+    'Education':{title:'Visual Course & Campus Story Concept',desc:'Break down complex topics with clean visual metaphors and an AI presenter.',vt:'AI Character',vid:'assets/video/mobile-app-showcase.mp4'},
+    'Manufacturing':{title:'Inside-the-Machine Explainer Concept',desc:'Show how your industrial product works inside using clean animated cutaways.',vt:'Brand Movie',vid:'assets/video/web-development-showcase.mp4'}
   };
-  const tabsEl=$('bizTabs'),panelEl=$('bizPanel');
+  const tabsEl=$('bizTabs'),copyEl=$('bizCopy'),vidEl=$('bizVideo');
   const keys=Object.keys(BIZ);
+  let bizVisible=false;
+
   function pickBiz(k){
     [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',String(b.textContent===k)));
     const item=BIZ[k];
-    panelEl.innerHTML=`<div><span class="concept-tag">Concept preview · Not client work</span><h3>${item.title}</h3><p>${item.desc}</p></div><div class="concept-meta"><p><strong>Suggested format:</strong> ${item.vt}</p><a class="btn" href="#lead" data-prefill="${item.vt}">Request this concept</a></div>`;
-    panelEl.querySelector('[data-prefill]').addEventListener('click',()=>{
+    copyEl.innerHTML=`<span class="concept-tag">Concept preview · Not client work</span><h3>${item.title}</h3><p>${item.desc}</p><a class="btn" href="#lead" data-prefill="${item.vt}">Request this concept</a>`;
+    copyEl.querySelector('[data-prefill]').addEventListener('click',()=>{
       const radio=document.querySelector(`input[name="videoType"][value="${item.vt}"]`);
       if(radio)radio.checked=true;
     });
+    if(bizVisible&&!reduced){
+      if(vidEl.getAttribute('src')!==item.vid){
+        vidEl.src=item.vid;
+        vidEl.play().catch(()=>{});
+      }
+    }else{
+      vidEl.dataset.pendingSrc=item.vid;
+    }
   }
   keys.forEach((k,i)=>{
     const b=document.createElement('button');
@@ -696,6 +695,18 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     tabsEl.appendChild(b);
   });
   pickBiz(keys[0]);
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{
+      if(es[0].isIntersecting&&!bizVisible){
+        bizVisible=true;
+        if(!reduced&&vidEl.dataset.pendingSrc){
+          vidEl.src=vidEl.dataset.pendingSrc;
+          vidEl.play().catch(()=>{});
+        }
+      }
+    },{threshold:.1}).observe($('business'));
+  }
 
   // Mobile sticky bottom CTA: hide when #lead is visible or keyboard opens
   const mobSticky=$('mobSticky'),leadSec=$('lead');
