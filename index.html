@@ -12,16 +12,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="robots" content="index, follow">
 <title>Willskrakt | AI Video Generation, Ads, Cartoons &amp; Digital Studio</title>
-<meta name="description" content="It all starts with a picture. Watch a single photo of chai evolve into a studio product ad, 3D mascot, and cinematic film with Willskrakt.">
+<meta name="description" content="It all starts with a picture. Scroll to watch a 3D cup of chai transform into a studio product ad, 3D mascot, and cinematic brand film.">
 <link rel="canonical" href="https://willskrakt.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Willskrakt | It All Starts With a Picture">
-<meta property="og:description" content="Ads, reels, animated characters, and brand films — plus the websites and apps where your viewers go next.">
+<meta property="og:title" content="Willskrakt | 3D AI Video &amp; Digital Studio">
+<meta property="og:description" content="Ads, reels, 3D characters, and brand films — plus the websites and apps where your viewers go next.">
 <meta property="og:url" content="https://willskrakt.com/">
 <meta property="og:image" content="https://willskrakt.com/assets/img/og-banner.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/three.min.js" defer></script>
 <style>
 :root{
   --bg:#06122b;
@@ -95,10 +96,14 @@ img,svg{display:block;max-width:100%}
 .btn:hover{transform:translateY(-1px);opacity:.95}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
-/* ── SCROLL-CRAFT DIMENSIONAL PINNED HERO (SCENES 1–4) ── */
+/* ── REAL 3D CHAI SCROLL HERO (SCENES 1–4) ── */
 .story-track{
   position:relative;
   height:380vh;
+  background:
+    radial-gradient(circle at 72% 35%,rgba(139,47,158,.24),transparent 48%),
+    radial-gradient(circle at 20% 80%,rgba(8,51,107,.6),transparent 55%),
+    #040c1f;
 }
 .story-sticky{
   position:sticky;top:var(--hdr-h);
@@ -107,34 +112,15 @@ img,svg{display:block;max-width:100%}
   display:flex;align-items:flex-end;
   padding-bottom:clamp(32px,6vh,68px);
 }
-.stage-bg{
-  position:absolute;inset:0;z-index:0;overflow:hidden;
-  background:#040c1f;
-}
-.scene-plate{
-  position:absolute;inset:0;opacity:0;will-change:opacity,transform;
-  transform:scale(1.04);
-  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);
-}
-.scene-plate.is-active{opacity:1;transform:scale(1)}
-.scene-plate img{
-  width:100%;height:100%;object-fit:cover;object-position:68% 50%;
-}
-.stage-canvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+.gl-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;
 }
 .stage-scrim{
   position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(4,10,24,.9) 0%,rgba(4,10,24,.56) 44%,rgba(4,10,24,.08) 78%),
-    linear-gradient(0deg,rgba(4,10,24,.82) 0%,rgba(4,10,24,.08) 46%,rgba(4,10,24,.22) 100%);
+  background:linear-gradient(90deg,rgba(4,10,24,.82) 0%,rgba(4,10,24,.32) 45%,transparent 75%);
 }
-.story-hud{
-  position:relative;z-index:3;width:100%;
-}
-.story-content{
-  max-width:540px;
-}
+.story-hud{position:relative;z-index:3;width:100%}
+.story-content{max-width:520px}
 .story-content h1{
   margin-bottom:20px;color:#fff;
   text-shadow:0 8px 32px rgba(0,0,0,.45);
@@ -169,7 +155,7 @@ img,svg{display:block;max-width:100%}
   color:var(--pink);margin-bottom:12px;
 }
 
-/* ── ACT 2: YOUR BUSINESS SPLIT STAGE WITH REAL SHOWCASE VIDEO ── */
+/* ── ACT 2: YOUR BUSINESS SPLIT STAGE ── */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .chips button{
   min-height:44px;padding:10px 18px;border-radius:999px;
@@ -197,9 +183,7 @@ img,svg{display:block;max-width:100%}
   overflow:hidden;border:1px solid var(--bdr);background:#040c1f;
   box-shadow:0 18px 40px rgba(0,0,0,.45);
 }
-.stage-video-box video{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
+.stage-video-box video{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ── ACT 3: RHYTHMIC PRODUCTION CUTLIST ── */
 .cutlist{
@@ -207,9 +191,7 @@ img,svg{display:block;max-width:100%}
   background:var(--bdr);border:1px solid var(--bdr);
   border-radius:var(--r-md);overflow:hidden;
 }
-.cut-item{
-  background:var(--surface);padding:28px 22px;
-}
+.cut-item{background:var(--surface);padding:28px 22px}
 .cut-num{
   font:800 .85rem/1 var(--ff-head);color:var(--pink);
   letter-spacing:.08em;margin-bottom:14px;display:block;
@@ -303,19 +285,14 @@ dialog.priv-dlg::backdrop{background:rgba(4,10,24,.75);backdrop-filter:blur(4px)
 dialog.priv-dlg h3{margin-bottom:10px}
 dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 
-/* ── MOBILE ART DIRECTION (≤ 768px — separate focal crop & bottom-up scrim) ── */
+/* ── MOBILE ART DIRECTION (≤ 768px) ── */
 @media(max-width:768px){
   :root{--hdr-h:58px}
   .skip-link{display:none}
   .story-track{height:330vh}
-  .story-sticky{
-    padding-bottom:calc(78px + env(safe-area-inset-bottom));
-  }
-  .scene-plate img{
-    object-position:74% 38%;
-  }
+  .story-sticky{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   .stage-scrim{
-    background:linear-gradient(0deg,rgba(4,10,24,.95) 0%,rgba(4,10,24,.66) 44%,rgba(4,10,24,.12) 78%);
+    background:linear-gradient(0deg,rgba(4,10,24,.94) 0%,rgba(4,10,24,.5) 45%,transparent 75%);
   }
   .story-content h1{font-size:clamp(1.85rem,7.8vw,2.5rem);margin-bottom:14px}
   .story-actions{margin-bottom:16px}
@@ -339,9 +316,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
   .story-track{height:auto}
-  .story-sticky{position:static;height:auto;padding:56px 0}
-  .scene-plate{opacity:0;transform:none}
-  .scene-plate[data-slide="0"]{opacity:1}
+  .story-sticky{position:static;height:auto;min-height:460px;padding:48px 0}
   .story-actions{opacity:1;transform:none;pointer-events:auto}
   .scroll-cue{display:none}
 }
@@ -362,25 +337,11 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 </header>
 
 <main>
-  <!-- ACT 1: DIMENSIONAL SCROLL-CRAFT HERO -->
-  <section class="story-track" id="storyTrack" aria-label="It all starts with a picture">
+  <!-- ACT 1: LIVE THREE.JS 3D CHAI SCROLL STORY -->
+  <section class="story-track" id="storyTrack" aria-label="Interactive 3D chai story">
     <div class="story-sticky">
-      <div class="stage-bg">
-        <div class="scene-plate is-active" data-slide="0">
-          <img src="assets/img/chai-1.jpg" alt="Plain phone photo of a terracotta cup of hot masala chai on a wooden table" decoding="async">
-        </div>
-        <div class="scene-plate" data-slide="1">
-          <img src="assets/img/chai-2.jpg" alt="Terracotta chai cup in dramatic dark-navy and magenta studio lighting with rising steam" loading="lazy" decoding="async">
-        </div>
-        <div class="scene-plate" data-slide="2">
-          <img src="assets/img/chai-3.jpg" alt="3D animated terracotta chai cup mascot with expressive eyes and warm smile" loading="lazy" decoding="async">
-        </div>
-        <div class="scene-plate" data-slide="3">
-          <img src="assets/img/chai-4.jpg" alt="3D chai cup mascot at a lantern-lit roadside stall in gentle night rain" loading="lazy" decoding="async">
-        </div>
-        <canvas class="stage-canvas" id="stageCanvas" aria-hidden="true"></canvas>
-        <div class="stage-scrim"></div>
-      </div>
+      <canvas class="gl-canvas" id="glCanvas" aria-hidden="true"></canvas>
+      <div class="stage-scrim"></div>
 
       <div class="w story-hud">
         <div class="story-content">
@@ -555,7 +516,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 </dialog>
 
 <script>
-(()=>{
+window.addEventListener('DOMContentLoaded',()=>{
   const $=id=>document.getElementById(id);
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const isMobile=()=>matchMedia('(max-width:768px)').matches;
@@ -566,90 +527,289 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     {title:'Give it a voice.',cta:true},
     {title:'Now it’s a film.',cta:true}
   ];
-
-  const plates=[...document.querySelectorAll('.scene-plate')];
   const dots=[...document.querySelectorAll('.scene-dot')];
+  let activeScene=0,targetP=0,smoothP=0;
 
-  let activeScene=0,progress=0;
   function setScene(idx,p){
     if(idx!==activeScene){
       activeScene=idx;
       $('sceneTitle').textContent=scenes[idx].title;
-      plates.forEach((pl,i)=>pl.classList.toggle('is-active',i===idx));
       dots.forEach((d,i)=>d.setAttribute('aria-current',i===idx?'step':'false'));
     }
     $('storyActions').classList.toggle('is-visible',scenes[idx].cta||p>0.16);
   }
 
   const track=$('storyTrack');
-  let rafScroll=0;
-  function updateScroll(){
-    rafScroll=0;
+  function updateTarget(){
     const rect=track.getBoundingClientRect();
     const total=track.offsetHeight-innerHeight;
     if(total>0){
-      progress=Math.min(1,Math.max(0,-rect.top/total));
-      setScene(Math.min(3,Math.floor(progress*4)),progress);
+      targetP=Math.min(1,Math.max(0,-rect.top/total));
+      setScene(Math.min(3,Math.floor(targetP*4)),targetP);
     }
   }
-  addEventListener('scroll',()=>{
-    if(!reduced&&!rafScroll)rafScroll=requestAnimationFrame(updateScroll);
-  },{passive:true});
+  addEventListener('scroll',()=>{if(!reduced)updateTarget()},{passive:true});
 
   dots.forEach((d,i)=>d.addEventListener('click',()=>{
-    if(reduced){setScene(i,i/3);return}
+    if(reduced){targetP=smoothP=i/3;setScene(i,targetP);return}
     const total=track.offsetHeight-innerHeight;
     scrollTo({top:track.offsetTop+(total*(i+0.12)/4),behavior:'smooth'});
   }));
 
-  // Independent foreground atmospheric depth plane (steam wisps, sparks, gentle rain)
-  const cvs=$('stageCanvas'),ctx=cvs.getContext('2d');
-  let cw=0,ch=0;
-  function resizeCvs(){
-    const r=cvs.parentElement.getBoundingClientRect();
-    cw=cvs.width=Math.max(1,Math.floor(r.width));
-    ch=cvs.height=Math.max(1,Math.floor(r.height));
-  }
-  resizeCvs();
-  addEventListener('resize',resizeCvs,{passive:true});
+  // ── THREE.JS REAL 3D CHAI CUP & 4-STAGE SCROLL MORPH ──
+  const canvas=$('glCanvas');
+  if(window.THREE){
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 
-  const motes=Array.from({length:24},(_,i)=>({
-    x:0.45+Math.random()*0.5,
-    y:Math.random(),
-    r:2+Math.random()*4,
-    vy:-(0.0005+Math.random()*0.0012),
-    phase:i*0.8
-  }));
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+    camera.position.set(0,1.45,6.2);
 
-  function drawFore(ts){
-    const t=ts*0.001;
-    ctx.clearRect(0,0,cw,ch);
-    const p=progress;
-    // Soft rising steam / studio motes in Scenes 2-3
-    if(p>0.18&&p<0.85){
-      motes.forEach(m=>{
-        m.y=(m.y+m.vy+1)%1;
-        const px=(m.x+Math.sin(t+m.phase)*0.015)*cw;
-        const py=m.y*ch;
-        const alpha=0.14+0.12*Math.sin(t*1.5+m.phase);
-        ctx.fillStyle=p>0.48?`rgba(255,92,157,${alpha})`:`rgba(255,255,255,${alpha})`;
-        ctx.beginPath();ctx.arc(px,py,m.r,0,Math.PI*2);ctx.fill();
-      });
+    // Lighting
+    const amb=new THREE.AmbientLight(0xdbeafe,0.75);
+    scene.add(amb);
+    const keyLight=new THREE.DirectionalLight(0xfff3e0,1.35);
+    keyLight.position.set(4,6,5);
+    scene.add(keyLight);
+
+    const pinkRim=new THREE.PointLight(0xff5c9d,0,12);
+    pinkRim.position.set(-2.6,1.8,-1.5);
+    scene.add(pinkRim);
+
+    const vioRim=new THREE.PointLight(0x8b2f9e,0,12);
+    vioRim.position.set(3.2,2.2,-1.8);
+    scene.add(vioRim);
+
+    const lanternLight=new THREE.PointLight(0xfbbf24,0,10);
+    lanternLight.position.set(1.85,2.45,0.6);
+    scene.add(lanternLight);
+
+    // World anchor (shifts right on desktop, centered-high on mobile)
+    const stageGroup=new THREE.Group();
+    scene.add(stageGroup);
+
+    // Pedestal / table disc
+    const table=new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2,2.35,0.18,48),
+      new THREE.MeshStandardMaterial({color:0x1b1418,roughness:0.7,metalness:0.15})
+    );
+    table.position.y=-1.28;
+    stageGroup.add(table);
+
+    // Cup group (rotates smoothly with scroll)
+    const cupGroup=new THREE.Group();
+    stageGroup.add(cupGroup);
+
+    // Realistic tapered Kulhad cup via LatheGeometry
+    const pts=[
+      new THREE.Vector2(0.0,-1.18),
+      new THREE.Vector2(0.68,-1.18),
+      new THREE.Vector2(0.74,-0.8),
+      new THREE.Vector2(0.88,0.0),
+      new THREE.Vector2(1.02,0.88),
+      new THREE.Vector2(1.06,0.96),
+      new THREE.Vector2(0.96,0.96),
+      new THREE.Vector2(0.84,0.1),
+      new THREE.Vector2(0.62,-1.06),
+      new THREE.Vector2(0.0,-1.06)
+    ];
+    const clayMat=new THREE.MeshStandardMaterial({
+      color:0xc96b3b,roughness:0.68,metalness:0.06
+    });
+    const cupMesh=new THREE.Mesh(new THREE.LatheGeometry(pts,48),clayMat);
+    cupGroup.add(cupMesh);
+
+    // Decorative clay ridge rings
+    [-0.25,0.45].forEach(y=>{
+      const r=y>0?0.97:0.84;
+      const ring=new THREE.Mesh(
+        new THREE.TorusGeometry(r,0.022,12,48),
+        new THREE.MeshStandardMaterial({color:0xa85027,roughness:0.72})
+      );
+      ring.rotation.x=Math.PI/2;
+      ring.position.y=y;
+      cupGroup.add(ring);
+    });
+
+    // Hot masala chai liquid surface inside the cup
+    const teaMesh=new THREE.Mesh(
+      new THREE.CircleGeometry(0.93,40),
+      new THREE.MeshStandardMaterial({color:0x8c4a22,roughness:0.22,metalness:0.1})
+    );
+    teaMesh.rotation.x=-Math.PI/2;
+    teaMesh.position.y=0.76;
+    cupGroup.add(teaMesh);
+
+    // Stage 2: 3D Volumetric Steam Puffs
+    const steamGroup=new THREE.Group();
+    cupGroup.add(steamGroup);
+    const steamMat=new THREE.MeshStandardMaterial({
+      color:0xf3f5ff,transparent:true,opacity:0,roughness:1
+    });
+    const steamPuffs=Array.from({length:12},(_,i)=>{
+      const m=new THREE.Mesh(new THREE.SphereGeometry(0.14+Math.random()*0.12,16,16),steamMat.clone());
+      m.userData={phase:i*0.55,rx:(Math.random()-.5)*0.45,rz:(Math.random()-.5)*0.45,spd:0.45+Math.random()*0.35};
+      steamGroup.add(m);
+      return m;
+    });
+
+    // Stage 3: 3D Cartoon Mascot Face (scales in smoothly onto front of cup)
+    const faceGroup=new THREE.Group();
+    faceGroup.position.set(0,0.05,0.92);
+    faceGroup.scale.set(0.001,0.001,0.001);
+    cupGroup.add(faceGroup);
+
+    const whiteMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.2});
+    const darkMat=new THREE.MeshStandardMaterial({color:0x06122b,roughness:0.15});
+    const pinkMat=new THREE.MeshStandardMaterial({color:0xff5c9d,roughness:0.35,emissive:0xff5c9d,emissiveIntensity:0.2});
+
+    const eyes=[-0.3,0.3].map(x=>{
+      const eyeHolder=new THREE.Group();
+      eyeHolder.position.set(x,0.12,0);
+      const sclera=new THREE.Mesh(new THREE.SphereGeometry(0.16,24,24),whiteMat);
+      sclera.scale.set(1,1.12,0.55);
+      const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.085,20,20),darkMat);
+      pupil.position.set(0,0,0.07);
+      const glint=new THREE.Mesh(new THREE.SphereGeometry(0.028,12,12),whiteMat);
+      glint.position.set(0.035,0.04,0.13);
+      eyeHolder.add(sclera,pupil,glint);
+      faceGroup.add(eyeHolder);
+      return eyeHolder;
+    });
+
+    // Smile arc
+    const smile=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.035,12,24,Math.PI),pinkMat);
+    smile.rotation.z=Math.PI;
+    smile.position.set(0,-0.16,0.02);
+    faceGroup.add(smile);
+
+    // Stage 4: 3D Hanging Glowing Lantern + Rain Streaks
+    const lanternGroup=new THREE.Group();
+    lanternGroup.position.set(1.85,2.45,0.4);
+    lanternGroup.scale.set(0.001,0.001,0.001);
+    stageGroup.add(lanternGroup);
+
+    const lanternGlass=new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22,0.18,0.44,16),
+      new THREE.MeshStandardMaterial({color:0xfbbf24,emissive:0xf59e0b,emissiveIntensity:1.6,roughness:0.2})
+    );
+    const lanternCap=new THREE.Mesh(
+      new THREE.ConeGeometry(0.32,0.2,16),
+      new THREE.MeshStandardMaterial({color:0x1e293b,roughness:0.5})
+    );
+    lanternCap.position.y=0.3;
+    const cord=new THREE.Mesh(
+      new THREE.CylinderGeometry(0.015,0.015,1.6,8),
+      new THREE.MeshBasicMaterial({color:0x475569})
+    );
+    cord.position.y=1.1;
+    lanternGroup.add(lanternGlass,lanternCap,cord);
+
+    // 3D Rain streaks
+    const rainCount=120;
+    const rainPos=new Float32Array(rainCount*6);
+    for(let i=0;i<rainCount;i++){
+      const x=(Math.random()-0.5)*10,y=(Math.random()-0.5)*7,z=(Math.random()-0.5)*6;
+      rainPos[i*6]=x;rainPos[i*6+1]=y;rainPos[i*6+2]=z;
+      rainPos[i*6+3]=x-0.08;rainPos[i*6+4]=y-0.42;rainPos[i*6+5]=z;
     }
-    // Gentle rain foreground streaks in Scene 4
-    if(p>=0.7){
-      const ra=Math.min(0.32,(p-0.7)*1.1);
-      ctx.strokeStyle=`rgba(186,230,253,${ra})`;
-      ctx.lineWidth=1.2;
-      for(let i=0;i<26;i++){
-        const rx=((i*109+t*260)%cw);
-        const ry=((i*149+t*560)%ch);
-        ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-7,ry+26);ctx.stroke();
+    const rainGeo=new THREE.BufferGeometry();
+    rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+    const rainMat=new THREE.LineBasicMaterial({color:0x7dd3fc,transparent:true,opacity:0});
+    const rainLines=new THREE.LineSegments(rainGeo,rainMat);
+    scene.add(rainLines);
+
+    let mx=0,my=0;
+    addEventListener('pointermove',e=>{
+      if(reduced||isMobile()||e.pointerType!=='mouse')return;
+      mx=(e.clientX/innerWidth-0.5)*0.45;
+      my=(e.clientY/innerHeight-0.5)*0.25;
+    },{passive:true});
+
+    function resizeGL(){
+      const r=canvas.parentElement.getBoundingClientRect();
+      const w=Math.max(1,r.width),h=Math.max(1,r.height);
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      camera.updateProjectionMatrix();
+      if(isMobile()){
+        stageGroup.position.set(0,0.42,0);
+        stageGroup.scale.set(0.84,0.84,0.84);
+      }else{
+        stageGroup.position.set(1.25,-0.05,0);
+        stageGroup.scale.set(1,1,1);
       }
     }
-    if(!reduced)requestAnimationFrame(drawFore);
+    resizeGL();
+    addEventListener('resize',resizeGL,{passive:true});
+
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+
+    function animate(ts){
+      const t=ts*0.001;
+      smoothP=reduced?targetP:lerp(smoothP,targetP,0.08);
+      const p=smoothP;
+
+      // Camera dolly & cup 3D orbit
+      camera.position.z=lerp(6.4,5.2,clamp(p*1.2,0,1));
+      camera.position.y=lerp(1.5,1.15,p);
+      camera.lookAt(isMobile()?0:0.75,isMobile()?0.1:-0.05,0);
+
+      cupGroup.rotation.y=mx+p*Math.PI*0.35-0.25;
+      cupGroup.rotation.x=my+Math.sin(t*1.2)*0.02;
+      cupGroup.position.y=p>0.45?Math.sin(t*2.4)*0.06:0;
+
+      // Stage 2: Studio rim lights + 3D rising steam
+      const s2=clamp((p-0.12)/0.25,0,1);
+      pinkRim.intensity=s2*4.5;
+      vioRim.intensity=s2*3.8;
+      steamPuffs.forEach(m=>{
+        const life=(t*m.userData.spd+m.userData.phase)%1;
+        m.position.set(
+          m.userData.rx+Math.sin(t*2+m.userData.phase)*0.12,
+          0.9+life*1.75,
+          m.userData.rz
+        );
+        const sc=0.6+life*1.2;
+        m.scale.set(sc,sc,sc);
+        m.material.opacity=s2*Math.sin(life*Math.PI)*0.34;
+      });
+
+      // Stage 3: 3D Cartoon Eyes & Smile pop in
+      const s3=clamp((p-0.42)/0.2,0,1);
+      const fs=Math.max(0.001,s3);
+      faceGroup.scale.set(fs,fs,fs);
+      const blink=(t%4.2)>4.02?0.12:1;
+      eyes.forEach(e=>e.scale.y=blink);
+
+      // Stage 4: 3D Glowing Lantern + Rain
+      const s4=clamp((p-0.68)/0.22,0,1);
+      const ls=Math.max(0.001,s4);
+      lanternGroup.scale.set(ls,ls,ls);
+      lanternGroup.rotation.z=Math.sin(t*1.8)*0.04;
+      lanternLight.intensity=s4*3.6;
+      rainMat.opacity=s4*0.42;
+      if(s4>0.02&&!reduced){
+        const pos=rainGeo.attributes.position.array;
+        for(let i=0;i<rainCount;i++){
+          pos[i*6]-=0.02;pos[i*6+1]-=0.14;
+          pos[i*6+3]-=0.02;pos[i*6+4]-=0.14;
+          if(pos[i*6+1]<-3.5){
+            const nx=(Math.random()-0.5)*10,ny=3.5;
+            pos[i*6]=nx;pos[i*6+1]=ny;
+            pos[i*6+3]=nx-0.08;pos[i*6+4]=ny-0.42;
+          }
+        }
+        rainGeo.attributes.position.needsUpdate=true;
+      }
+
+      renderer.render(scene,camera);
+      if(!reduced)requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
   }
-  if(!reduced)requestAnimationFrame(drawFore);
 
   // Act 2: Your Business split stage with real showcase videos
   const BIZ={
@@ -708,7 +868,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
     },{threshold:.1}).observe($('business'));
   }
 
-  // Mobile sticky bottom CTA: hide when #lead is visible or keyboard opens
+  // Mobile sticky bottom CTA
   const mobSticky=$('mobSticky'),leadSec=$('lead');
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>{
@@ -785,7 +945,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
       submitBtn.textContent='Send Me a Concept';
     }
   });
-})();
+});
 </script>
 </body>
 </html>
