@@ -173,50 +173,6 @@ img,svg{display:block;max-width:100%}
 .reel-body h3{font-size:1.08rem;margin-bottom:4px}
 .reel-body p{font-size:.88rem}
 
-/* ── ACT 3: PINNED 2D PRESENTER ("Idea to final cut.") ── */
-.proc-track{
-  position:relative;height:300vh;
-  background:linear-gradient(180deg,rgba(8,51,107,.22),rgba(6,18,43,0));
-}
-.proc-sticky{
-  position:sticky;top:var(--hdr-h);
-  height:calc(100svh - var(--hdr-h));
-  display:flex;align-items:center;overflow:hidden;
-}
-.proc-grid{
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);
-  align-items:center;width:100%;
-}
-.proc-steps{display:grid;gap:10px;margin-top:16px}
-.proc-step{
-  display:flex;align-items:flex-start;gap:14px;padding:14px 16px;
-  border-radius:var(--r-sm);border:1px solid transparent;
-  background:transparent;text-align:left;width:100%;cursor:pointer;
-  color:var(--mut);transition:background .3s,border-color .3s,color .3s,transform .3s;
-}
-.proc-step.is-active{
-  background:var(--surface);border-color:var(--bdr);color:var(--ink);
-  transform:translateX(4px);
-}
-.proc-num{
-  font:800 .85rem/1 var(--ff-head);color:var(--pink);padding-top:3px;flex-shrink:0;
-}
-.proc-step h3{font-size:1.05rem;margin-bottom:2px;color:inherit}
-.proc-step p{font-size:.88rem;margin:0}
-.proc-stage{
-  position:relative;aspect-ratio:16/9;width:100%;
-  border-radius:var(--r-lg);border:1px solid var(--bdr);
-  background:#06122b;
-  box-shadow:var(--shadow);overflow:hidden;
-}
-.p-scene{
-  position:absolute;inset:0;opacity:0;transform:scale(1.03);
-  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1);
-  pointer-events:none;
-}
-.p-scene.is-active{opacity:1;transform:scale(1)}
-.p-scene img{width:100%;height:100%;object-fit:cover;display:block}
-
 /* ── ACT 4: DESTINATION LINKS ── */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .svc-link{
@@ -317,14 +273,6 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   .story-actions{margin-bottom:16px}
   .progress-track{gap:6px}
   .scene-dot{padding:0 10px;font-size:.76rem}
-  .proc-track{height:280vh}
-  .proc-sticky{align-items:flex-start;padding-top:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-  .proc-grid{grid-template-columns:1fr;gap:12px}
-  .proc-stage{order:-1;aspect-ratio:16/9;max-height:none}
-  .proc-grid h2{font-size:1.5rem;margin-bottom:8px}
-  .proc-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-  .proc-step{padding:10px 12px;gap:8px}
-  .proc-step p{display:none}
   .reel-grid{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
@@ -335,8 +283,8 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
-  .story-track,.proc-track{height:auto}
-  .story-sticky,.proc-sticky{position:static;height:auto;min-height:460px;padding:48px 0}
+  .story-track{height:auto}
+  .story-sticky{position:static;height:auto;min-height:460px;padding:48px 0}
   .story-actions{opacity:1;transform:none;pointer-events:auto}
   .scroll-cue{display:none}
 }
@@ -414,51 +362,6 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
           <div class="reel-media"><video muted autoplay loop playsinline preload="none" data-src="assets/video/web-development-showcase.mp4" aria-label="Virtual space walkthroughs showcase"></video></div>
           <div class="reel-body"><h3>Virtual Space Walkthroughs</h3><p>Day-to-night &amp; interior transformations.</p></div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACT 3: PINNED 2D FEMALE PRESENTER ("Idea to final cut.") -->
-  <section class="proc-track" id="process" aria-label="Idea to final cut">
-    <div class="proc-sticky">
-      <div class="w proc-grid">
-        <div>
-          <div class="eyebrow">How it works</div>
-          <h2>Idea to final cut.</h2>
-          <div class="proc-steps" id="procSteps">
-            <button type="button" class="proc-step is-active" data-p="0">
-              <span class="proc-num">01</span>
-              <div><h3>Idea</h3><p>Share what you sell and any photo you have.</p></div>
-            </button>
-            <button type="button" class="proc-step" data-p="1">
-              <span class="proc-num">02</span>
-              <div><h3>Storyboard</h3><p>Approve the script and frames first.</p></div>
-            </button>
-            <button type="button" class="proc-step" data-p="2">
-              <span class="proc-num">03</span>
-              <div><h3>Production</h3><p>We direct scenes, voice, and motion.</p></div>
-            </button>
-            <button type="button" class="proc-step" data-p="3">
-              <span class="proc-num">04</span>
-              <div><h3>Final video</h3><p>Ready for reels, ads, and your site.</p></div>
-            </button>
-          </div>
-        </div>
-
-        <div class="proc-stage">
-          <div class="p-scene is-active" data-ps="0">
-            <img src="assets/img/proc-1.jpg" alt="Creative director presenting an initial glowing idea spark" decoding="async">
-          </div>
-          <div class="p-scene" data-ps="1">
-            <img src="assets/img/proc-2.jpg" alt="Creative director presenting three glowing storyboard frames" loading="lazy" decoding="async">
-          </div>
-          <div class="p-scene" data-ps="2">
-            <img src="assets/img/proc-3.jpg" alt="Creative director directing audio waveforms and video editing tracks" loading="lazy" decoding="async">
-          </div>
-          <div class="p-scene" data-ps="3">
-            <img src="assets/img/proc-4.jpg" alt="Creative director presenting the finished widescreen video" loading="lazy" decoding="async">
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -867,39 +770,6 @@ window.addEventListener('DOMContentLoaded',()=>{
     }
     requestAnimationFrame(animate);
   }
-
-  // Act 3: Pinned 2D Female Presenter ("Idea to final cut.") — reverses cleanly on scroll up
-  const procTrack=$('process');
-  const procSteps=[...document.querySelectorAll('.proc-step')];
-  const pScenes=[...document.querySelectorAll('.p-scene')];
-  let activeProc=0;
-
-  function setProc(idx){
-    if(idx===activeProc&&procSteps[idx].classList.contains('is-active'))return;
-    activeProc=idx;
-    procSteps.forEach((s,i)=>s.classList.toggle('is-active',i===idx));
-    pScenes.forEach((sc,i)=>sc.classList.toggle('is-active',i===idx));
-  }
-
-  function updateProcScroll(){
-    const rect=procTrack.getBoundingClientRect();
-    const total=procTrack.offsetHeight-innerHeight;
-    if(total>0&&rect.top<=0&&rect.bottom>=innerHeight){
-      const p=Math.min(1,Math.max(0,-rect.top/total));
-      setProc(Math.min(3,Math.floor(p*4)));
-    }else if(rect.top>0){
-      setProc(0);
-    }else if(rect.bottom<innerHeight){
-      setProc(3);
-    }
-  }
-  addEventListener('scroll',()=>{if(!reduced)requestAnimationFrame(updateProcScroll)},{passive:true});
-
-  procSteps.forEach((btn,i)=>btn.addEventListener('click',()=>{
-    if(reduced){setProc(i);return}
-    const total=procTrack.offsetHeight-innerHeight;
-    scrollTo({top:procTrack.offsetTop+(total*(i+0.12)/4),behavior:'smooth'});
-  }));
 
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>{
