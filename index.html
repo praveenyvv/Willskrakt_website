@@ -269,10 +269,13 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   .stage-scrim{
     background:linear-gradient(0deg,rgba(4,10,24,.94) 0%,rgba(4,10,24,.5) 45%,transparent 75%);
   }
-  .story-content h1{font-size:clamp(1.85rem,7.8vw,2.5rem);margin-bottom:14px}
+  .story-hud{padding-inline:6px}
+  .story-content h1{font-size:clamp(1.75rem,7.2vw,2.4rem);margin-bottom:14px}
   .story-actions{margin-bottom:16px}
+  .story-bottom-bar{gap:8px}
   .progress-track{gap:6px}
-  .scene-dot{padding:0 10px;font-size:.76rem}
+  .scene-dot{min-width:40px;min-height:44px;padding:0 10px;font-size:.75rem}
+  .scroll-cue{font-size:.8rem;white-space:nowrap}
   .reel-grid{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
@@ -724,7 +727,9 @@ window.addEventListener('DOMContentLoaded',()=>{
       camera.position.y=lerp(1.5,1.15,p);
       camera.lookAt(isMobile()?0:0.75,isMobile()?0.12:-0.05,0);
 
-      cupGroup.rotation.y=mx+p*Math.PI*0.35-0.25;
+      // Orbit from slight side angle in Scenes 1-2, then face directly front in Scenes 3-4
+      const baseRotY=p<0.45?lerp(-0.38,0,p/0.45):Math.sin(t*1.1)*0.08;
+      cupGroup.rotation.y=mx+baseRotY;
       cupGroup.rotation.x=my+Math.sin(t*1.2)*0.02;
       cupGroup.position.y=p>0.45?Math.sin(t*2.4)*0.06:0;
 
