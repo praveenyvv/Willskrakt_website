@@ -387,7 +387,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
       <div class="lead-wrap">
         <div class="eyebrow">Start your story</div>
         <h2>What's your cup?</h2>
-        <p>Drop a line about your business for a custom video concept.</p>
+        <p>Tell us what you're building — an AI video, a website, an app, or the full stack.</p>
 
         <form class="lead-form" id="leadForm" novalidate>
           <div class="hp-field" aria-hidden="true">
@@ -396,22 +396,30 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
           </div>
 
           <div class="field-group">
-            <span class="field-label" id="vtLabel">Video type</span>
-            <div class="type-pills" role="radiogroup" aria-labelledby="vtLabel">
-              <input type="radio" id="vtAd" name="videoType" value="Ad / Reel" checked>
-              <label for="vtAd">Ad / Reel</label>
-              <input type="radio" id="vtCartoon" name="videoType" value="Cartoon">
-              <label for="vtCartoon">Cartoon</label>
-              <input type="radio" id="vtChar" name="videoType" value="AI Character">
-              <label for="vtChar">AI Character</label>
-              <input type="radio" id="vtMovie" name="videoType" value="Brand Movie">
+            <span class="field-label" id="vtLabel">What do you need? (pick one or more)</span>
+            <div class="type-pills" role="group" aria-labelledby="vtLabel">
+              <input type="checkbox" id="vtAd" name="videoType" value="AI Ad / Reel" checked>
+              <label for="vtAd">AI Ad / Reel</label>
+              <input type="checkbox" id="vtCartoon" name="videoType" value="Cartoon / Mascot">
+              <label for="vtCartoon">Cartoon / Mascot</label>
+              <input type="checkbox" id="vtMovie" name="videoType" value="Brand Movie">
               <label for="vtMovie">Brand Movie</label>
+              <input type="checkbox" id="vtWeb" name="videoType" value="Website">
+              <label for="vtWeb">Website</label>
+              <input type="checkbox" id="vtApp" name="videoType" value="Mobile App">
+              <label for="vtApp">Mobile App</label>
+              <input type="checkbox" id="vtUiux" name="videoType" value="UI/UX Design">
+              <label for="vtUiux">UI/UX Design</label>
+              <input type="checkbox" id="vtEcom" name="videoType" value="E-commerce">
+              <label for="vtEcom">E-commerce</label>
+              <input type="checkbox" id="vtLead" name="videoType" value="Lead Gen & QA">
+              <label for="vtLead">Lead Gen &amp; QA</label>
             </div>
           </div>
 
           <div class="field-group">
             <label class="field-label" for="bizLine">One line about your business <span aria-hidden="true">*</span></label>
-            <input class="input" id="bizLine" name="business" type="text" maxlength="400" required placeholder="e.g. Specialty chai brand launching across Hyderabad">
+            <input class="input" id="bizLine" name="business" type="text" maxlength="400" required placeholder="e.g. Launching a D2C brand — need an AI ad and a website">
           </div>
 
           <div class="field-group">
@@ -439,7 +447,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
           <div class="status-box" id="formStatus" role="status" aria-live="polite"></div>
 
           <div>
-            <button type="submit" class="btn" id="submitBtn">Send Me a Concept</button>
+            <button type="submit" class="btn" id="submitBtn">Send My Request</button>
           </div>
         </form>
       </div>
@@ -811,13 +819,15 @@ window.addEventListener('DOMContentLoaded',()=>{
     statusEl.textContent='';
 
     const fd=new FormData(form);
-    const videoType=String(fd.get('videoType')||'Ad / Reel').trim();
+    const services=fd.getAll('videoType').map(v=>String(v).trim()).filter(Boolean);
+    const videoType=services.join(', ');
     const business=String(fd.get('business')||'').trim();
     const name=String(fd.get('name')||'').trim();
     const phone=String(fd.get('phone')||'').trim();
     const email=String(fd.get('email')||'').trim();
     const consent=$('leadConsent').checked;
 
+    if(!services.length){errEl.textContent='Please pick at least one service you need.';$('vtAd').focus();return}
     if(!business){errEl.textContent='Please enter one line about your business.';$('bizLine').focus();return}
     if(!name){errEl.textContent='Please enter your name.';$('leadName').focus();return}
     if(!phone&&!email){errEl.textContent='Please provide either a phone number or an email address.';$('leadPhone').focus();return}
@@ -854,7 +864,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     }finally{
       sending=false;
       submitBtn.disabled=false;
-      submitBtn.textContent='Send Me a Concept';
+      submitBtn.textContent='Send My Request';
     }
   });
 });
