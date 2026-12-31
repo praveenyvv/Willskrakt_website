@@ -204,21 +204,18 @@ img,svg{display:block;max-width:100%}
 .proc-step h3{font-size:1.05rem;margin-bottom:2px;color:inherit}
 .proc-step p{font-size:.88rem;margin:0}
 .proc-stage{
-  position:relative;aspect-ratio:16/11;width:100%;
+  position:relative;aspect-ratio:16/9;width:100%;
   border-radius:var(--r-lg);border:1px solid var(--bdr);
-  background:radial-gradient(circle at 65% 35%,rgba(139,47,158,.24),rgba(12,31,71,.92));
-  box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;
+  background:#06122b;
+  box-shadow:var(--shadow);overflow:hidden;
 }
-.proc-svg{width:100%;height:100%;display:block}
 .p-scene{
-  opacity:0;transform:translateY(10px) scale(.98);transform-origin:center;
-  transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1);
+  position:absolute;inset:0;opacity:0;transform:scale(1.03);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1);
+  pointer-events:none;
 }
-.p-scene.is-active{opacity:1;transform:none}
-.p-arm{
-  transform-origin:156px 192px;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1);
-}
+.p-scene.is-active{opacity:1;transform:scale(1)}
+.p-scene img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ── ACT 4: DESTINATION LINKS ── */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -323,7 +320,7 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
   .proc-track{height:280vh}
   .proc-sticky{align-items:flex-start;padding-top:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   .proc-grid{grid-template-columns:1fr;gap:12px}
-  .proc-stage{order:-1;aspect-ratio:16/10;max-height:34svh}
+  .proc-stage{order:-1;aspect-ratio:16/9;max-height:none}
   .proc-grid h2{font-size:1.5rem;margin-bottom:8px}
   .proc-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .proc-step{padding:10px 12px;gap:8px}
@@ -448,98 +445,19 @@ dialog.priv-dlg p{font-size:.92rem;margin-bottom:16px}
           </div>
         </div>
 
-        <div class="proc-stage" aria-hidden="true">
-          <svg class="proc-svg" viewBox="0 0 640 440" fill="none">
-            <defs>
-              <linearGradient id="blazerG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#8b2f9e"/>
-                <stop offset="100%" stop-color="#ff5c9d"/>
-              </linearGradient>
-              <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#08336b"/>
-                <stop offset="100%" stop-color="#1e1b4b"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Studio floor line -->
-            <line x1="48" y1="388" x2="592" y2="388" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-linecap="round"/>
-
-            <!-- Editorial 2D Female Creative Director (left-center, smooth arm pose transitions) -->
-            <g id="presenter">
-              <!-- Hair back -->
-              <path d="M126 116 C116 146, 118 184, 132 198 L184 198 C196 182, 198 144, 186 116 Z" fill="#1e1b4b"/>
-              <!-- Neck & Torso / Tailored Blazer -->
-              <rect x="148" y="160" width="18" height="24" rx="8" fill="#e8b89a"/>
-              <path d="M108 388 L118 206 C120 186, 136 178, 157 178 C178 178, 194 186, 196 206 L206 388 Z" fill="url(#blazerG)"/>
-              <!-- Inner white top & lapel -->
-              <path d="M142 180 L157 238 L172 180 Z" fill="#f3f5ff"/>
-              <path d="M138 180 L157 238 L145 242 L128 192 Z" fill="#6d217d"/>
-              <path d="M176 180 L157 238 L169 242 L186 192 Z" fill="#6d217d"/>
-              <!-- Head & Hair front -->
-              <ellipse cx="157" cy="132" rx="27" ry="32" fill="#f0c4a8"/>
-              <path d="M129 128 C129 102, 146 92, 162 94 C179 96, 187 110, 185 128 C176 114, 158 110, 142 114 Z" fill="#1e1b4b"/>
-              <!-- Expressive subtle eyes & warm smile -->
-              <circle cx="148" cy="132" r="2.6" fill="#06122b"/>
-              <circle cx="168" cy="132" r="2.6" fill="#06122b"/>
-              <path d="M151 146 Q158 151 165 146" stroke="#9d4e3d" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Resting left arm -->
-              <path d="M118 204 C106 244, 108 280, 122 302" stroke="#78238a" stroke-width="18" stroke-linecap="round"/>
-              <circle cx="124" cy="306" r="8" fill="#f0c4a8"/>
-              <!-- Animated presenting right arm (rotates cleanly per stage) -->
-              <g id="presArm" class="p-arm">
-                <path d="M192 204 C224 214, 248 206, 272 190" stroke="#ff5c9d" stroke-width="18" stroke-linecap="round"/>
-                <circle cx="276" cy="187" r="8.5" fill="#f0c4a8"/>
-              </g>
-            </g>
-
-            <!-- Stage 01: Idea (glowing spark + photo sketch card) -->
-            <g class="p-scene is-active" data-ps="0">
-              <rect x="316" y="114" width="240" height="176" rx="18" fill="url(#screenG)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
-              <circle cx="436" cy="186" r="34" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.5"/>
-              <path d="M436 164 V152 M464 186 H476 M408 186 H396 M456 166 L464 158 M416 166 L408 158" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M424 202 H448 M428 210 H444" stroke="#f3f5ff" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="348" y="246" width="176" height="14" rx="7" fill="rgba(255,255,255,0.16)"/>
-            </g>
-
-            <!-- Stage 02: Storyboard (3 aligned frame cards) -->
-            <g class="p-scene" data-ps="1">
-              <rect x="304" y="108" width="90" height="130" rx="12" fill="url(#screenG)" stroke="#ff5c9d" stroke-width="2"/>
-              <rect x="408" y="108" width="90" height="130" rx="12" fill="url(#screenG)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <rect x="512" y="108" width="90" height="130" rx="12" fill="url(#screenG)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <circle cx="349" cy="158" r="16" fill="rgba(255,92,157,0.35)"/>
-              <rect x="424" y="142" width="58" height="36" rx="6" fill="rgba(255,255,255,0.18)"/>
-              <path d="M532 174 L554 148 L578 174 Z" fill="rgba(251,191,36,0.45)"/>
-              <rect x="304" y="262" width="298" height="12" rx="6" fill="rgba(255,255,255,0.14)"/>
-            </g>
-
-            <!-- Stage 03: Production (timeline, audio waveform & studio glow) -->
-            <g class="p-scene" data-ps="2">
-              <rect x="306" y="104" width="292" height="192" rx="16" fill="url(#screenG)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-              <!-- Audio waveform bars -->
-              <g fill="#ff5c9d">
-                <rect x="336" y="156" width="8" height="32" rx="4"/>
-                <rect x="354" y="138" width="8" height="68" rx="4"/>
-                <rect x="372" y="148" width="8" height="48" rx="4"/>
-                <rect x="390" y="128" width="8" height="88" rx="4"/>
-                <rect x="408" y="146" width="8" height="52" rx="4"/>
-                <rect x="426" y="136" width="8" height="72" rx="4"/>
-                <rect x="444" y="154" width="8" height="36" rx="4"/>
-              </g>
-              <!-- Timeline tracks -->
-              <rect x="330" y="238" width="244" height="12" rx="6" fill="#8b2f9e"/>
-              <rect x="360" y="258" width="184" height="12" rx="6" fill="#fbbf24"/>
-              <line x1="464" y1="120" x2="464" y2="282" stroke="#f3f5ff" stroke-width="2" stroke-dasharray="4 4"/>
-            </g>
-
-            <!-- Stage 04: Final video (polished cinema frame with play button) -->
-            <g class="p-scene" data-ps="3">
-              <rect x="302" y="98" width="300" height="202" rx="18" fill="url(#screenG)" stroke="#ff5c9d" stroke-width="2.5"/>
-              <circle cx="452" cy="199" r="34" fill="url(#blazerG)"/>
-              <path d="M443 184 L469 199 L443 214 Z" fill="#fff"/>
-              <rect x="326" y="266" width="252" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
-              <rect x="326" y="266" width="168" height="8" rx="4" fill="#ff5c9d"/>
-            </g>
-          </svg>
+        <div class="proc-stage">
+          <div class="p-scene is-active" data-ps="0">
+            <img src="assets/img/proc-1.jpg" alt="Creative director presenting an initial glowing idea spark" decoding="async">
+          </div>
+          <div class="p-scene" data-ps="1">
+            <img src="assets/img/proc-2.jpg" alt="Creative director presenting three glowing storyboard frames" loading="lazy" decoding="async">
+          </div>
+          <div class="p-scene" data-ps="2">
+            <img src="assets/img/proc-3.jpg" alt="Creative director directing audio waveforms and video editing tracks" loading="lazy" decoding="async">
+          </div>
+          <div class="p-scene" data-ps="3">
+            <img src="assets/img/proc-4.jpg" alt="Creative director presenting the finished widescreen video" loading="lazy" decoding="async">
+          </div>
         </div>
       </div>
     </div>
@@ -954,8 +872,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   const procTrack=$('process');
   const procSteps=[...document.querySelectorAll('.proc-step')];
   const pScenes=[...document.querySelectorAll('.p-scene')];
-  const presArm=$('presArm');
-  const armAngles=['-14deg','-4deg','6deg','-8deg'];
   let activeProc=0;
 
   function setProc(idx){
@@ -963,7 +879,6 @@ window.addEventListener('DOMContentLoaded',()=>{
     activeProc=idx;
     procSteps.forEach((s,i)=>s.classList.toggle('is-active',i===idx));
     pScenes.forEach((sc,i)=>sc.classList.toggle('is-active',i===idx));
-    if(presArm)presArm.style.transform=`rotate(${armAngles[idx]})`;
   }
 
   function updateProcScroll(){
